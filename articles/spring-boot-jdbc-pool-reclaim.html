@@ -67,6 +67,30 @@
         .experiment-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
         @media (max-width: 480px) { .experiment-links { flex-direction: column; } }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Reducing PostgreSQL Memory Use by Shrinking Idle Connection Pools",
+      "description": "Two Spring Boot pools released 18 idle connections. PostgreSQL cgroup memory was approximately 29 MiB lower, with a measured cost when traffic returned.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/spring-boot-jdbc-pool-reclaim.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-10-09T00:00:00-07:00",
+      "dateModified": "2026-10-17T00:00:00-07:00",
+      "image": "https://pvrlabs.xyz/articles/img/spring-boot-jdbc-pool-reclaim/cover.jpg?v=20261017"
+    }
+    </script>
 </head>
 <body>
 <header id="header"><nav class="navbar"><div class="container">
@@ -184,7 +208,7 @@
     </script>
 </section>
 </article></main>
-<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span></p><p>Articles on AI coding workflows, local-first development, and high-performance Java systems.</p></div></footer>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
 <script src="/script.js?v=20261109"></script>
 <script src="/screenshot-gallery.js?v=20261005b"></script>
 <script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>

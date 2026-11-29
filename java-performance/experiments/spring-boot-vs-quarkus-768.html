@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0A0A0A">
     <meta name="robots" content="index,follow">
     <title>Spring Boot vs Quarkus on a 768 MiB VM | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
     <meta name="description" content="A short comparison of Spring Boot and Quarkus memory behavior on a 768 MiB VM with identical JVM limits and a bounded workload.">
     <link rel="canonical" href="https://pvrlabs.xyz/java-performance/experiments/spring-boot-vs-quarkus-768.html">
     <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
@@ -75,6 +76,29 @@
             .experiment-links { flex-direction: column; }
         }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Spring Boot vs Quarkus on a 768 MiB VM",
+      "description": "A short comparison of Spring Boot and Quarkus memory behavior on a 768 MiB VM with identical JVM limits and a bounded workload.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/spring-boot-vs-quarkus-768.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-09-18",
+      "image": "https://pvrlabs.xyz/java-performance/experiments/img/spring-boot-vs-quarkus-768-og.jpg"
+    }
+    </script>
 </head>
 <body>
 <header id="header">
@@ -101,6 +125,7 @@
         <div class="container experiment-note">
             <p class="breadcrumb"><a href="/java-performance/">Java Performance</a> / <a href="/java-performance/experiments/">Experiments</a></p>
             <h1>Spring Boot vs Quarkus on a 768 MiB VM</h1>
+            <p class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a></p>
             <p class="lab-lead">An earlier <a href="/articles/spring-boot-vs-quarkus-512mb.html">512 MiB experiment</a> compared Spring Boot and Quarkus under constrained JVM settings. This follow-up asks how the same small application shape behaves with a little more host memory and updated framework versions.</p>
         </div>
     </section>
@@ -314,7 +339,7 @@
 
 <footer id="footer">
     <div class="container">
-        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span></p>
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
         <p>Java performance, systems engineering, and local-first developer tools.</p>
     </div>
 </footer>

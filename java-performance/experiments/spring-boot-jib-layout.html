@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0A0A0A">
     <meta name="robots" content="index,follow">
     <title>Spring Boot Extracted Layout vs Jib Exploded Layout | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
     <meta name="description" content="A short comparison of Spring Boot's extracted layout and a Jib-style exploded application layout on a constrained VM.">
     <link rel="canonical" href="https://pvrlabs.xyz/java-performance/experiments/spring-boot-jib-layout.html">
     <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
@@ -43,6 +44,28 @@
         }
         @media (max-width: 480px) { .experiment-links { flex-direction: column; } }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Spring Boot Extracted Layout vs Jib Exploded Layout",
+      "description": "A short comparison of Spring Boot's extracted layout and a Jib-style exploded application layout on a constrained VM.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/spring-boot-jib-layout.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-09-21"
+    }
+    </script>
 </head>
 <body>
 <header id="header">
@@ -67,6 +90,7 @@
         <div class="container experiment-note">
             <p class="breadcrumb"><a href="/java-performance/">Java Performance</a> / <a href="/java-performance/experiments/">Experiments</a></p>
             <h1>Spring Boot Extracted Layout vs Jib Exploded Layout</h1>
+            <p class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a></p>
             <p class="lab-lead">A short follow-up asking whether removing the application JAR adds a benefit after dependencies are already extracted.</p>
         </div>
     </section>
@@ -141,7 +165,7 @@
 
 <footer id="footer">
     <div class="container">
-        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span></p>
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
         <p>Java performance, systems engineering, and local-first developer tools.</p>
     </div>
 </footer>

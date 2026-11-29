@@ -149,6 +149,22 @@ p { margin: 0 0 1rem; }
 .scope-note ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
 #footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; text-align: center; }
 #footer p { margin: 0; }
+@media (pointer: coarse) {
+    #footer :is(a[href="/#about"], a[href="/#contact"]) {
+        position: relative;
+    }
+
+    #footer :is(a[href="/#about"], a[href="/#contact"])::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: 44px;
+        transform: translate(-50%, -50%);
+    }
+}
+
 .footer-brand, .footer-brand:hover { color: var(--text); font: 700 1rem Orbitron, sans-serif; letter-spacing: .05em; }
 .logo-labs { color: var(--text); margin-left: .1em; }
 

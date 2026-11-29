@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0A0A0A">
     <meta name="robots" content="index,follow">
     <title>Can StatLite Monitor a Pyronaut Python App? | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
     <meta name="description" content="A small Pyronaut app exposed Micronaut and Micrometer Prometheus metrics collected by StatLite's existing Micronaut integration, with no StatLite code changes.">
     <link rel="canonical" href="https://pvrlabs.xyz/java-performance/experiments/pyronaut-statlite.html">
     <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
@@ -45,6 +46,29 @@
             .experiment-table-scroll td::before { content: attr(data-label); color: var(--text-secondary); font-weight: 600; }
         }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Can StatLite monitor a Pyronaut Python app?",
+      "description": "A small Pyronaut app exposed Micronaut and Micrometer Prometheus metrics collected by StatLite's existing Micronaut integration, with no StatLite code changes.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/pyronaut-statlite.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-10-06",
+      "image": "https://pvrlabs.xyz/java-performance/experiments/img/pyronaut-statlite-dashboard.webp"
+    }
+    </script>
 </head>
 <body>
 <header id="header">
@@ -69,6 +93,7 @@
         <div class="container experiment-note">
             <p class="breadcrumb"><a href="/java-performance/">Java Performance</a> / <a href="/java-performance/experiments/">Experiments</a></p>
             <h1>Can StatLite monitor a Pyronaut Python app?</h1>
+            <p class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a></p>
             <p class="lab-lead">A focused compatibility check: can a Pyronaut application use StatLite's existing Micronaut collector without Pyronaut-specific StatLite code?</p>
         </div>
     </section>
@@ -181,7 +206,7 @@
 
 <footer id="footer">
     <div class="container">
-        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span></p>
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
         <p>Java performance, systems engineering, and local-first developer tools.</p>
     </div>
 </footer>

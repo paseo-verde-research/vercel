@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0A0A0A">
     <meta name="robots" content="index,follow">
     <title>Spring Boot JPA vs JDBC | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
     <meta name="description" content="A small Spring Boot stars app used about 90 MiB less RSS with JDBC than with JPA and Hibernate, and reached its dashboard about four seconds sooner.">
     <link rel="canonical" href="https://pvrlabs.xyz/java-performance/experiments/spring-boot-jpa-vs-jdbc.html">
     <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
@@ -66,6 +67,29 @@
         }
         @media (max-width: 480px) { .experiment-links { flex-direction: column; } }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Spring Boot JPA vs JDBC: How Much Can a Small App Save?",
+      "description": "A small Spring Boot stars app used about 90 MiB less RSS with JDBC than with JPA and Hibernate, and reached its dashboard about four seconds sooner.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/spring-boot-jpa-vs-jdbc.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-09-26",
+      "image": "https://pvrlabs.xyz/java-performance/experiments/img/spring-boot-jpa-vs-jdbc-og.jpg"
+    }
+    </script>
 </head>
 <body>
 <header id="header">
@@ -90,6 +114,7 @@
         <div class="container experiment-note">
             <p class="breadcrumb"><a href="/java-performance/">Java Performance</a> / <a href="/java-performance/experiments/">Experiments</a></p>
             <h1>Spring Boot JPA vs JDBC: How Much Can a Small App Save?</h1>
+            <p class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a></p>
             <p class="lab-lead">In this Spring Boot JPA vs JDBC experiment, the JPA/Hibernate version used about 237 MiB RSS and took 8.1-8.8 seconds to reach its first successful dashboard response. The JDBC (<code>JdbcTemplate</code>) version used about 146 MiB and took 3.9-4.2 seconds.</p>
             <p class="lab-lead">That's roughly 90 MiB (38%) less memory and about half the startup time for this application.</p>
         </div>
@@ -264,7 +289,7 @@
 
 <footer id="footer">
     <div class="container">
-        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span></p>
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
         <p>Java performance, systems engineering, and local-first developer tools.</p>
     </div>
 </footer>
