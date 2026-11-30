@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Express.js Monitoring: Errors, Latency, CPU and Memory | StatLite</title>
-    <meta name="description" content="Chart Express traffic, errors, latency, and Node.js memory with a small /statlite/metrics helper and StatLite, without operating Prometheus and Grafana.">
+    <meta name="description" content="Monitor Express traffic, errors, latency, and optional Node.js process metrics with express-prom-bundle and StatLite, without running Prometheus or Grafana.">
     <meta name="author" content="Ted Kupolov">
     <link rel="canonical" href="https://pvrlabs.xyz/articles/lightweight-express-monitoring.html">
     <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
@@ -12,16 +12,16 @@
     <meta property="og:url" content="https://pvrlabs.xyz/articles/lightweight-express-monitoring.html">
     <meta property="og:title" content="Lightweight Express.js Monitoring Without Prometheus and Grafana">
     <meta property="og:site_name" content="PVR Labs">
-    <meta property="og:description" content="Chart Express traffic, errors, latency, and Node.js memory with a small /statlite/metrics helper and StatLite, without operating Prometheus and Grafana.">
+    <meta property="og:description" content="Monitor Express traffic, errors, latency, and optional Node.js process metrics with express-prom-bundle and StatLite, without running Prometheus or Grafana.">
     <meta property="article:published_time" content="2026-09-21">
-    <meta property="article:modified_time" content="2026-10-03T22:18:04-07:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00-08:00">
     <meta property="og:image" content="https://pvrlabs.xyz/articles/img/express-monitoring-og.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lightweight Express.js Monitoring Without Prometheus and Grafana">
-    <meta name="twitter:description" content="Chart Express traffic, errors, latency, and Node.js memory with a small /statlite/metrics helper and StatLite, without operating Prometheus and Grafana.">
+    <meta name="twitter:description" content="Monitor Express traffic, errors, latency, and optional Node.js process metrics with express-prom-bundle and StatLite, without running Prometheus or Grafana.">
     <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/express-monitoring-og.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Lightweight Express.js Monitoring Without Prometheus and Grafana",
-      "description": "Chart Express traffic, errors, latency, and Node.js memory with a small /statlite/metrics helper and StatLite, without operating Prometheus and Grafana.",
+      "description": "Monitor Express traffic, errors, latency, and optional Node.js process metrics with express-prom-bundle and StatLite, without running Prometheus or Grafana.",
       "mainEntityOfPage": "https://pvrlabs.xyz/articles/lightweight-express-monitoring.html",
       "author": {
         "@type": "Person",
@@ -67,7 +67,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-09-21",
-      "dateModified": "2026-10-03T22:18:04-07:00",
+      "dateModified": "2026-11-30T00:00:00-08:00",
       "image": "https://pvrlabs.xyz/articles/img/express-monitoring-og.jpg"
     }
     </script>
@@ -87,9 +87,27 @@
     <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> · September 21, 2026</div>
     <div class="article-body">
         <p>A small Express application still needs a few operational answers: how much traffic is arriving, whether 4xx or 5xx responses are rising, whether you have slow requests or increasing request latency, and how much CPU and heap the Node.js process is using. Prometheus and Grafana can answer those questions. For one application on a VPS, they can also be more infrastructure than the application warrants.</p>
-        <p>In this article, we show you how to add lightweight metrics to an Express application and visualize them in StatLite. A small helper exposes the application's request, error, latency, CPU, heap, and uptime data to StatLite, which stores the history and presents it in one dashboard. The integration uses StatLite's <code>statlite-metrics</code> profile and does not require a Prometheus client or Grafana.</p>
-        <p>FastAPI, Django, Gin, and Go <code>net/http</code> use that same endpoint and the same StatLite target, each with its own helper. Spring Boot keeps a first-party Actuator integration, described in <a href="/articles/lightweight-spring-boot-monitoring.html">Lightweight Spring Boot Monitoring Without Prometheus and Grafana</a>.</p>
-        <p>The helper below matches the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/express.md" target="_blank" rel="noopener noreferrer">Express integration guide</a>. That guide is the source of truth if the two ever differ.</p>
+        <p>StatLite 0.9.0 and later can scrape the Prometheus-format endpoint from <code>express-prom-bundle</code> directly. This guide starts with the native Express target and also includes the StatLite Metrics v1 helper for applications that prefer a JSON endpoint.</p>
+
+        <h2>Set up the native Express target</h2>
+        <p>Install the middleware and its peer dependency in your Express app. Register the middleware before the routes you want to measure. It exposes <code>/metrics</code> on the application listener and excludes its own scrapes from the HTTP histogram.</p>
+        <pre data-lang="bash"><code>npm install express-prom-bundle prom-client</code></pre>
+        <pre data-lang="javascript"><code>const bundle = require("express-prom-bundle");
+
+app.use(bundle({}));</code></pre>
+        <p>Use this registration instead if you also want process CPU, V8 heap usage, and restart detection:</p>
+        <pre data-lang="javascript"><code>app.use(bundle({promClient: {collectDefaultMetrics: {}}}));</code></pre>
+        <p>Add this target to <code>statlite.yaml</code>, adjusting the URL to the application listener:</p>
+        <pre data-lang="yaml"><code>targets:
+  - name: orders
+    type: express
+    url: http://127.0.0.1:3000/metrics</code></pre>
+        <p>Send a request to an application route, then inspect the exact metrics endpoint:</p>
+        <pre data-lang="bash"><code>statlite inspect --type express http://127.0.0.1:3000/metrics</code></pre>
+        <p>The default recipe reports requests, exact 404s, 4xx and 5xx errors, and average latency when histogram counts match. The process metrics option adds CPU after two polls of the same process, V8 heap, and process restart detection. UP reflects successful collection. Use one Express process per target and keep the endpoint private. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md">native Express guide</a> covers the tested versions and counter behavior.</p>
+
+        <h2 id="statlite-metrics-v1">Alternative with StatLite Metrics v1</h2>
+        <p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/express.md">Express Metrics v1 guide</a> uses application-owned middleware and a JSON endpoint at <code>/statlite/metrics</code>. The screenshot and remaining steps show that setup.</p>
         <figure data-gallery>
             <a class="screenshot-link" href="/articles/img/express-statlite-dashboard-full.jpg" aria-label="Open the Express StatLite dashboard screenshot at full size">
                 <img src="/articles/img/express-statlite-dashboard.webp" width="1600" height="940" loading="eager" decoding="async" alt="StatLite dashboard for an Express app after a burst of requests and 500 responses">
@@ -103,9 +121,9 @@
                 <figcaption class="screenshot-lightbox__caption" data-lightbox-caption></figcaption>
             </figure>
         </dialog>
-        <div class="statlite-pitch"><p><strong>One JSON endpoint. One StatLite process. No Prometheus client in the application.</strong></p><div class="article-actions"><a href="/statlite/#install" class="btn btn-primary">Install StatLite</a><a href="https://github.com/PVRLabs/statlite" class="btn btn-github" target="_blank" rel="noopener noreferrer">⭐ Star on GitHub</a></div></div>
+        <div class="statlite-pitch"><p><strong>Set up StatLite and choose an Express target.</strong></p><div class="article-actions"><a href="/statlite/#install" class="btn btn-primary">Install StatLite</a><a href="https://github.com/PVRLabs/statlite" class="btn btn-github" target="_blank" rel="noopener noreferrer">⭐ Star on GitHub</a></div></div>
 
-        <h2>What you can monitor in an Express app</h2>
+        <h3>What the JSON helper reports</h3>
         <p>StatLite cannot see request counts, HTTP errors, or latency from outside the process. The helper records them where Express already sees every response. The complete helper below is application-owned source you can inspect, modify, test, and review with your usual security and code-review tools. It uses Express and Node.js built-in APIs: no StatLite SDK or package and no additional third-party runtime dependency are required.</p>
         <p>Your own StatLite instance polls <code>/statlite/metrics</code>. The helper makes no outbound network requests, sends no telemetry to PVR Labs or another external service, and performs no database I/O during snapshot collection. Its JSON response exposes aggregate request and error counts, cumulative duration, process CPU, V8 heap use, uptime, start time, status, and schema/integration identifiers. It includes no request or response bodies, headers, URL lists, or user identifiers. These operational metrics are still visible to anyone who can reach the endpoint, so keep it private as described below.</p>
         <p>The example was exercised with Node.js 24.21.0 LTS and Express 5.1.0. It uses stable process APIs and the standard middleware and response APIs. That is the tested baseline, not a promise about every Express release.</p>
@@ -291,7 +309,7 @@ for i in {1..10}; do curl -s http://127.0.0.1:3000/failure &gt; /dev/null; done<
         <pre data-lang="bash"><code>go run ./cmd/statlite --config examples/node-express-demo/statlite.yaml</code></pre>
 
         <h2>The same pattern in other frameworks</h2>
-        <p>Each guide below is a copyable helper for one framework. All of them use <code>type: statlite-metrics</code> and <code>GET /statlite/metrics</code>. None of them is a new target type.</p>
+        <p>Each guide below uses <code>type: statlite-metrics</code> and <code>GET /statlite/metrics</code>. For native Prometheus-format recipes, see <a href="/articles/monitoring-fastapi-app-small-vps.html">FastAPI monitoring</a> and the <a href="/articles/prometheus-grafana-explained.html#django-with-statlite">Django setup</a>.</p>
         <table>
             <thead><tr><th>Framework</th><th>Guide</th><th>Runnable demo</th></tr></thead>
             <tbody>
@@ -303,7 +321,7 @@ for i in {1..10}; do curl -s http://127.0.0.1:3000/failure &gt; /dev/null; done<
             </tbody>
         </table>
         <p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/principles.md" target="_blank" rel="noopener noreferrer">integration principles</a> are the shared rules: report only what the application can actually observe, keep the helper small, and leave unsupported cases out of the metrics instead of inventing a number. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/README.md" target="_blank" rel="noopener noreferrer">integration index</a> is the list to check when a framework is missing here.</p>
-        <p>A general Prometheus client inside Express would still need an adapter. StatLite does not ingest arbitrary Prometheus or OpenMetrics text on this target. Spring Boot, Micronaut, and Quarkus are the first-party path, because those frameworks already publish a stable metrics contract. The <a href="/articles/lightweight-spring-boot-monitoring.html">Spring Boot article</a> uses that Actuator target directly.</p>
+        <p>The native Express target (<code>type: express</code>) reads the supported HTTP and process metrics from <code>express-prom-bundle</code> directly. Each native exporter profile defines which metric families and labels StatLite uses. Arbitrary custom metrics exposed by <code>prom-client</code> are outside that contract. The JSON helper in this section uses the separate <code>statlite-metrics</code> target.</p>
 
         <h2>Boundaries that matter in production</h2>
         <h3>One process, one target</h3>

@@ -6,12 +6,16 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
   <url>
+    <loc>https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://pvrlabs.xyz/articles/java-container-memory-footprint.html</loc>
     <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/prometheus-grafana-explained.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/spring-boot-actuator-metrics-vs-prometheus.html</loc>
@@ -130,11 +134,11 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/lightweight-express-monitoring.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/spring-boot-extracted-layout.html</loc>
@@ -220,7 +224,7 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/monitoring-applications-behind-caddy.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/telegram-health-alerts-statlite.html</loc>
