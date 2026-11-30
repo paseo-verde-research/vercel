@@ -86,7 +86,20 @@
     <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> · <time datetime="2026-11-30">November 30, 2026</time></div>
     <div class="article-body">
         <p>Spring Boot Actuator is the starting point for StatLite, the lightweight monitoring tool built at PVR Labs. StatLite 0.9.0 adds six native integrations for Traefik, FastAPI, Django, Flask, Express and Fastify. A single Go binary scrapes the endpoints, stores history in local SQLite and serves the dashboard. The native integrations use the framework’s established metrics library or the proxy’s built-in exporter. They run without a Prometheus server, Grafana or StatLite-specific instrumentation.</p>
-        <p>The dashboard charts request rates, HTTP errors and average latency where the source provides compatible measurements. Some integrations also provide process CPU, heap or restart signals. The dashboard’s Attention section automatically flags elevated HTTP 5xx rates when enough recent request and error data is available.</p>
+        <p>The dashboard charts request rates, HTTP errors and average latency where the source provides compatible measurements. Some integrations also provide process CPU, heap or restart signals. The dashboard’s Attention section automatically flags elevated HTTP 5xx rates when enough recent request and error data is available. <a href="/statlite/demo.html">See the dashboard with simulated traffic</a>.</p>
+
+        <h2 id="choosing">Choose the metric source that suits the app</h2>
+        <div class="monitoring-comparison">
+            <table>
+                <thead><tr><th scope="col">Source</th><th scope="col">When to use it</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row"><a href="/articles/lightweight-spring-boot-monitoring.html">Spring Boot Actuator</a></th><td>Use the built-in Spring endpoints for HTTP, JVM and process metrics, with health reporting when configured.</td></tr>
+                    <tr><th scope="row"><a href="#framework-exporters">Framework-native exporter</a></th><td>Scrape an established exporter for application HTTP metrics and the runtime signals that exporter provides.</td></tr>
+                    <tr><th scope="row"><a href="#reverse-proxies">Reverse proxy</a></th><td>Track HTTP traffic by Caddy host or Traefik service with no backend changes.</td></tr>
+                    <tr><th scope="row"><a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md">StatLite Metrics v1</a></th><td>Use the fully supported JSON format for explicit application health, custom instrumentation that maps to supported fields, or apps without a suitable native integration.</td></tr>
+                </tbody>
+            </table>
+        </div>
 
         <h2 id="framework-exporters">Scrape a framework’s Prometheus metrics directly</h2>
         <p>Enable the exporter in your app, point a StatLite target at the metrics endpoint, and open the dashboard after two usable polls. In the examples, the app and StatLite share a host. Keep the endpoint on loopback or a private network, and add the target fragment to your existing <code>statlite.yaml</code>. <a href="/statlite/configure.html">Configure StatLite</a> generates a complete starter file.</p>
@@ -158,26 +171,12 @@ metrics:
     service: alpha@file</code></pre>
         <p>Use a separate StatLite target for each service you want to monitor. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md">Traefik target guide</a> covers typed inspection, service selection and how reloads affect the baseline.</p>
 
-        <h2 id="choosing">Choose the metric source that suits the app</h2>
-        <div class="monitoring-comparison">
-            <table>
-                <thead><tr><th scope="col">Source</th><th scope="col">When to use it</th></tr></thead>
-                <tbody>
-                    <tr><th scope="row">Spring Boot Actuator</th><td>Use the built-in Spring endpoints for HTTP, JVM and process metrics, with health reporting when configured.</td></tr>
-                    <tr><th scope="row">Framework-native exporter</th><td>Scrape an established exporter for application HTTP metrics and the runtime signals that exporter provides.</td></tr>
-                    <tr><th scope="row">Reverse proxy</th><td>Track HTTP traffic by Caddy host or Traefik service with no backend changes.</td></tr>
-                    <tr><th scope="row">StatLite Metrics v1</th><td>Use the fully supported JSON format for explicit application health, custom instrumentation that maps to supported fields, or apps without a suitable native integration.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md">Metrics v1 specification</a> defines the supported fields and application-provided status.</p>
-
         <h2 id="resource-usage">What StatLite used on a 512 MiB Linux VM</h2>
         <p>During v0.9.0 certification, we compared v0.8.0 and the v0.9.0 candidate on the same Linux VM, configured with 512 MiB of RAM, one vCPU and no swap. Each build ran twice with three Metrics v1 targets, two-second polls, copies of the same SQLite snapshot and dashboard requests once per second. We observed no meaningful resource regression in those runs. Steady median StatLite RSS was 17.02–17.12 MiB for v0.8.0 and 16.92–16.97 MiB for the v0.9.0 candidate.</p>
         <p>In a separate nine-target stress run, six native targets scraped overlapping exporter responses close to the decoded response limit. StatLite peaked at <strong>24.32 MiB RSS</strong>. That is resident memory for the StatLite process during this workload. The figure excludes the monitored applications and their exporters, which need their own memory budget.</p>
 
         <h2 id="getting-started">Get started</h2>
-        <p><a href="/statlite/configure.html">Configure StatLite</a> to generate YAML for your integration, or <a href="/statlite/demo.html">try the dashboard demo</a> with simulated data. Find installation instructions, the target guides and examples in the <a href="https://github.com/PVRLabs/statlite">GitHub repository</a>.</p>
+        <p><a href="/statlite/#install">Install StatLite</a>, then <a href="/statlite/configure.html">generate a starter configuration</a> for your integration.</p>
     <section class="article-comments" aria-labelledby="discussion-heading">
         <h2 id="discussion-heading">Discussion</h2>
         <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
