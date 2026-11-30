@@ -174,11 +174,21 @@ p { margin: 0 0 1rem; }
 }
 
 @media (max-width: 768px) {
-    .nav-menu { position: fixed; left: -100%; top: var(--header); right: auto; bottom: 0; width: 100%; display: flex; flex-direction: column; gap: 0; padding: 2rem 1rem; background: var(--panel); transition: left .25s ease; }
-    .nav-menu.active { left: 0; }
-    .nav-menu { overflow-y: auto; }
-    .nav-menu li { margin: 1.5rem 0; }
-    .nav-link { display: block; padding: .7rem; font-size: 1.2rem; }
+    .nav-menu {
+        position: absolute;
+        inset: 100% 0 auto;
+        height: calc(100dvh - var(--header));
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--panel);
+        visibility: hidden;
+    }
+    .nav-menu.active { visibility: visible; }
+    .nav-link { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem; font-size: 1.2rem; }
+    body.no-scroll { overflow: hidden; }
     .hamburger { display: block; }
     .hamburger.active .bar:nth-child(2) { opacity: 0; }
     .hamburger.active .bar:first-child { transform: translateY(8px) rotate(45deg); }
