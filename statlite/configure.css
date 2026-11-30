@@ -80,7 +80,6 @@ h1, h2, h3, p { margin-top: 0; }
 .selected-check { position: absolute; top: 14px; right: 14px; display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--green); color: #041008; font-size: 12px; font-weight: 900; opacity: 0; transform: scale(.75); transition: .16s ease; }
 .integration-card input:checked + .card-content .selected-check { opacity: 1; transform: scale(1); }
 
-.native-mark { font-size: 1rem; font-weight: 800; }
 .native-mark img { max-width: 36px; max-height: 36px; }
 .integration-mark { display: grid; width: 46px; height: 46px; place-items: center; color: var(--soft); }
 .spring-mark svg { width: 45px; fill: #6db33f; }
@@ -128,6 +127,7 @@ h1, h2, h3, p { margin-top: 0; }
 .copy-icon { position: relative; width: 13px; height: 13px; flex: 0 0 13px; border: 1px solid currentColor; border-radius: 2px; }
 .copy-icon::before { content: ""; position: absolute; top: -4px; left: -4px; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 2px; background: var(--panel-raised); }
 .yaml { min-height: 252px; margin: 0; overflow: auto; color: #dce7df; font: 13px/1.75 var(--mono); tab-size: 2; white-space: pre; }
+.yaml.yaml-invalid { white-space: pre-wrap; overflow-wrap: anywhere; }
 .custom-note { display: flex; gap: 9px; margin: 20px 0 0; border-top: 1px solid var(--border); padding-top: 17px; color: var(--muted); font-size: 12px; }
 .custom-note span { color: var(--green); }
 

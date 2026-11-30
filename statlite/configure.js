@@ -89,7 +89,7 @@
       [elements.host, invalidHost, "Enter a hostname or IP address."],
       [elements.port, invalidPort, "Enter a port from 1 to 65535."],
       [elements.metricsPath, invalidPath, "Enter a metrics path beginning with /, without a query or fragment."],
-      [elements.service, invalidService, "Enter the exact provider-qualified Traefik service label, such as alpha@file."]
+      [elements.service, invalidService, "Enter a Traefik service like alpha@file."]
     ];
     let message = "";
     for (const [field, invalid, error] of validation) {
@@ -103,6 +103,7 @@
     elements.validation.textContent = message;
     elements.validation.hidden = !message;
     elements.copyConfig.disabled = Boolean(message);
+    elements.output.closest(".yaml").classList.toggle("yaml-invalid", Boolean(message));
     elements.nativeInspect.hidden = !isNative || Boolean(message);
     if (message) {
       elements.output.textContent = `# ${message}`;
