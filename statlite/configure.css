@@ -80,6 +80,7 @@ h1, h2, h3, p { margin-top: 0; }
 .selected-check { position: absolute; top: 14px; right: 14px; display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--green); color: #041008; font-size: 12px; font-weight: 900; opacity: 0; transform: scale(.75); transition: .16s ease; }
 .integration-card input:checked + .card-content .selected-check { opacity: 1; transform: scale(1); }
 
+.native-mark img { max-width: 36px; max-height: 36px; }
 .integration-mark { display: grid; width: 46px; height: 46px; place-items: center; color: var(--soft); }
 .spring-mark svg { width: 45px; fill: #6db33f; }
 .spring-mark .stem { fill: none; stroke: #d7efc7; stroke-linecap: round; stroke-width: 2; }
@@ -103,8 +104,8 @@ h1, h2, h3, p { margin-top: 0; }
 .form-grid { display: grid; grid-template-columns: 1fr 116px; gap: 18px 12px; }
 .full { grid-column: 1 / -1; }
 .field span { display: block; margin-bottom: 7px; color: var(--soft); font-size: 12px; font-weight: 700; }
-.field input { width: 100%; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 8px; outline: 0; background: #080d0a; color: var(--strong); padding: 10px 12px; }
-.field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-wash); }
+.field :is(input, select) { width: 100%; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 8px; outline: 0; background: #080d0a; color: var(--strong); padding: 10px 12px; }
+.field :is(input, select):focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-wash); }
 
 .toggle { display: flex; align-items: center; gap: 11px; margin-top: 3px; cursor: pointer; }
 .toggle > input { position: absolute; opacity: 0; }
@@ -126,6 +127,7 @@ h1, h2, h3, p { margin-top: 0; }
 .copy-icon { position: relative; width: 13px; height: 13px; flex: 0 0 13px; border: 1px solid currentColor; border-radius: 2px; }
 .copy-icon::before { content: ""; position: absolute; top: -4px; left: -4px; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 2px; background: var(--panel-raised); }
 .yaml { min-height: 252px; margin: 0; overflow: auto; color: #dce7df; font: 13px/1.75 var(--mono); tab-size: 2; white-space: pre; }
+.yaml.yaml-invalid { white-space: pre-wrap; overflow-wrap: anywhere; }
 .custom-note { display: flex; gap: 9px; margin: 20px 0 0; border-top: 1px solid var(--border); padding-top: 17px; color: var(--muted); font-size: 12px; }
 .custom-note span { color: var(--green); }
 

@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies</title>
+      <link>https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html</guid>
+      <description>Monitor Spring Boot, Django, Flask, Fastify, Traefik and other apps with StatLite, one Go binary with SQLite history and a built-in dashboard.</description>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/img/statlite-dashboard.webp" />
+    </item>
+    <item>
       <title>Java Container Memory Footprint: Running More Applications on the Same Hardware</title>
       <link>https://pvrlabs.xyz/articles/java-container-memory-footprint.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/java-container-memory-footprint.html</guid>
@@ -269,7 +278,7 @@
       <title>Monitoring a FastAPI App on a Small VPS</title>
       <link>https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html</guid>
-      <description>Try practical FastAPI monitoring locally, then run the same small StatLite and SQLite setup alongside an application on a VPS.</description>
+      <description>Monitor a FastAPI app on a small VPS with prometheus-fastapi-instrumentator and StatLite. Track requests, HTTP errors, and average latency in SQLite.</description>
       <pubDate>Tue, 22 Sep 2026 00:00:00 -0700</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/fastapi-monitoring-og.png" />
@@ -278,7 +287,7 @@
       <title>Lightweight Express.js Monitoring Without Prometheus and Grafana</title>
       <link>https://pvrlabs.xyz/articles/lightweight-express-monitoring.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/lightweight-express-monitoring.html</guid>
-      <description>Chart Express traffic, errors, latency, and Node.js memory with a small /statlite/metrics helper and StatLite, without operating Prometheus and Grafana.</description>
+      <description>Monitor Express traffic, errors, latency, and optional Node.js process metrics with express-prom-bundle and StatLite, without running Prometheus or Grafana.</description>
       <pubDate>Mon, 21 Sep 2026 00:00:00 -0700</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/express-monitoring-og.jpg" />

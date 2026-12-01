@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="PVR Labs">
     <meta property="og:description" content="Monitor HTTP requests, errors and response latency for applications behind Caddy using per-host metrics and StatLite, without changing application code.">
     <meta property="article:published_time" content="2026-10-23T00:00:00-07:00">
-    <meta property="article:modified_time" content="2026-10-23T00:00:00-07:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00-08:00">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="og:image" content="https://pvrlabs.xyz/articles/img/monitoring-applications-behind-caddy/cover.png">
     <meta property="og:image:type" content="image/png">
@@ -57,7 +57,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-10-23T00:00:00-07:00",
-      "dateModified": "2026-10-23T00:00:00-07:00",
+      "dateModified": "2026-11-30T00:00:00-08:00",
       "image": "https://pvrlabs.xyz/articles/img/monitoring-applications-behind-caddy/cover.png"
     }
     </script>
@@ -124,7 +124,7 @@ targets:
 <p>The applications can use different languages or frameworks. For this HTTP view, Caddy supplies the metrics, so neither application needs an application-specific metrics helper. Separate hostnames are the boundary here; this configuration does not divide applications mounted under different paths on one hostname.</p>
 <h2 id="deeper-monitoring">When deeper monitoring is useful</h2>
 <p>Direct Spring Boot integration can add application health, database health when configured, JVM memory, process CPU, and startup/restart information. That is optional additional context, not a prerequisite for monitoring Spring's HTTP traffic through Caddy. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/spring.md">Spring monitoring guide</a> for setup and the experiment's <a href="https://github.com/PVRLabs/experiments/blob/main/statlite/caddy-app-monitoring/screenshots/spring-direct.png">direct Spring dashboard</a> for an example. Proxy and application latency measure different boundaries.</p>
-<p>Direct framework integrations also cover <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/quarkus.md">Quarkus</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/micronaut.md">Micronaut</a>. Application-side recipes are available for <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/express.md">Express</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/fastapi.md">FastAPI</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/django.md">Django</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/net-http.md">Go net/http</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/gin.md">Gin</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/java/javalin.md">Javalin</a>. These recipes add process CPU and runtime-memory visibility alongside HTTP metrics, and require integration code in the application. Follow each guide for its setup and deployment limits.</p>
+<p>Direct framework integrations also cover <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/quarkus.md">Quarkus</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/micronaut.md">Micronaut</a>. With StatLite 0.9.0 or later, you can also scrape framework exporters directly for <a href="/articles/lightweight-express-monitoring.html">Express</a>, <a href="/articles/monitoring-fastapi-app-small-vps.html">FastAPI</a>, and <a href="/articles/prometheus-grafana-explained.html#django-with-statlite">Django</a>. StatLite Metrics v1 recipes are available for <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/net-http.md">Go net/http</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/gin.md">Gin</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/java/javalin.md">Javalin</a>. Follow each guide for its setup and coverage.</p>
 <h2>Limits and further reading</h2>
 <p>Caddy monitors HTTP traffic that passes through it. Bypass traffic and background jobs are outside this view. Average response latency describes what Caddy observes, not isolated application execution time or tail latency.</p>
 <p>A Caddy target marked <strong>UP</strong> means StatLite successfully collected Caddy metrics. It does not verify upstream application health. An application can return errors while Caddy continues reporting metrics successfully.</p>

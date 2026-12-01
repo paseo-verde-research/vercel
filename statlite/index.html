@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A0A0A">
-    <title>StatLite - Lightweight Spring Boot Monitoring</title>
-    <meta name="description" content="StatLite turns Spring Boot Actuator metrics into a lightweight self-hosted dashboard with local SQLite history, well suited to small VPS deployments. Quarkus, Micronaut, and other applications are also supported.">
+    <title>StatLite - Lightweight Monitoring for Spring Boot and Beyond</title>
+    <meta name="description" content="StatLite turns Spring Boot Actuator metrics into a lightweight self-hosted dashboard with local SQLite history, well suited to small VPS deployments. Native integrations include Traefik, FastAPI, Django, Flask, Express, and Fastify.">
     <link rel="canonical" href="https://pvrlabs.xyz/statlite/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pvrlabs.xyz/statlite/">
-    <meta property="og:title" content="StatLite - Lightweight Spring Boot Monitoring">
+    <meta property="og:title" content="StatLite - Lightweight Monitoring for Spring Boot and Beyond">
     <meta property="og:site_name" content="StatLite">
-    <meta property="og:description" content="Lightweight, self-hosted Spring Boot monitoring with local SQLite history, well suited to small VPS deployments. Quarkus, Micronaut, and other applications are also supported.">
+    <meta property="og:description" content="Lightweight, self-hosted Spring Boot monitoring with local SQLite history, well suited to small VPS deployments. Native integrations include Traefik, FastAPI, Django, Flask, Express, and Fastify.">
     <meta property="og:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="StatLite - Lightweight Spring Boot Monitoring">
-    <meta name="twitter:description" content="Lightweight, self-hosted Spring Boot monitoring with local SQLite history, well suited to small VPS deployments. Quarkus, Micronaut, and other applications are also supported.">
+    <meta name="twitter:title" content="StatLite - Lightweight Monitoring for Spring Boot and Beyond">
+    <meta name="twitter:description" content="Lightweight, self-hosted Spring Boot monitoring with local SQLite history, well suited to small VPS deployments. Native integrations include Traefik, FastAPI, Django, Flask, Express, and Fastify.">
     <meta name="twitter:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
 
     <script type="application/ld+json">
@@ -31,7 +31,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "applicationCategory": "DeveloperApplication",
-      "description": "A lightweight self-hosted dashboard for Spring Boot Actuator, well suited to small VPS deployments, with support for Quarkus, Micronaut, and applications exposing the StatLite Metrics v1 profile.",
+      "description": "A lightweight self-hosted dashboard for Spring Boot Actuator, well suited to small VPS deployments, with native integrations for Quarkus, Micronaut, Caddy, Traefik, FastAPI, Django, Flask, Express, and Fastify, plus the StatLite Metrics v1 format.",
       "url": "https://pvrlabs.xyz/statlite/",
       "license": "https://opensource.org/licenses/MIT"
     }
@@ -71,8 +71,8 @@
     <section class="hero-section">
         <div class="container hero-grid">
             <div class="hero-copy">
-                <h1>Lightweight monitoring for Spring Boot</h1>
-                <p class="hero-description">Turn Spring Boot Actuator into a self-hosted dashboard with history, charts, restart detection, and local SQLite storage. Quarkus, Micronaut, and other applications can use the same dashboard.</p>
+                <h1>Lightweight monitoring for Spring Boot and beyond</h1>
+                <p class="hero-description">Turn Spring Boot Actuator into a self-hosted dashboard with history, charts, restart detection, and local SQLite storage. Use the same dashboard with native integrations for Traefik, FastAPI, Django, Flask, Express, and Fastify.</p>
                 <p class="proof-line">One Go binary. About 15 MiB idle. No external monitoring services.</p>
                 <div class="hero-actions">
                     <a href="#install" class="button button-primary">Install StatLite</a>
@@ -154,9 +154,10 @@
             <div class="integration-copy">
                 <h2>Built for Spring Boot, usable beyond it</h2>
                 <p>Spring Boot Actuator already exposes useful metrics. StatLite turns them into a lightweight, self-hosted dashboard with history and charts, without requiring a full Prometheus and Grafana stack. Quarkus and Micronaut are supported through Micrometer metrics too.</p>
-                <p>For applications behind Caddy, StatLite can monitor HTTP requests, errors, and average response times without modifying individual applications. It's a practical option for small VPS deployments running multiple services.</p>
-                <p>Other integrations include <a href="/articles/lightweight-express-monitoring.html">Express</a>, <a href="/articles/monitoring-fastapi-app-small-vps.html">FastAPI</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/django.md">Django</a>, with guides and recipes for exposing useful application metrics. A simple JSON metrics profile also makes it possible to integrate additional applications without a heavyweight monitoring SDK.</p>
-                <div class="hero-actions"><a href="/articles/lightweight-spring-boot-monitoring.html" class="button button-primary">Read the Spring Boot guide</a><a href="/articles/monitoring-applications-behind-caddy.html" class="button button-secondary">Caddy monitoring guide</a></div>
+                <p>For applications behind Caddy or Traefik, StatLite can monitor HTTP requests, errors, and average response times without modifying individual applications. It's a practical option for small VPS deployments running multiple services.</p>
+                <p>StatLite Metrics v1 is a fully supported JSON format for applications that expose their own metrics.</p>
+                <p>See the <a href="/articles/lightweight-application-monitoring-statlite.html">native monitoring overview</a> for setup examples and the 512 MiB VM results.</p>
+                <div class="hero-actions"><a href="/articles/lightweight-spring-boot-monitoring.html" class="button button-primary">Read the Spring Boot guide</a><a href="/statlite/configure.html" class="button button-secondary">Choose an integration</a></div>
             </div>
             <div class="integration-details">
                 <div class="integration-list">
@@ -177,8 +178,32 @@
                         <p>Monitor requests, HTTP errors, and average response time through Caddy without application instrumentation. Requires StatLite 0.7.0+. Tested with Caddy 2.11.4. HTTP charts only; application health and resources are unavailable. <a href="/statlite/configure.html">Configure StatLite</a> to get started.</p>
                     </div>
                     <div>
+                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md">Traefik</a></h3>
+                        <p>Requests, HTTP errors, and latency for one provider-qualified service.</p>
+                    </div>
+                    <div>
+                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md">FastAPI</a></h3>
+                        <p>HTTP metrics from prometheus-fastapi-instrumentator, with a shared-registry recipe for two workers.</p>
+                    </div>
+                    <div>
+                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md">Django</a></h3>
+                        <p>HTTP metrics from django-prometheus, with latency available through a separate listener.</p>
+                    </div>
+                    <div>
+                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/flask.md">Flask</a></h3>
+                        <p>HTTP metrics from the default prometheus-flask-exporter setup.</p>
+                    </div>
+                    <div>
+                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md">Express</a></h3>
+                        <p>HTTP metrics from express-prom-bundle, with optional process metrics.</p>
+                    </div>
+                    <div>
+                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md">Fastify</a></h3>
+                        <p>HTTP metrics from fastify-metrics, with a recipe that includes unmatched requests.</p>
+                    </div>
+                    <div>
                         <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#statlite-metrics-v1">StatLite Metrics v1</a></h3>
-                        <p>A fixed JSON profile for lightweight application integrations, with guides for <a href="/articles/monitoring-fastapi-app-small-vps.html">FastAPI</a>, <a href="/articles/lightweight-express-monitoring.html">Express</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/django.md">Django</a>. The Express article shows how to expose <code>/statlite/metrics</code>, and <a href="/statlite/configure.html">Configure StatLite</a> generates the matching target configuration.</p>
+                        <p>A fully supported JSON metrics format with examples for Python, Node.js, Go, and Java.</p>
                     </div>
                     <div>
                         <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#statlite-self-monitoring">Self-monitoring</a></h3>

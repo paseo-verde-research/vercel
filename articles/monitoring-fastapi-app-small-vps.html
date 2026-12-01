@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monitoring a FastAPI App on a Small VPS | StatLite</title>
-    <meta name="description" content="Try practical FastAPI monitoring locally, then run the same small StatLite and SQLite setup alongside an application on a VPS.">
+    <meta name="description" content="Monitor a FastAPI app on a small VPS with prometheus-fastapi-instrumentator and StatLite. Track requests, HTTP errors, and average latency in SQLite.">
     <meta name="author" content="Ted Kupolov">
     <link rel="canonical" href="https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html">
     <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
@@ -12,16 +12,16 @@
     <meta property="og:url" content="https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html">
     <meta property="og:title" content="Monitoring a FastAPI App on a Small VPS">
     <meta property="og:site_name" content="PVR Labs">
-    <meta property="og:description" content="Try practical FastAPI monitoring locally, then run the same small StatLite and SQLite setup alongside an application on a VPS.">
+    <meta property="og:description" content="Monitor a FastAPI app on a small VPS with prometheus-fastapi-instrumentator and StatLite. Track requests, HTTP errors, and average latency in SQLite.">
     <meta property="article:published_time" content="2026-09-22T00:00:00-07:00">
-    <meta property="article:modified_time" content="2026-09-22T00:00:00-07:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00-08:00">
     <meta property="og:image" content="https://pvrlabs.xyz/articles/img/fastapi-monitoring-og.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1774">
     <meta property="og:image:height" content="887">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Monitoring a FastAPI App on a Small VPS">
-    <meta name="twitter:description" content="Try practical FastAPI monitoring locally, then run the same small StatLite and SQLite setup alongside an application on a VPS.">
+    <meta name="twitter:description" content="Monitor a FastAPI app on a small VPS with prometheus-fastapi-instrumentator and StatLite. Track requests, HTTP errors, and average latency in SQLite.">
     <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/fastapi-monitoring-og.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Monitoring a FastAPI App on a Small VPS",
-      "description": "Try practical FastAPI monitoring locally, then run the same small StatLite and SQLite setup alongside an application on a VPS.",
+      "description": "Monitor a FastAPI app on a small VPS with prometheus-fastapi-instrumentator and StatLite. Track requests, HTTP errors, and average latency in SQLite.",
       "mainEntityOfPage": "https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html",
       "author": {
         "@type": "Person",
@@ -50,7 +50,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-09-22T00:00:00-07:00",
-      "dateModified": "2026-09-22T00:00:00-07:00",
+      "dateModified": "2026-11-30T00:00:00-08:00",
       "image": "https://pvrlabs.xyz/articles/img/fastapi-monitoring-og.png"
     }
     </script>
@@ -70,7 +70,28 @@
     <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> · September 22, 2026</div>
     <div class="article-body">
         <p>You have a FastAPI application that you want to run on a small VPS. Once real traffic arrives, you want practical answers: how much traffic is coming in, which HTTP errors appear, whether latency is changing, and whether the process or server is under pressure.</p>
-        <p>You do not need a VPS to try the setup in this article. I ran the example locally, where FastAPI exposes one small metrics endpoint and StatLite stores the resulting history in SQLite. The same simple setup can run alongside a small FastAPI deployment on a VPS without adding Prometheus, Grafana, or another monitoring database.</p>
+        <p>With StatLite 0.9.0 and later, FastAPI can expose a Prometheus-format endpoint using <code>prometheus-fastapi-instrumentator</code>. StatLite scrapes FastAPI directly and stores the results in SQLite. You can try the same setup locally before putting it on a VPS.</p>
+
+        <h2>Set up the native FastAPI target</h2>
+        <p>Install <code>prometheus-fastapi-instrumentator</code> and attach it to your FastAPI app before starting Uvicorn. This setup records exact HTTP statuses and excludes the metrics route from its own traffic.</p>
+        <pre data-lang="bash"><code>python -m pip install prometheus-fastapi-instrumentator</code></pre>
+        <pre data-lang="python"><code>from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator(
+    should_group_status_codes=False,
+    excluded_handlers=[r"^/metrics$"],
+).instrument(app).expose(app)</code></pre>
+        <p>Add a target for the direct metrics URL. Keep its path aligned with the exporter’s metrics route.</p>
+        <pre data-lang="yaml"><code>targets:
+  - name: api
+    type: fastapi
+    url: http://127.0.0.1:8000/metrics</code></pre>
+        <p>Send application traffic before inspecting the endpoint:</p>
+        <pre data-lang="bash"><code>statlite inspect --type fastapi http://127.0.0.1:8000/metrics</code></pre>
+        <p>This recipe reports requests, exact 404s, 4xx and 5xx errors, and average latency when the histogram counts match. The exporter’s default grouped statuses provide aggregate 4xx and 5xx counts. A single process can also report CPU and restart detection with Linux process metrics. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md">native FastAPI guide</a> gives a separate two-worker shared-registry recipe for HTTP metrics. Runtime heap and application health are unavailable through the native profile.</p>
+
+        <h2 id="statlite-metrics-v1">Alternative with StatLite Metrics v1</h2>
+        <p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/fastapi.md">FastAPI Metrics v1 guide</a> uses a small JSON endpoint and includes traced Python allocations. The screenshot and remaining steps use that helper with one worker.</p>
         <figure data-gallery>
             <a class="screenshot-link" href="/articles/img/fastapi-statlite-dashboard-full.jpg" aria-label="Open the FastAPI StatLite dashboard screenshot at full size">
                 <img src="/articles/img/fastapi-statlite-dashboard.webp" width="1600" height="952" loading="eager" decoding="async" alt="StatLite dashboard showing FastAPI baseline traffic, distinct 404 and aggregate 4xx errors, a 5xx spike, recovery, latency, and runtime memory">
@@ -91,8 +112,8 @@
             </figure>
         </dialog>
 
-        <h2>What you get</h2>
-        <p>The FastAPI integration gives StatLite enough information to show:</p>
+        <h3>What the JSON helper reports</h3>
+        <p>The Metrics v1 helper gives StatLite enough information to show:</p>
         <ul>
             <li>request traffic and 404, 4xx, and 5xx responses;</li>
             <li>average request latency;</li>
@@ -111,7 +132,7 @@
         <p>Copy the complete helper from the canonical guide into your application and register the middleware and route shown below. No StatLite SDK or package and no additional third-party monitoring runtime dependency are required. The helper uses Python's standard library; registration uses FastAPI. You can inspect, modify, test, and review this application-owned source with your usual development and security tools.</p>
         <p>The helper makes no outbound network requests, sends no telemetry to PVR Labs or another external service, and performs no database I/O during snapshot collection. Your own StatLite instance pulls aggregate request and error counts, cumulative duration, process CPU, traced Python allocations, uptime, start time, status, and schema/integration identifiers. The response contains no request or response bodies, headers, URL lists, or user identifiers. The helper enables <code>tracemalloc</code> if needed; allocation tracing adds CPU and memory overhead to evaluate with your application.</p>
 
-        <h2>Quick start</h2>
+        <h2>Run the Metrics v1 demo</h2>
         <p>The repository contains a <a href="https://github.com/PVRLabs/statlite/tree/main/examples/python-fastapi-demo" target="_blank" rel="noopener noreferrer">runnable FastAPI demo</a>. If the <code>statlite</code> executable is not installed, follow the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/install.md" target="_blank" rel="noopener noreferrer">installation guide</a> first. This is intentionally a local trial; from the demo directory:</p>
         <ol>
             <li>Create the environment and install the pinned dependencies:
@@ -180,10 +201,11 @@ targets:
 
         <h2>Next steps</h2>
         <ul>
-            <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/fastapi.md" target="_blank" rel="noopener noreferrer">FastAPI integration guide</a></li>
+            <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md">Native FastAPI target guide</a></li>
+            <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/python/fastapi.md" target="_blank" rel="noopener noreferrer">FastAPI Metrics v1 guide</a></li>
             <li><a href="https://github.com/PVRLabs/statlite/tree/main/examples/python-fastapi-demo" target="_blank" rel="noopener noreferrer">Runnable FastAPI demo</a></li>
         </ul>
-        <p>For a small FastAPI deployment, this is the whole monitoring path:</p>
+        <p>The Metrics v1 demo uses this monitoring path:</p>
         <pre data-lang="text"><code>FastAPI middleware
        |
 /statlite/metrics
@@ -194,7 +216,7 @@ targets:
        |
     dashboard</code></pre>
         <p>Once you are happy with it locally, run StatLite alongside the FastAPI application on the VPS and keep both the metrics endpoint and dashboard private.</p>
-        <p>Start small. If you later need arbitrary metrics, labels, PromQL, tracing, fleet-wide aggregation, or sophisticated alerting, choose a system designed for that larger problem.</p>
+        <p>For the differences between direct scraping and a full metrics stack, see <a href="/articles/prometheus-grafana-explained.html">what Prometheus and Grafana do for your web app</a>.</p>
     <section class="article-comments" aria-labelledby="discussion-heading">
         <h2 id="discussion-heading">Discussion</h2>
         <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>

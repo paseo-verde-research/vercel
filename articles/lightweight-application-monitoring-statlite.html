@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="Monitor Spring Boot, Django, Flask, Fastify, Traefik and other apps with StatLite, one Go binary with SQLite history and a built-in dashboard.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html">
+    <meta property="og:title" content="Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Monitor Spring Boot, Django, Flask, Fastify, Traefik and other apps with StatLite, one Go binary with SQLite history and a built-in dashboard.">
+    <meta property="article:published_time" content="2026-11-30T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00-08:00">
+    <meta property="article:section" content="Monitoring / StatLite">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="2926">
+    <meta property="og:image:height" content="1804">
+    <meta property="og:image:alt" content="StatLite dashboard showing Spring Boot health, HTTP requests and errors, latency, JVM memory and CPU.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies">
+    <meta name="twitter:description" content="Monitor Spring Boot, Django, Flask, Fastify, Traefik and other apps with StatLite, one Go binary with SQLite history and a built-in dashboard.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
+    <meta name="twitter:image:alt" content="StatLite dashboard showing Spring Boot health, HTTP requests and errors, latency, JVM memory and CPU.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies",
+      "description": "Monitor Spring Boot, Django, Flask, Fastify, Traefik and other apps with StatLite, one Go binary with SQLite history and a built-in dashboard.",
+      "url": "https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30T00:00:00-08:00",
+      "articleSection": "Monitoring / StatLite",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "image": "https://pvrlabs.xyz/img/statlite-dashboard.webp"
+    }
+    </script>
+    <style>
+        .monitoring-comparison { overflow-x: auto; }
+        .monitoring-comparison table { width: 100%; border-collapse: collapse; }
+        .monitoring-comparison th, .monitoring-comparison td {
+            padding: .55rem .7rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+        }
+    </style>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main>
+<article class="article-page">
+    <nav class="article-product-nav" aria-label="Article navigation">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+    </nav>
+    <h1>Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> · <time datetime="2026-11-30">November 30, 2026</time></div>
+    <div class="article-body">
+        <p>Spring Boot Actuator is the starting point for StatLite, the lightweight monitoring tool built at PVR Labs. StatLite 0.9.0 adds six native integrations for Traefik, FastAPI, Django, Flask, Express and Fastify. A single Go binary scrapes the endpoints, stores history in local SQLite and serves the dashboard. The native integrations use the framework’s established metrics library or the proxy’s built-in exporter. They run without a Prometheus server, Grafana or StatLite-specific instrumentation.</p>
+        <p>The dashboard charts request rates, HTTP errors and average latency where the source provides compatible measurements. Some integrations also provide process CPU, heap or restart signals. The dashboard’s Attention section automatically flags elevated HTTP 5xx rates when enough recent request and error data is available. <a href="/statlite/demo.html">See the dashboard with simulated traffic</a>.</p>
+
+        <h2 id="choosing">Choose the metric source that suits the app</h2>
+        <div class="monitoring-comparison">
+            <table>
+                <thead><tr><th scope="col">Source</th><th scope="col">When to use it</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row"><a href="/articles/lightweight-spring-boot-monitoring.html">Spring Boot Actuator</a></th><td>Use the built-in Spring endpoints for HTTP, JVM and process metrics, with health reporting when configured.</td></tr>
+                    <tr><th scope="row"><a href="#framework-exporters">Framework-native exporter</a></th><td>Scrape an established exporter for application HTTP metrics and the runtime signals that exporter provides.</td></tr>
+                    <tr><th scope="row"><a href="#reverse-proxies">Reverse proxy</a></th><td>Track HTTP traffic by Caddy host or Traefik service with no backend changes.</td></tr>
+                    <tr><th scope="row"><a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md">StatLite Metrics v1</a></th><td>Use the fully supported JSON format for explicit application health, custom instrumentation that maps to supported fields, or apps without a suitable native integration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="framework-exporters">Scrape a framework’s Prometheus metrics directly</h2>
+        <p>Enable the exporter in your app, point a StatLite target at the metrics endpoint, and open the dashboard after two usable polls. In the examples, the app and StatLite share a host. Keep the endpoint on loopback or a private network, and add the target fragment to your existing <code>statlite.yaml</code>. <a href="/statlite/configure.html">Configure StatLite</a> generates a complete starter file.</p>
+        <p>For Java, start with the <a href="/articles/lightweight-spring-boot-monitoring.html">Spring Boot Actuator setup</a>. <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/quarkus.md">Quarkus</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/micronaut.md">Micronaut</a> use their Micrometer endpoints. The <a href="/articles/monitoring-fastapi-app-small-vps.html">FastAPI article</a> covers <code>prometheus-fastapi-instrumentator</code>, and the <a href="/articles/lightweight-express-monitoring.html">Express article</a> covers <code>express-prom-bundle</code>.</p>
+
+        <h3 id="django">Django with django-prometheus</h3>
+        <p>Install <code>django-prometheus</code>, add <code>django_prometheus</code> to <code>INSTALLED_APPS</code>, and put the exporter’s <code>PrometheusBeforeMiddleware</code> first and <code>PrometheusAfterMiddleware</code> last in <code>MIDDLEWARE</code>. For inline metrics, include the exporter URLs at the root without a namespace:</p>
+        <pre data-lang="python"><code>from django.urls import include, path
+
+urlpatterns += [path("", include("django_prometheus.urls"))]</code></pre>
+        <pre data-lang="yaml"><code>targets:
+  - name: django-app
+    type: django
+    url: http://127.0.0.1:8000/metrics
+    django_metrics_mode: inline</code></pre>
+        <p>Inline mode reports requests and exact 404, 4xx and 5xx counts. For average latency, remove the inline URL include and start a separate Prometheus listener once in the single-process WSGI entry point. It uses the same registry as the Django middleware:</p>
+        <pre data-lang="python"><code>from django.core.wsgi import get_wsgi_application
+from prometheus_client import start_http_server
+
+application = get_wsgi_application()
+start_http_server(8001, addr="127.0.0.1")</code></pre>
+        <pre data-lang="yaml"><code>targets:
+  - name: django-app
+    type: django
+    url: http://127.0.0.1:8001/metrics
+    django_metrics_mode: separate</code></pre>
+        <p>Use one WSGI process. Both modes can expose process CPU and restart signals with Linux process metrics. Runtime heap and application health are unavailable. Separate-mode latency requires matching histogram and completed-response counts. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md">Django target guide</a>.</p>
+
+        <h3 id="flask">Flask with prometheus-flask-exporter</h3>
+        <p>Install <code>prometheus-flask-exporter</code> and initialize it with its defaults when creating the app. It serves <code>/metrics</code> on the application listener and excludes its own scrapes.</p>
+        <pre data-lang="python"><code>from flask import Flask
+from prometheus_flask_exporter import PrometheusMetrics
+
+app = Flask(__name__)
+metrics = PrometheusMetrics(app)</code></pre>
+        <pre data-lang="yaml"><code>targets:
+  - name: flask-app
+    type: flask
+    url: http://127.0.0.1:8000/metrics</code></pre>
+        <p>One serving process provides requests, exact 404s, 4xx and 5xx, and average latency when the histogram matches the completed responses. Compatible process metrics add CPU and restart detection. Application health and runtime heap are unavailable. The default exporter uses concrete paths in its histogram. If the scrape exceeds StatLite’s 256-duration-tuple limit, request and error counts continue while latency is unavailable. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/flask.md">Flask target guide</a>.</p>
+
+        <h3 id="fastify">Fastify with fastify-metrics</h3>
+        <p>Install <code>fastify-metrics</code> in your Fastify 5 app. Register it before your routes, inside your async startup function. Enable unmatched-route tracking and exclude scrapes from the exporter’s histogram:</p>
+        <pre data-lang="javascript"><code>await app.register(require('fastify-metrics'), {
+  routeMetrics: { registeredRoutesOnly: false },
+  endpoint: { url: '/metrics', config: { disableMetrics: true } },
+});</code></pre>
+        <pre data-lang="yaml"><code>targets:
+  - name: fastify-app
+    type: fastify
+    url: http://127.0.0.1:3000/metrics</code></pre>
+        <p>The configured recipe covers requests, exact 404s, 4xx and 5xx, and average latency when histogram counts match. It also provides CPU, V8 heap and process restart signals. Use one worker and a direct metrics URL. Application health is unavailable, and exceeding 256 request tuples fails the poll. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md">Fastify target guide</a>.</p>
+
+        <h2 id="reverse-proxies">Monitor HTTP traffic at the reverse proxy</h2>
+        <p>If you only need HTTP metrics, collect them at the proxy without changing your backend applications. <a href="/articles/monitoring-applications-behind-caddy.html">Caddy reports per-host HTTP metrics</a>. Traefik reports per-service HTTP metrics. In both cases, requests, errors and latency reflect what the proxy sees. Backend application health, CPU, heap and restart information require a direct application integration.</p>
+        <p>For Traefik, merge a dedicated Prometheus listener into the proxy’s static configuration:</p>
+        <pre data-lang="yaml"><code>entryPoints:
+  observability:
+    address: "127.0.0.1:8082"
+metrics:
+  prometheus:
+    entryPoint: observability
+    addServicesLabels: true</code></pre>
+        <p>Send traffic through the route, then copy the exact <code>service</code> label from <code>traefik_service_requests_total</code>. Include the provider suffix, such as <code>alpha@file</code>:</p>
+        <pre data-lang="yaml"><code>targets:
+  - name: alpha-via-traefik
+    type: traefik
+    url: http://127.0.0.1:8082/metrics
+    service: alpha@file</code></pre>
+        <p>Use a separate StatLite target for each service you want to monitor. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md">Traefik target guide</a> covers typed inspection, service selection and how reloads affect the baseline.</p>
+
+        <h2 id="resource-usage">What StatLite used on a 512 MiB Linux VM</h2>
+        <p>During v0.9.0 certification, we compared v0.8.0 and the v0.9.0 candidate on the same Linux VM, configured with 512 MiB of RAM, one vCPU and no swap. Each build ran twice with three Metrics v1 targets, two-second polls, copies of the same SQLite snapshot and dashboard requests once per second. We observed no meaningful resource regression in those runs. Steady median StatLite RSS was 17.02–17.12 MiB for v0.8.0 and 16.92–16.97 MiB for the v0.9.0 candidate.</p>
+        <p>In a separate nine-target stress run, six native targets scraped overlapping exporter responses close to the decoded response limit. StatLite peaked at <strong>24.32 MiB RSS</strong>. That is resident memory for the StatLite process during this workload. The figure excludes the monitored applications and their exporters, which need their own memory budget.</p>
+
+        <h2 id="getting-started">Get started</h2>
+        <p><a href="/statlite/#install">Install StatLite</a>, then <a href="/statlite/configure.html">generate a starter configuration</a> for your integration.</p>
+    <section class="article-comments" aria-labelledby="discussion-heading">
+        <h2 id="discussion-heading">Discussion</h2>
+        <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+        <script src="https://giscus.app/client.js"
+                data-repo="PVRLabs/experiments"
+                data-repo-id="R_kgDOT9zNzA"
+                data-category="Article Comments"
+                data-category-id="DIC_kwDOT9zNzM4DL41t"
+                data-mapping="pathname"
+                data-strict="1"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="dark"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </section>
+    </div>
+</article>
+</main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/article-highlighting.js" defer></script>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

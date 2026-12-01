@@ -3,6 +3,12 @@
 
   const integrations = {
     caddy: { type: "caddy", path: "/metrics" },
+    traefik: { type: "traefik", port: "8082" },
+    fastapi: { type: "fastapi", port: "8000" },
+    django: { type: "django", port: "8000" },
+    flask: { type: "flask", port: "8000" },
+    express: { type: "express", port: "3000" },
+    fastify: { type: "fastify", port: "3000" },
     spring: { type: "spring", path: "/actuator" },
     micronaut: { type: "micronaut", path: "/prometheus" },
     quarkus: { type: "quarkus", path: "/q/metrics" },
@@ -25,50 +31,95 @@
     caddyHost: document.querySelector("#caddy-host"),
     frameworkGuides: document.querySelector("#framework-guides"),
     copyConfig: document.querySelector("#copy-config"),
-    caddyValidation: document.querySelector("#caddy-validation"),
+    validation: document.querySelector("#endpoint-validation"),
+    metricsPath: document.querySelector("#metrics-path"),
+    service: document.querySelector("#traefik-service"),
+    djangoMode: document.querySelector("#django-mode"),
+    nativeInspect: document.querySelector("#native-inspect"),
+    nativeCommand: document.querySelector("#native-inspect-command"),
     copyStatus: document.querySelector("#copy-status")
   };
 
   const selectedValue = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
 
-  const yamlScalar = (value) => {
-    const cleaned = value.trim();
-    if (/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(cleaned)) return cleaned;
-    return JSON.stringify(cleaned || "my-app");
+  const portDefault = (integration) => {
+    if (integration === "django" && elements.djangoMode.value === "separate") return "8001";
+    return integrations[integration]?.port || "8080";
   };
 
-  const urlHost = (value) => {
-    const host = value.trim() || "localhost";
-    if (host.includes(":") && !(host.startsWith("[") && host.endsWith("]"))) {
-      return `[${host}]`;
-    }
+  const urlHost = (host) => {
+    if (host.includes(":") && !host.startsWith("[")) return `[${host}]`;
     return host;
   };
 
-  const buildUrl = (integration) => {
-    if (integration === "caddy") return JSON.stringify(elements.caddyUrl.value.trim());
-    const scheme = elements.https.checked ? "https" : "http";
-    const host = urlHost(elements.host.value);
-    const port = elements.port.value.trim() || "8080";
-    return `${scheme}://${host}:${port}${integrations[integration].path}`;
+  const validHttpUrl = (value) => {
+    if (/[\s\\?#]/u.test(value) || /%(?![A-Fa-f0-9]{2})/.test(value)) return false;
+    try {
+      const url = new URL(value);
+      return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password;
+    } catch {
+      return false;
+    }
   };
+
+  const shellQuote = (value) => `'${value.replaceAll("'", "'\"'\"'")}'`;
 
   const updateYaml = () => {
     const integration = selectedValue("integration");
     if (integration === "inspect") return;
+    const target = integrations[integration];
     const isCaddy = integration === "caddy";
-    const missingUrl = isCaddy && !elements.caddyUrl.value.trim();
-    const missingHost = isCaddy && !elements.caddyHost.value.trim();
-    const incomplete = missingUrl || missingHost;
-    elements.caddyUrl.setAttribute("aria-invalid", String(missingUrl));
-    elements.caddyHost.setAttribute("aria-invalid", String(missingHost));
-    elements.caddyValidation.hidden = !incomplete;
-    elements.copyConfig.disabled = incomplete;
-    if (incomplete) {
-      elements.output.textContent = "# Enter the Caddy metrics URL and exact host label to generate YAML.";
+    const isNative = Boolean(target.port);
+    const host = elements.host.value.trim();
+    const port = elements.port.value.trim();
+    const path = isNative ? elements.metricsPath.value.trim() : target.path;
+    const scheme = elements.https.checked ? "https" : "http";
+    const url = isCaddy ? elements.caddyUrl.value.trim() : `${scheme}://${urlHost(host)}:${port}${path}`;
+    const service = elements.service.value.trim();
+    const mode = elements.djangoMode.value;
+    const caddyHost = elements.caddyHost.value.trim();
+    const invalidHost = !isCaddy && (!host || /[\s\/\\@?#]/u.test(host));
+    const invalidPort = !isCaddy && (!/^\d{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535);
+    const invalidPath = isNative && (!path.startsWith("/") || /[\s\\?#]/u.test(path) || !validHttpUrl(`http://localhost${path}`));
+    const invalidService = integration === "traefik" && (!/^[^@\p{Cc}]+@[a-zA-Z0-9_-]+$/u.test(service) || new TextEncoder().encode(service).length > 1024);
+    const invalidUrl = !validHttpUrl(url);
+    const validation = [
+      [elements.caddyUrl, isCaddy && invalidUrl, "Enter a valid Caddy HTTP or HTTPS metrics URL."],
+      [elements.caddyHost, isCaddy && !caddyHost, "Enter the exact Caddy host label."],
+      [elements.host, invalidHost, "Enter a hostname or IP address."],
+      [elements.port, invalidPort, "Enter a port from 1 to 65535."],
+      [elements.metricsPath, invalidPath, "Enter a metrics path beginning with /, without a query or fragment."],
+      [elements.service, invalidService, "Enter a Traefik service like alpha@file."]
+    ];
+    let message = "";
+    for (const [field, invalid, error] of validation) {
+      field.setAttribute("aria-invalid", String(invalid));
+      if (invalid && !message) message = error;
+    }
+    if (invalidUrl && !message) {
+      message = "Enter a valid host and metrics endpoint.";
+      elements.host.setAttribute("aria-invalid", "true");
+    }
+    elements.validation.textContent = message;
+    elements.validation.hidden = !message;
+    elements.copyConfig.disabled = Boolean(message);
+    elements.output.closest(".yaml").classList.toggle("yaml-invalid", Boolean(message));
+    elements.nativeInspect.hidden = !isNative || Boolean(message);
+    if (message) {
+      elements.output.textContent = `# ${message}`;
       return;
     }
-    const target = integrations[integration];
+    const targetOptions = [];
+    if (isCaddy) targetOptions.push(`host: ${JSON.stringify(caddyHost)}`);
+    if (integration === "traefik") targetOptions.push(`service: ${JSON.stringify(service)}`);
+    if (integration === "django") targetOptions.push(`django_metrics_mode: ${mode}`);
+    if (isNative) {
+      const command = ["statlite", "inspect", "--type", target.type];
+      if (integration === "traefik") command.push("--service", shellQuote(service));
+      if (integration === "django") command.push("--django-metrics-mode", mode);
+      command.push(shellQuote(url));
+      elements.nativeCommand.textContent = command.join(" ");
+    }
     elements.output.textContent = `server:
   listen: 127.0.0.1:9090
 
@@ -79,10 +130,17 @@ polling:
   interval: 30s
 
 targets:
-  - name: ${yamlScalar(elements.name.value)}
+  - name: ${JSON.stringify(elements.name.value.trim() || "my-app")}
     type: ${target.type}
-    url: ${buildUrl(integration)}${integration === "caddy" ? `\n    host: ${JSON.stringify(elements.caddyHost.value.trim())}` : ""}
-`;
+    url: ${JSON.stringify(url)}
+${targetOptions.map((option) => `    ${option}\n`).join("")}`;
+  };
+
+  let previousPortDefault = "8080";
+  const updatePort = (integration) => {
+    const nextDefault = portDefault(integration);
+    if (elements.port.value === previousPortDefault) elements.port.value = nextDefault;
+    previousPortDefault = nextDefault;
   };
 
   const updateIntegration = () => {
@@ -93,10 +151,15 @@ targets:
     elements.caddyGuide.hidden = integration !== "caddy";
     document.querySelectorAll("[data-app-endpoint]").forEach((field) => { field.hidden = integration === "caddy"; });
     document.querySelectorAll("[data-caddy-endpoint]").forEach((field) => { field.hidden = integration !== "caddy"; });
+    document.querySelector("[data-native-endpoint]").hidden = !integrations[integration]?.port;
+    document.querySelector("[data-traefik-service]").hidden = integration !== "traefik";
+    document.querySelector("[data-django-mode]").hidden = integration !== "django";
+    document.querySelectorAll("[data-native-guide]").forEach((guide) => { guide.hidden = guide.dataset.nativeGuide !== integration; });
     elements.springGuide.hidden = integration !== "spring";
     elements.quarkusGuide.hidden = integration !== "quarkus";
     elements.micronautGuide.hidden = integration !== "micronaut";
     elements.frameworkGuides.hidden = integration !== "statlite-metrics";
+    if (!isInspect && integration !== "caddy") updatePort(integration);
     updateYaml();
   };
 
@@ -151,7 +214,11 @@ targets:
   document.querySelectorAll('input[name="integration"]').forEach((input) => {
     input.addEventListener("change", updateIntegration);
   });
-  [elements.name, elements.host, elements.port, elements.caddyUrl, elements.caddyHost].forEach((input) => input.addEventListener("input", updateYaml));
+  [elements.name, elements.host, elements.port, elements.caddyUrl, elements.caddyHost, elements.metricsPath, elements.service].forEach((input) => input.addEventListener("input", updateYaml));
+  elements.djangoMode.addEventListener("change", () => {
+    updatePort("django");
+    updateYaml();
+  });
   elements.https.addEventListener("change", updateYaml);
   document.querySelector("#copy-config").addEventListener("click", (event) => copyText(elements.output.textContent, event.currentTarget));
   document.querySelector("#copy-command").addEventListener("click", (event) => copyText(document.querySelector("#inspect-command").textContent, event.currentTarget));
