@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
-    <link rel="stylesheet" href="/statlite/style.css?v=20261130">
+    <link rel="stylesheet" href="/statlite/style.css?v=20261201-2">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 <body>
@@ -141,7 +141,7 @@
         <div class="container">
             <div class="section-intro section-heading"><h2>A focused view of your applications</h2></div>
             <div class="capability-grid">
-                <article class="capability-card"><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="m6 16 4-5 3 3 5-7"/><path d="M18 7h-4M18 7v4"/></svg></div><div><h3>Spring Boot Actuator</h3><p>Health, traffic, latency, CPU, memory, and restarts in one focused dashboard.</p></div></article>
+                <article class="capability-card"><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="m6 16 4-5 3 3 5-7"/><path d="M18 7h-4M18 7v4"/></svg></div><div><h3>Application metrics</h3><p>Track application health, HTTP traffic, errors, latency, CPU, memory, and restarts, depending on the integration.</p></div></article>
                 <article class="capability-card"><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="M16 2v4M8 2v2"/></svg></div><div><h3>Lightweight</h3><p>About 15 MiB idle in current measurements, with one Go binary and one local SQLite database.</p></div></article>
                 <article class="capability-card"><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h3>Local</h3><p>Self-hosted history with no external monitoring service required.</p></div></article>
                 <article class="capability-card"><div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M6 17V9M10 17V5M14 17v-3M18 17V7"/></svg></div><div><h3>Host metrics</h3><p>CPU, memory, and filesystem capacity through self-monitoring or applications that expose them.</p></div></article>
@@ -153,67 +153,41 @@
         <div class="container integration-grid">
             <div class="integration-copy">
                 <h2>Built for Spring Boot, usable beyond it</h2>
-                <p>Spring Boot Actuator already exposes useful metrics. StatLite turns them into a lightweight, self-hosted dashboard with history and charts, without requiring a full Prometheus and Grafana stack. Quarkus and Micronaut are supported through Micrometer metrics too.</p>
-                <p>For applications behind Caddy or Traefik, StatLite can monitor HTTP requests, errors, and average response times without modifying individual applications. It's a practical option for small VPS deployments running multiple services.</p>
-                <p>StatLite Metrics v1 is a fully supported JSON format for applications that expose their own metrics.</p>
-                <p>See the <a href="/articles/lightweight-application-monitoring-statlite.html">native monitoring overview</a> for setup examples and the 512 MiB VM results.</p>
-                <div class="hero-actions"><a href="/articles/lightweight-spring-boot-monitoring.html" class="button button-primary">Read the Spring Boot guide</a><a href="/statlite/configure.html" class="button button-secondary">Choose an integration</a></div>
-            </div>
-            <div class="integration-details">
-                <div class="integration-list">
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#spring-boot-actuator">Spring Boot Actuator</a></h3>
-                        <p>Health and metrics endpoints for Spring Boot applications.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#quarkus-micrometer-metrics">Quarkus</a></h3>
-                        <p>Micrometer Prometheus/OpenMetrics metrics, with optional SmallRye Health.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#micronaut-micrometer-metrics">Micronaut</a></h3>
-                        <p>Micrometer Prometheus metrics, with optional management health.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/caddy.md">Caddy HTTP monitoring</a></h3>
-                        <p>Monitor requests, HTTP errors, and average response time through Caddy without application instrumentation. Requires StatLite 0.7.0+. Tested with Caddy 2.11.4. HTTP charts only; application health and resources are unavailable. <a href="/statlite/configure.html">Configure StatLite</a> to get started.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md">Traefik</a></h3>
-                        <p>Requests, HTTP errors, and latency for one provider-qualified service.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md">FastAPI</a></h3>
-                        <p>HTTP metrics from prometheus-fastapi-instrumentator, with a shared-registry recipe for two workers.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md">Django</a></h3>
-                        <p>HTTP metrics from django-prometheus, with latency available through a separate listener.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/flask.md">Flask</a></h3>
-                        <p>HTTP metrics from the default prometheus-flask-exporter setup.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md">Express</a></h3>
-                        <p>HTTP metrics from express-prom-bundle, with optional process metrics.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md">Fastify</a></h3>
-                        <p>HTTP metrics from fastify-metrics, with a recipe that includes unmatched requests.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#statlite-metrics-v1">StatLite Metrics v1</a></h3>
-                        <p>A fully supported JSON metrics format with examples for Python, Node.js, Go, and Java.</p>
-                    </div>
-                    <div>
-                        <h3><a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#statlite-self-monitoring">Self-monitoring</a></h3>
-                        <p>StatLite monitors its own host and SQLite filesystem capacity.</p>
-                    </div>
-                </div>
+                <p>Point StatLite at your <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/spring.md" target="_blank" rel="noopener">Spring Boot Actuator</a> endpoint to track health, request volume, latency, CPU, memory, and restarts. StatLite keeps the history in local SQLite and serves its own dashboard.</p>
                 <div class="code-card"><div class="code-label">statlite.yml</div><pre><code>targets:
   - name: "my-app"
     type: "spring"
     url: "http://localhost:8080/actuator"</code></pre></div>
+                <div class="hero-actions">
+                    <a href="/articles/lightweight-spring-boot-monitoring.html" class="button button-primary">Read the Spring Boot guide</a>
+                    <a href="/statlite/configure.html" class="button button-secondary">Choose an integration</a>
+                </div>
+            </div>
+            <div class="integration-details">
+                <div class="integration-list">
+                    <div>
+                        <h3>Other Java frameworks</h3>
+                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/quarkus.md" target="_blank" rel="noopener">Quarkus</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/micronaut.md" target="_blank" rel="noopener">Micronaut</a> have native Micrometer integrations with optional health checks. <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/java/javalin.md" target="_blank" rel="noopener">Javalin</a> exposes application-owned metrics through StatLite Metrics v1.</p>
+                    </div>
+                    <div>
+                        <h3>Reverse proxies</h3>
+                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/caddy.md" target="_blank" rel="noopener">Caddy</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md" target="_blank" rel="noopener">Traefik</a> show requests, HTTP errors, and latency without changes to your apps.</p>
+                    </div>
+                    <div>
+                        <h3>Node.js</h3>
+                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md" target="_blank" rel="noopener">Express</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md" target="_blank" rel="noopener">Fastify</a> provide HTTP metrics, with optional process CPU, heap usage, and restart detection. <a href="/articles/lightweight-express-monitoring.html">Read the Express monitoring article</a>.</p>
+                    </div>
+                    <div>
+                        <h3>Python</h3>
+                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md" target="_blank" rel="noopener">FastAPI</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md" target="_blank" rel="noopener">Django</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/flask.md" target="_blank" rel="noopener">Flask</a> provide HTTP metrics through existing instrumentation libraries.</p>
+                    </div>
+                    <div>
+                        <h3>Custom metrics and self-monitoring</h3>
+                        <p>Expose your own metrics as JSON with <a href="https://github.com/PVRLabs/statlite/blob/main/docs/configuration.md#statlite-metrics-v1" target="_blank" rel="noopener">StatLite Metrics v1</a>. See the guides for <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/net-http.md" target="_blank" rel="noopener">Go net/http</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/gin.md" target="_blank" rel="noopener">Gin</a>. StatLite can also monitor its host and SQLite filesystem capacity.</p>
+                    </div>
+                </div>
+                <p>StatLite reads Prometheus-compatible endpoints directly. No separate Prometheus server or Grafana required.</p>
+                <a href="/articles/lightweight-application-monitoring-statlite.html" class="text-link">See setup examples and the 512 MiB VM results</a>
             </div>
         </div>
     </section>

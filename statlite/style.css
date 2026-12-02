@@ -138,10 +138,11 @@ p { margin: 0 0 1rem; }
 .integration-copy .button { margin-top: .5rem; }
 .integration-details { min-width: 0; }
 .integration-list { margin-bottom: 1rem; border-top: 1px solid var(--line); }
-.integration-list > div { display: grid; grid-template-columns: minmax(11rem, .8fr) 1.2fr; gap: 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
-.integration-list h3 { margin: 0; }
+.integration-list > div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.integration-list h3 { margin: 0 0 .25rem; }
 .integration-list p { margin: 0; }
-.integration-list h3 a { min-height: 44px; display: inline-flex; align-items: center; }
+.integration-copy p a, .integration-list p a { text-decoration: underline; }
+.integration-details > .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 .scope-section .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .scope-section { border-bottom: 1px solid var(--line); }
 .scope-note { padding: 1.25rem 1.5rem; background: var(--panel); border-left: 3px solid var(--green); }
@@ -213,7 +214,6 @@ p { margin: 0 0 1rem; }
     .hero-actions .button { text-align: center; }
     .hero-description { font-size: 1rem; }
     .capability-grid { grid-template-columns: 1fr; }
-    .integration-list > div { grid-template-columns: 1fr; gap: .25rem; }
     .install-tabs-header { padding-inline: 1rem; }
     .install-command { gap: .5rem; padding: 1rem; }
     .install-command code { font-size: .7rem; }
