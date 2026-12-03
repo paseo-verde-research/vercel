@@ -80,11 +80,11 @@
 <p>All five stacks ran in two rounds on the same Debian 13 VM with one vCPU, 512 MiB RAM and no swap. Each shared the VM with PostgreSQL 18.7 and used OpenJDK HotSpot 27+35-2325 with G1GC, an 80 MiB maximum heap and a four-connection pool. After warm-up, each run sustained 100 requests per second for 185 seconds. All ten runs completed without workload errors, timeouts, unsent requests or OOM kills.</p>
 <h3>Framework and library versions</h3>
 <ul>
-<li><strong>Jex:</strong> Avaje Jex 3.6, CoilBase 0.1.0-preview5, HikariCP 7.0.2.</li>
-<li><strong>Quarkus:</strong> Quarkus REST 3.40.1, CoilBase 0.1.0-preview5, Agroal 3.2.1.</li>
-<li><strong>Spring Boot:</strong> Spring Boot 4.1.1, Spring JDBC 7.0.9, Tomcat 11.0.24, HikariCP 7.0.2.</li>
-<li><strong>Micronaut:</strong> Micronaut HTTP Server Netty 5.2.11, Micronaut Data JDBC 5.2.0, HikariCP 7.1.0.</li>
-<li><strong>Helidon:</strong> Helidon WebServer and Data JDBC 27.0.2, HikariCP 7.1.0.</li>
+<li><strong><a href="https://github.com/avaje/avaje-jex">Jex</a>:</strong> Avaje Jex 3.6, CoilBase 0.1.0-preview5, HikariCP 7.0.2.</li>
+<li><strong><a href="https://github.com/quarkusio/quarkus">Quarkus</a>:</strong> Quarkus REST 3.40.1, CoilBase 0.1.0-preview5, Agroal 3.2.1.</li>
+<li><strong><a href="https://github.com/spring-projects/spring-boot">Spring Boot</a>:</strong> Spring Boot 4.1.1, Spring JDBC 7.0.9, Tomcat 11.0.24, HikariCP 7.0.2.</li>
+<li><strong><a href="https://github.com/micronaut-projects/micronaut-core">Micronaut</a>:</strong> Micronaut HTTP Server Netty 5.2.11, Micronaut Data JDBC 5.2.0, HikariCP 7.1.0.</li>
+<li><strong><a href="https://github.com/helidon-io/helidon">Helidon</a>:</strong> Helidon WebServer and Data JDBC 27.0.2, HikariCP 7.1.0.</li>
 </ul>
 <h2>Results</h2>
 <div role="region" aria-label="Benchmark results" tabindex="0" style="overflow-x: auto">
