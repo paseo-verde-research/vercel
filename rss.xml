@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html</guid>
+      <description>Two rounds compare Helidon Data JDBC with four Java stacks at 100 requests per second on a 512 MiB Debian VM.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/helidon-27-512mib-og.jpg" />
+    </item>
+    <item>
       <title>Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies</title>
       <link>https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html</guid>
