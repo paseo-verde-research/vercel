@@ -75,10 +75,19 @@
     <h1>Go and Java on a 512 MiB VM at 100 RPS</h1>
     <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> · <time datetime="2026-12-04">December 4, 2026</time></div>
     <div class="article-body">
-<p>Go net/http with pgxpool ran the same PostgreSQL portfolio workload as Jex, Quarkus and the Spring Boot baseline. The largest differences were in startup and memory.</p>
+<p>How much does switching from Java to Go save when running a real database-backed application on a small server?</p>
+<p>I rewrote the portfolio application from Framework Benchmarks in Go using net/http and pgxpool. Running the same workload on a 512 MiB VM, Go used just 16 MiB of application memory and reached readiness in under half a second. The differences in request latency and overall guest CPU utilization were considerably smaller.</p>
 <h2>The experiment</h2>
 <p>All four candidates ran sequentially in two rounds of the same suite on one Debian 13 VM with one vCPU, 512 MiB RAM, no swap and colocated PostgreSQL 18.7. Each sustained 100 requests per second for 185 seconds. All eight runs completed their 18,500 scheduled requests without errors, timeouts or unsent requests.</p>
-<p>Each candidate had a four-connection pool. Go used 1.27.4 with pgx 5.7.6. The Java stacks used OpenJDK 27 with G1 and an 80 MiB maximum heap. The curated evidence lists the full dependency versions and settings.</p>
+<p>Before measurement, the Go implementation passed the shared PostgreSQL functional correctness verifier. Its checks covered API behavior, concurrent edits, transaction rollback, and recovery after a database outage.</p>
+<p>Each candidate had a four-connection pool. The Java stacks used OpenJDK 27 build 27+35-2325 with G1 and an 80 MiB maximum heap.</p>
+<h3>Framework and library versions</h3>
+<ul>
+<li><strong><a href="https://github.com/avaje/avaje-jex">Jex</a>:</strong> Avaje Jex 3.6, CoilBase 0.1.0-preview5, HikariCP 7.0.2 and PostgreSQL JDBC 42.7.8.</li>
+<li><strong><a href="https://github.com/quarkusio/quarkus">Quarkus</a>:</strong> Quarkus REST 3.40.1, CoilBase 0.1.0-preview5, Agroal 3.2.1 and PostgreSQL JDBC 42.7.13.</li>
+<li><strong><a href="https://github.com/spring-projects/spring-boot">Spring Boot</a>:</strong> Spring Boot 4.1.1, Spring JDBC 7.0.9, Tomcat 11.0.24, HikariCP 7.0.2 and PostgreSQL JDBC 42.7.13.</li>
+<li><strong><a href="https://go.dev/">Go</a>:</strong> Go 1.27.4 with the standard library's net/http, pgx and pgxpool 5.7.6, puddle 2.2.2 and shopspring/decimal 1.4.0.</li>
+</ul>
 <h2>Results</h2>
 <div role="region" aria-label="Benchmark results" tabindex="0" style="overflow-x: auto">
 <table><caption>Arithmetic means of the two per-run measurements. Latency values are averages of per-run percentiles.</caption>
@@ -97,7 +106,7 @@
 <h2>What stood out</h2>
 <p>Go reached readiness in 0.47 seconds on average and peaked at 16.04 MiB of app RSS, compared with 4.93–11.12 seconds and 154.00–228.93 MiB for the Java stacks. The latency and CPU differences were smaller. Go averaged 7.49 ms p99 versus 8.87–9.93 ms for Java. The guest spent about one-third of the sustained window outside CPU idle across all four stacks.</p>
 <p>This fixed-load comparison measures how the application stacks behaved at 100 RPS. It does not measure maximum throughput. The results cover two rounds with Go fourth in both.</p>
-<p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Curated evidence</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go">Benchmark source</a></p>
+<p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Curated evidence</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go">Benchmark source</a><a href="https://github.com/PVRLabs/coilbase">CoilBase on GitHub</a></p>
 </div>
 </article></main>
 <footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
