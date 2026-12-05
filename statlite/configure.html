@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Generate a StatLite configuration for Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, and other supported integrations. Get lightweight monitoring without a full Prometheus and Grafana stack.">
+  <meta name="description" content="Generate a StatLite configuration for Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, NestJS, and other supported integrations. Get lightweight monitoring without a full Prometheus and Grafana stack.">
   <meta name="theme-color" content="#0A0A0A">
   <title>Configure StatLite - Lightweight Application Monitoring</title>
   <link rel="canonical" href="https://pvrlabs.xyz/statlite/configure.html">
@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://pvrlabs.xyz/statlite/configure.html">
   <meta property="og:title" content="Configure StatLite - Lightweight Application Monitoring">
   <meta property="og:site_name" content="StatLite">
-  <meta property="og:description" content="Generate a StatLite configuration for Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, and other supported integrations. Get lightweight monitoring without a full Prometheus and Grafana stack.">
+  <meta property="og:description" content="Generate a StatLite configuration for Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, NestJS, and other supported integrations. Get lightweight monitoring without a full Prometheus and Grafana stack.">
   <meta property="og:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Configure StatLite - Lightweight Application Monitoring">
-  <meta name="twitter:description" content="Generate a StatLite configuration for Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, and other supported integrations. Get lightweight monitoring without a full Prometheus and Grafana stack.">
+  <meta name="twitter:description" content="Generate a StatLite configuration for Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, NestJS, and other supported integrations. Get lightweight monitoring without a full Prometheus and Grafana stack.">
   <meta name="twitter:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
     <header class="intro wizard-heading">
       <h1>Connect your application</h1>
       <p class="lede">Choose an integration and get a minimal configuration you can run right away.</p>
-      <p class="search-context">Connect Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, and other supported integrations to lightweight self-hosted monitoring without deploying a full Prometheus and Grafana stack.</p>
+      <p class="search-context">Connect Spring Boot, Traefik, FastAPI, Django, Flask, Express, Fastify, NestJS, and other supported integrations to lightweight self-hosted monitoring without deploying a full Prometheus and Grafana stack.</p>
       <p class="demo-context">See the dashboard before setting up: <a href="/statlite/demo.html">Explore the demo</a> (uses simulated data).</p>
     </header>
 
@@ -316,6 +316,7 @@
               <h3>Set up Express metrics</h3>
               <p>Requires StatLite 0.9.0 or later. Use express-prom-bundle before the routes you want to measure. The guide covers HTTP-only setup and the collectDefaultMetrics option for process metrics.</p>
               <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md" target="_blank" rel="noreferrer">Read the Express setup guide <span aria-hidden="true">↗</span></a>
+              <p>Using NestJS? Follow the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md" target="_blank" rel="noreferrer">NestJS Express adapter setup</a>.</p>
             </div>
           </div>
 
@@ -324,6 +325,7 @@
               <h3>Set up Fastify metrics</h3>
               <p>Requires StatLite 0.9.0 or later. Use fastify-metrics. The guide covers default registered-route metrics and the configuration for unmatched routes and exporter-side scrape exclusion.</p>
               <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md" target="_blank" rel="noreferrer">Read the Fastify setup guide <span aria-hidden="true">↗</span></a>
+              <p>Using NestJS? Follow the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md" target="_blank" rel="noreferrer">NestJS Fastify adapter setup</a>.</p>
             </div>
           </div>
 
