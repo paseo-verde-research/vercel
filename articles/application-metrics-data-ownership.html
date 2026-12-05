@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Application Metrics Are Business Intelligence. Who Gets to Use Them? | PVR Labs</title>
+    <meta name="description" content="Datadog's State of Java report illustrates the commercial value of application telemetry and why developers should retain control over how their operational data is used.">
+    <meta name="author" content="Ted Kupolov">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/application-metrics-data-ownership.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/application-metrics-data-ownership.html">
+    <meta property="og:title" content="Your Application Metrics Are Business Intelligence. Who Gets to Use Them?">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Datadog's State of Java report illustrates the commercial value of application telemetry and why developers should retain control over how their operational data is used.">
+    <meta property="article:published_time" content="2026-12-04T00:00:00-08:00">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="article:tag" content="StatLite">
+    <meta property="article:tag" content="Monitoring">
+    <meta property="article:tag" content="Java">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <meta property="og:image:alt" content="PVR Labs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Application Metrics Are Business Intelligence. Who Gets to Use Them?">
+    <meta name="twitter:description" content="Datadog's State of Java report illustrates the commercial value of application telemetry and why developers should retain control over how their operational data is used.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        .article-body blockquote {
+            border-left: 4px solid var(--primary-green);
+            margin: 1.2rem 0;
+            padding: 4px 0 4px 20px;
+            color: var(--text-secondary);
+        }
+        .article-body blockquote p { margin-bottom: 0; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Your Application Metrics Are Business Intelligence. Who Gets to Use Them?",
+      "description": "Datadog's State of Java report illustrates the commercial value of application telemetry and why developers should retain control over how their operational data is used.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/application-metrics-data-ownership.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-12-04T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/img/pvrlabs-og.jpg"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="Articles">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+    </nav>
+    <h1>Your Application Metrics Are Business Intelligence. Who Gets to Use Them?</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-04">December 4, 2026</time></div>
+    <div class="article-body">
+        <p>Datadog's recent <a href="https://www.datadoghq.com/state-of-java/">State of Java report</a> provides some fascinating insights into how Java applications operate in production.</p>
+
+        <p>Unlike developer surveys or synthetic benchmarks, the report draws on actual production telemetry. Two findings particularly caught my attention:</p>
+        <ul>
+            <li>52% of observed Java web services handle fewer than one request per second, even during their daily peak hour.</li>
+            <li>Only 7% handle more than 100 requests per second.</li>
+        </ul>
+
+        <p>While these findings represent Datadog-monitored services rather than the entire Java ecosystem, they offer a valuable perspective on what we should be optimizing for.</p>
+
+        <p>Much of the discussion around Java framework performance revolves around maximum throughput. Yet for many production applications, memory consumption, resource efficiency, and infrastructure costs may be more relevant.</p>
+
+        <p>This aligns with our research at PVR Labs, where we <a href="/java-performance/experiments/benchmarking-java-frameworks-512mib.html">benchmark Java frameworks on a 512 MiB virtual machine</a> running both the application and PostgreSQL.</p>
+
+        <p>But beyond the technical findings, the report raises another interesting question.</p>
+
+        <h2>How does Datadog know all this?</h2>
+
+        <p>The ability to produce such detailed industry research demonstrates the value of application telemetry.</p>
+
+        <p>Datadog can analyze technology adoption, framework usage, resource allocation, and workload characteristics across production environments.</p>
+
+        <p>Section 1.3 of Datadog's <a href="https://www.datadoghq.com/legal/msa/">Master Subscription Agreement</a> permits the use of aggregated or anonymized customer and usage data:</p>
+
+        <blockquote cite="https://www.datadoghq.com/legal/msa/">
+            <p>for any business purpose during or after the term of this Agreement</p>
+        </blockquote>
+
+        <p>This includes product development and the publication of industry research, subject to the agreement's security and confidentiality obligations.</p>
+
+        <p>There is nothing inherently wrong with this arrangement. The engineering community benefits from research that would otherwise be difficult to conduct, and customers benefit from improvements to the services they use.</p>
+
+        <p>Nevertheless, it is worth considering the implications.</p>
+
+        <h2>Beyond data privacy</h2>
+
+        <p>We often discuss data privacy in terms of personal information, security, and regulatory compliance.</p>
+
+        <p>But even when operational data contains no personal information, it can have substantial commercial value.</p>
+
+        <p>Application telemetry can reveal technology choices, business growth, product adoption, infrastructure investment, and operational challenges.</p>
+
+        <p>Imagine developing a new Java framework, database engine, or infrastructure product. Would you necessarily want an external technology company to use insights derived from your production data to inform its own product development?</p>
+
+        <p>The question is not just whether the provider can be trusted to protect your data. It is whether you want your data to be used for purposes beyond the service you are paying for.</p>
+
+        <p><strong>Anonymization can protect identity. It does not eliminate the commercial value of the underlying information.</strong></p>
+
+        <p>For some organizations, this is an acceptable trade-off. For others, keeping operational data within their own infrastructure is a deliberate business decision.</p>
+
+        <h2>Making data independence practical</h2>
+
+        <p>Self-hosted monitoring is an established alternative. Tools such as Prometheus and Grafana allow organizations to retain control over their operational data.</p>
+
+        <p>However, for smaller applications, maintaining a comprehensive monitoring stack may introduce unnecessary overhead.</p>
+
+        <p>This is one of the motivations behind <a href="https://github.com/PVRLabs/statlite">StatLite</a>, our lightweight, open-source application monitoring dashboard. It stores metrics locally and requires no external monitoring provider.</p>
+
+        <p>Datadog's research is valuable, and I hope companies continue publishing these kinds of reports. At the same time, developers should have practical alternatives when they prefer to keep their operational data to themselves.</p>
+
+        <p><strong>Monitoring your applications and sharing your operational data should be two separate decisions.</strong></p>
+
+        <div class="statlite-pitch">
+            <div class="article-actions">
+                <a href="/statlite/install.html" class="btn btn-primary">Install StatLite</a>
+            </div>
+        </div>
+    </div>
+    <section class="article-comments" aria-labelledby="discussion-heading">
+        <h2 id="discussion-heading">Discussion</h2>
+        <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+        <script src="https://giscus.app/client.js"
+                data-repo="PVRLabs/experiments"
+                data-repo-id="R_kgDOT9zNzA"
+                data-category="Article Comments"
+                data-category-id="DIC_kwDOT9zNzM4DL41t"
+                data-mapping="pathname"
+                data-strict="1"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="dark"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Your Application Metrics Are Business Intelligence. Who Gets to Use Them?</title>
+      <link>https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</guid>
+      <description>Datadog's State of Java report illustrates the commercial value of application telemetry and why developers should retain control over how their operational data is used.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/img/pvrlabs-og.jpg" />
+    </item>
+    <item>
       <title>Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html</guid>
