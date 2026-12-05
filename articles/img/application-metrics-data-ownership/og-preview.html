@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application metrics data ownership social preview</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    align-items: center;
+    gap: 36px;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    padding: 64px;
+    color: #f3f5f3;
+    font-family: Arial, sans-serif;
+    background-color: #080e0a;
+    background-image: linear-gradient(#ffffff04 1px, transparent 1px), linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+    background-size: 46px 46px;
+}
+header { grid-column: 1 / -1; align-self: start; }
+.logo {
+    width: 132px;
+    height: 34px;
+    background: linear-gradient(90deg, #31c779 49%, #f3f5f3 49%);
+    mask: url('../../../img/pvrlabs_alpha_bg.png') center / contain no-repeat;
+}
+h1 { margin: 0; font-size: 62px; line-height: 1.08; letter-spacing: -2px; }
+p { margin: 24px 0 0; color: #31c779; font-size: 36px; font-weight: 700; letter-spacing: -.6px; }
+.motif { border-left: 1px solid #31c77940; }
+</style>
+</head>
+<body>
+<header><div class="logo" role="img" aria-label="PVR Labs"></div></header>
+<main>
+    <h1>Your Application<br>Metrics Are Business<br>Intelligence.</h1>
+    <p>Who gets to use them?</p>
+</main>
+<canvas class="motif" width="330" height="260" aria-hidden="true"></canvas>
+<script>
+const chart = document.querySelector('.motif').getContext('2d');
+
+chart.strokeStyle = '#31c77924';
+for (const y of [26, 58, 90, 122, 238]) {
+    chart.beginPath();
+    chart.moveTo(22, y);
+    chart.lineTo(326, y);
+    chart.stroke();
+}
+
+const readings = [105, 97, 102, 77, 88, 61, 69, 39, 52, 33];
+chart.beginPath();
+chart.moveTo(24, readings[0]);
+readings.slice(1).forEach((y, index) => chart.lineTo(56 + index * 32, y));
+chart.strokeStyle = '#31c779b8';
+chart.lineWidth = 3;
+chart.lineJoin = 'round';
+chart.stroke();
+
+const distribution = [16, 28, 50, 69, 77, 60, 46, 31, 20, 12];
+distribution.forEach((height, index) => {
+    chart.fillStyle = index < 6 ? '#31c77966' : '#31c77933';
+    chart.fillRect(24 + index * 30, 238 - height, 21, height);
+});
+</script>
+</body>
+</html>
