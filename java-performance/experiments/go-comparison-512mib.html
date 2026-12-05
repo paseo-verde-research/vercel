@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go and Java on a 512 MiB VM at 100 RPS | PVR Labs</title>
+    <meta name="description" content="Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.">
+    <meta name="author" content="Ted Kupolov">
+    <link rel="canonical" href="https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html">
+    <meta property="og:title" content="Go and Java on a 512 MiB VM at 100 RPS">
+    <meta property="og:description" content="Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="article:published_time" content="2026-12-04T00:00:00-08:00">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="760">
+    <meta property="og:image:alt" content="Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Go and Java on a 512 MiB VM at 100 RPS">
+    <meta name="twitter:description" content="Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg">
+    <meta name="twitter:image:alt" content="Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        .article-page h1 { font-size: clamp(1.45rem, 4.4vw, 2.2rem); }
+        .article-body table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: .92rem; }
+        .article-body th, .article-body td { padding: 10px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+        .article-body th { background: var(--bg-light); }
+        .article-body td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .table-scroll { max-width: 100%; overflow-x: auto; margin-bottom: 1.5rem; }
+        .table-scroll table { margin-bottom: 0; }
+        .article-body td, .article-body th { overflow-wrap: anywhere; }
+        .experiment-links { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; margin: 1rem 0 0; }
+        .experiment-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+        .article-body figure a { display: block; min-height: 44px; }
+        @media (max-width: 992px) { .article-page { max-width: 94%; } }
+        @media (max-width: 768px) { .article-body table { font-size: .85rem; } }
+        @media (max-width: 600px) {
+            .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+            .table-scroll tbody, .table-scroll tr, .table-scroll td { display: block; }
+            .table-scroll tr { margin-bottom: .75rem; padding: .35rem .8rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-light); }
+            .table-scroll td { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border: 0; text-align: right; }
+            .table-scroll td::before { content: attr(data-label); color: var(--text-secondary); font-weight: 600; text-align: left; }
+            .table-scroll td:first-child { color: var(--text-primary); font-weight: 600; }
+        }
+        @media (max-width: 480px) {
+            .article-body th, .article-body td { padding: .5rem; }
+            .experiment-links { flex-direction: column; }
+        }
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Go and Java on a 512 MiB VM at 100 RPS", "description": "Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.", "datePublished": "2026-12-04T00:00:00-08:00", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/java-performance/" class="nav-link active">Java Performance</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="Article navigation">
+        <a href="/java-performance/experiments/" class="article-product-nav__link">&larr; Back to Experiments</a>
+        <a href="/java-performance/" class="article-product-nav__link">Java Performance</a>
+    </nav>
+    <h1>Go and Java on a 512 MiB VM at 100 RPS</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> · <time datetime="2026-12-04">December 4, 2026</time></div>
+    <div class="article-body">
+<p>Go net/http with pgxpool ran the same PostgreSQL portfolio workload as Jex, Quarkus and the Spring Boot baseline. The largest differences were in startup and memory.</p>
+<h2>The experiment</h2>
+<p>All four candidates ran sequentially in two rounds of the same suite on one Debian 13 VM with one vCPU, 512 MiB RAM, no swap and colocated PostgreSQL 18.7. Each sustained 100 requests per second for 185 seconds. All eight runs completed their 18,500 scheduled requests without errors, timeouts or unsent requests.</p>
+<p>Each candidate had a four-connection pool. Go used 1.27.4 with pgx 5.7.6. The Java stacks used OpenJDK 27 with G1 and an 80 MiB maximum heap. The curated evidence lists the full dependency versions and settings.</p>
+<h2>Results</h2>
+<div role="region" aria-label="Benchmark results" tabindex="0" style="overflow-x: auto">
+<table><caption>Arithmetic means of the two per-run measurements. Latency values are averages of per-run percentiles.</caption>
+<thead><tr><th scope="col">Stack</th><th scope="col">Ready (s)</th><th scope="col">Peak app RSS (MiB)</th><th scope="col">p95 (ms)</th><th scope="col">p99 (ms)</th><th scope="col">Min guest available (MiB)</th><th scope="col">Guest CPU non-idle (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jex + CoilBase</th><td>4.93</td><td>154.00</td><td>6.52</td><td>9.25</td><td>185.32</td><td>36.27</td></tr>
+<tr><th scope="row">Quarkus + CoilBase</th><td>6.38</td><td>201.46</td><td>6.73</td><td>8.87</td><td>130.97</td><td>35.46</td></tr>
+<tr><th scope="row">Spring Boot + JDBC</th><td>11.12</td><td>228.93</td><td>6.71</td><td>9.93</td><td>105.51</td><td>36.31</td></tr>
+<tr><th scope="row">Go net/http</th><td>0.47</td><td>16.04</td><td>6.04</td><td>7.49</td><td>309.81</td><td>33.24</td></tr>
+</tbody></table></div>
+<p>RSS and guest memory headroom are the sampled peak and minimum, respectively, during sustained load. Guest CPU non-idle includes I/O wait.</p>
+<figure>
+<img src="/java-performance/experiments/img/go-comparison-512mib.svg" width="1200" height="760" loading="lazy" decoding="async" alt="Grouped bars compare readiness, peak app RSS, sustained p99 and guest memory headroom in both rounds.">
+<figcaption>Both rounds on the same 512 MiB VM. The chart shows each run separately.</figcaption>
+</figure>
+<h2>What stood out</h2>
+<p>Go reached readiness in 0.47 seconds on average and peaked at 16.04 MiB of app RSS, compared with 4.93–11.12 seconds and 154.00–228.93 MiB for the Java stacks. The latency and CPU differences were smaller. Go averaged 7.49 ms p99 versus 8.87–9.93 ms for Java. The guest spent about one-third of the sustained window outside CPU idle across all four stacks.</p>
+<p>This fixed-load comparison measures how the application stacks behaved at 100 RPS. It does not measure maximum throughput. The results cover two rounds with Go fourth in both.</p>
+<p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Curated evidence</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go">Benchmark source</a></p>
+</div>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/script.js?v=20261129"></script>
+
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

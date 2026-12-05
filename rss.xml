@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Go and Java on a 512 MiB VM at 100 RPS</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</guid>
+      <description>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg" />
+    </item>
+    <item>
       <title>Your Application Metrics Are Business Intelligence. Who Gets to Use Them?</title>
       <link>https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</guid>
