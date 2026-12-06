@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>CoilBase - Lightweight Java Framework | PVR Labs</title>
+    <meta name="description" content="CoilBase is an open-source, lightweight Java application foundation built on Jdbi, with explicit SQL, predictable transactions, and flexible HTTP integration.">
+    <link rel="canonical" href="https://pvrlabs.xyz/coilbase/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:url" content="https://pvrlabs.xyz/coilbase/">
+    <meta property="og:title" content="CoilBase - Lightweight Java Framework | PVR Labs">
+    <meta property="og:description" content="Build database-backed Java applications with explicit SQL, predictable transactions, and your choice of HTTP layer.">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/coilbase-hero.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="451">
+    <meta property="og:image:alt" content="CoilBase logo beside a layered Java application and database illustration">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CoilBase - Lightweight Java Framework | PVR Labs">
+    <meta name="twitter:description" content="Build database-backed Java applications with explicit SQL, predictable transactions, and your choice of HTTP layer.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/coilbase-hero.webp">
+    <meta name="twitter:image:alt" content="CoilBase logo beside a layered Java application and database illustration">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CoilBase",
+      "url": "https://pvrlabs.xyz/coilbase/",
+      "sameAs": "https://github.com/PVRLabs/coilbase",
+      "image": "https://pvrlabs.xyz/img/coilbase-hero.webp",
+      "applicationCategory": "DeveloperApplication",
+      "description": "CoilBase is an open-source, lightweight Java application foundation built on Jdbi, with explicit SQL, predictable transactions, and flexible HTTP integration.",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "creator": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        .coilbase-header a { display: inline-flex; align-items: center; min-height: 44px; }
+        .coilbase-hero { min-height: auto; padding: calc(var(--header-height) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(2.5rem, 6vw, 5rem); }
+        .coilbase-hero .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .6rem; }
+        .coilbase-hero h2 { color: var(--text-primary); font-size: clamp(1.25rem, 3vw, 1.85rem); }
+        .coilbase-hero .hero-subtitle { margin-bottom: 1.25rem; }
+        .coilbase-hero img, .research-grid img { display: block; width: 100%; height: auto; }
+        .coilbase-hero .product-visual, .research-grid .product-visual { margin: 0; }
+        .coilbase-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+        .coilbase-actions .btn { margin: 0; min-height: 44px; text-align: center; }
+        .coilbase-actions .github-star-count {
+            margin-left: .4rem;
+            padding-left: .65rem;
+            border-left: 1px solid currentColor;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .coilbase-section { padding: clamp(2.25rem, 5vw, 4rem) 0; }
+        .coilbase-section:nth-child(even) { background: var(--bg-medium); }
+        .coilbase-section h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+        .coilbase-section p + p { margin-top: .75rem; }
+        .coilbase-section :is(p, ul) { max-width: 72ch; }
+        .coilbase-section ul { padding-left: 1.2rem; margin: .75rem 0; }
+        .coilbase-section .products-grid { gap: 1rem; margin-top: 1.25rem; }
+        .coilbase-section .product-card { padding: clamp(1rem, 3vw, 1.5rem); }
+        .coilbase-section .product-card:hover { transform: none; box-shadow: none; }
+        .coilbase-section h3 { margin-bottom: .5rem; }
+        .coilbase-benchmark {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+            align-items: center;
+            gap: 1.5rem 2.5rem;
+        }
+        .coilbase-benchmark figure { margin: 0; }
+        .rss-chart dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+        .rss-chart dd { background: var(--bg-dark); border-radius: 3px; margin: .3rem 0 .75rem; }
+        .rss-chart dd span { display: block; height: .8rem; border-radius: inherit; background: #91a9cc; }
+        .rss-chart dd:last-child span { background: var(--primary-green); }
+        .research-link { display: block; }
+        .research-grid h3 { margin-top: .85rem; }
+        .research-grid img { aspect-ratio: 1200 / 630; object-fit: cover; }
+        .coilbase-section a:not(.btn), .coilbase-hero small a { text-decoration: underline; text-underline-offset: .15em; }
+        .coilbase-page a:focus-visible { outline: 2px solid var(--primary-green); outline-offset: 3px; }
+        .coilbase-page section[id] { scroll-margin-top: .75rem; }
+        @media (max-width: 768px) {
+            .coilbase-header .nav-menu:not(.active) { visibility: hidden; }
+            .coilbase-hero .container { display: grid; gap: 1.25rem; text-align: left; }
+            .coilbase-hero .hero-content, .coilbase-hero .hero-visual { width: 100%; max-width: 100%; }
+        }
+        @media (pointer: coarse) {
+            .coilbase-section a:not(.btn, .research-link), .coilbase-hero small a, .coilbase-page #footer a {
+                display: inline-flex;
+                align-items: center;
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+    </style>
+</head>
+<body class="coilbase-page">
+<header id="header" class="coilbase-header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/coilbase/" class="nav-link active" aria-current="page">CoilBase</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="/java-performance/experiments/" class="nav-link">Experiments</a></li>
+                <li><a href="https://github.com/PVRLabs/coilbase" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+<main>
+    <section class="hero-section coilbase-hero" aria-labelledby="coilbase-title">
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="coilbase-title" class="hero-title"><span class="product-wordmark-part--accent">Coil</span><span class="product-wordmark-part--light">Base</span></h1>
+                <h2>Lightweight Java applications with explicit SQL</h2>
+                <p class="hero-subtitle">CoilBase is an open-source Java application foundation from PVR Labs. Built on Jdbi, it brings together repositories, service-owned transactions, constructor wiring, and lightweight HTTP integration.</p>
+                <div class="coilbase-actions">
+                    <a href="#getting-started" class="btn btn-primary">Get started</a>
+                    <a href="https://github.com/PVRLabs/coilbase" class="btn btn-secondary github-star" data-repository="PVRLabs/coilbase" target="_blank" rel="noopener noreferrer">View on GitHub <span class="github-star-count" hidden></span></a>
+                </div>
+                <small><a href="https://github.com/PVRLabs/coilbase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a> · Java 17+ for Core · Java 21+ for Jex</small>
+            </div>
+            <div class="hero-visual product-visual">
+                <img src="/img/coilbase-hero.webp" alt="CoilBase logo beside a layered Java application and database illustration" width="800" height="451">
+            </div>
+        </div>
+    </section>
+
+    <section class="coilbase-section" aria-labelledby="benchmark-title">
+        <div class="container coilbase-benchmark">
+            <div>
+                <h2 id="benchmark-title">Built for resource-efficient Java</h2>
+                <p>The Spring PetClinic rewrite with CoilBase, Jex, and Jdbi used <strong>59% less median application RSS</strong> and had an <strong>85% smaller uncompressed deployment</strong>, including runtime libraries.</p>
+                <p><a href="/articles/coilbase-petclinic-rewrite.html">Read the full PetClinic experiment</a></p>
+            </div>
+            <figure>
+                <h3>PetClinic median application RSS</h3>
+                <dl class="rss-chart">
+                    <dt>Spring Boot + Hibernate <strong>304.4 MiB</strong></dt>
+                    <dd><span style="width: 100%"></span></dd>
+                    <dt>CoilBase + Jex + Jdbi <strong>125.9 MiB</strong></dt>
+                    <dd><span style="width: 41.36%"></span></dd>
+                </dl>
+                <figcaption>Same 1 GiB Linux VM and HotSpot heap settings, with PostgreSQL on the VM. One short read workload per stack plus ten quiet seconds. RSS covers the application process only. The results describe these two PetClinic deployments.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="coilbase-section" aria-labelledby="architecture-title">
+        <div class="container">
+            <h2 id="architecture-title">Familiar architecture, explicit behavior</h2>
+            <div class="products-grid">
+                <article class="product-card">
+                    <h3 class="product-title">SQL-first persistence</h3>
+                    <p>Write SQL in repositories and use Jdbi to bind parameters and map rows. Use plain SQL for the data access layer.</p>
+                </article>
+                <article class="product-card">
+                    <h3 class="product-title">Explicit transactions</h3>
+                    <p>Let services set transaction boundaries for complete operations. Participating repositories can share the transaction when they use the same repository context and thread.</p>
+                </article>
+                <article class="product-card">
+                    <h3 class="product-title">Constructor wiring</h3>
+                    <p>Compose ordinary Java classes with dependencies passed through constructors. Core works without a dependency injection container.</p>
+                </article>
+                <article class="product-card">
+                    <h3 class="product-title">Flexible HTTP integration</h3>
+                    <p>Start with the optional Avaje Jex module, or wire Core to Javalin or another HTTP host using its native APIs.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="coilbase-section" aria-labelledby="fit-title">
+        <div class="container">
+            <h2 id="fit-title">When to use CoilBase</h2>
+            <p>CoilBase fits SQL-first Java applications where you want to keep database operations, transaction boundaries, and dependencies visible. Consider it as a Spring Boot alternative when resource use on small servers matters and your team wants to choose its own HTTP and infrastructure dependencies.</p>
+            <p>CoilBase gives you a smaller foundation. Spring Boot offers broader integrations and automatic configuration, while CoilBase leaves more setup and lifecycle decisions to your application.</p>
+        </div>
+    </section>
+
+    <section class="coilbase-section" aria-labelledby="skills-title">
+        <div class="container">
+            <h2 id="skills-title">AI-assisted development</h2>
+            <h3>Build with CoilBase using your AI coding agent</h3>
+            <p>Explicit SQL, constructor wiring, and service-owned transactions give developers and coding agents a direct way to trace dependencies and review application behavior.</p>
+            <p>The experimental development skill guides agents through building or extending CoilBase applications. It covers repository and service conventions, HTTP routes, transaction boundaries, and application tests.</p>
+            <div class="article-body">
+                <pre><code>npx skills add ejboy/agent-scripts --global --skill coilbase-development</code></pre>
+            </div>
+            <div class="coilbase-actions">
+                <a href="https://github.com/ejboy/agent-scripts/tree/main/skills/coilbase-development" class="btn btn-primary" target="_blank" rel="noopener noreferrer">CoilBase development skill</a>
+            </div>
+            <ul>
+                <li><a href="https://github.com/ejboy/agent-scripts/tree/main/skills/coilbase-spring-migration" target="_blank" rel="noopener noreferrer">Spring Boot migration skill</a> guides JDBC migrations and the move from Spring Boot infrastructure to Jex.</li>
+                <li><a href="https://github.com/ejboy/agent-scripts/tree/main/skills/coilbase-jpa-migration" target="_blank" rel="noopener noreferrer">JPA migration skill</a> covers replacing JPA or Hibernate persistence with SQL, including when Spring Boot stays in place.</li>
+            </ul>
+            <p>See the <a href="https://github.com/ejboy/agent-scripts/blob/main/skills/README.md" target="_blank" rel="noopener noreferrer">Agent Scripts skill installation guide</a> for both migration commands. AI tooling is optional. CoilBase runs without an AI agent, AI service, or API key.</p>
+        </div>
+    </section>
+
+    <section class="coilbase-section" aria-labelledby="ai-applications-title">
+        <div class="container">
+            <h2 id="ai-applications-title">AI applications</h2>
+            <h3>Build AI-powered Java applications without Spring AI</h3>
+            <p>Use LangChain4j directly from ordinary CoilBase services and pass the model through the constructor. The recipe uses your existing CoilBase module and requires no Spring dependencies.</p>
+            <p>The recipe checks chat, structured output, and tool calling with a stand-in model. LangChain4j also documents RAG, conversation memory, and streaming.</p>
+            <p><a href="https://github.com/PVRLabs/coilbase/blob/main/docs/langchain4j.md" target="_blank" rel="noopener noreferrer">LangChain4j integration guide</a></p>
+        </div>
+    </section>
+
+    <section class="coilbase-section" aria-labelledby="research-title">
+        <div class="container">
+            <h2 id="research-title">Featured research</h2>
+            <div class="products-grid research-grid">
+                <article class="product-card">
+                    <a class="research-link" href="/articles/coilbase-petclinic-rewrite.html" aria-labelledby="research-coilbase-petclinic-rewrite">
+                        <div class="product-visual"><img src="/articles/img/coilbase-petclinic/og-preview.png" alt="Spring PetClinic, Rewritten Without Spring Boot or Hibernate. CoilBase + Jex + Jdbi. 59% less application RSS; 85% smaller deployment. Combined application-stack comparison." width="1200" height="630" loading="lazy" decoding="async"></div>
+                        <h3 id="research-coilbase-petclinic-rewrite" class="product-title">I Rewrote Spring PetClinic Without Spring Boot. It Used 59% Less RAM</h3>
+                    </a>
+                    <p class="product-description">A Spring PetClinic rewrite with 59% lower measured application RSS: explicit SQL, familiar architecture, and more work around forms.</p>
+                </article>
+                <article class="product-card">
+                    <a class="research-link" href="/java-performance/experiments/benchmarking-java-frameworks-512mib.html" aria-labelledby="research-benchmarking-java-frameworks-512mib">
+                        <div class="product-visual"><img src="/java-performance/experiments/img/benchmarking-java-frameworks-512mib/og-preview.jpg" alt="Four Java stacks on a 512 MiB Debian VM with PostgreSQL. All eight runs sustained 40 requests per second without workload errors." width="1200" height="630" loading="lazy" decoding="async"></div>
+                        <h3 id="research-benchmarking-java-frameworks-512mib" class="product-title">Benchmarking Java Frameworks on a 512 MiB Server</h3>
+                    </a>
+                    <p class="product-description">Four Java stacks share a 512 MiB Debian VM with PostgreSQL. See how readiness, memory and sustained tail latency compare in Framework Benchmarks v1.</p>
+                </article>
+                <article class="product-card">
+                    <a class="research-link" href="/articles/five-java-stacks-512mb-vps.html" aria-labelledby="research-five-java-stacks-512mb-vps">
+                        <div class="product-visual"><img src="/articles/img/five-java-stacks-512mb-vps/og-preview.png" alt="Five Java stacks on a 512 MiB VM: same business logic, different footprints. Spring Boot, Javalin, Jex and Micronaut compared on HotSpot and Native Image." width="1200" height="630" loading="lazy" decoding="async"></div>
+                        <h3 id="research-five-java-stacks-512mb-vps" class="product-title">Five Java Stacks on a 512 MiB VPS: Same Business Logic, Different Footprints</h3>
+                    </a>
+                    <p class="product-description">Shared services across Javalin, Jex and Micronaut, with Spring JDBC and Micronaut Data references: two HotSpot and native runs per stack on a 512 MiB VM.</p>
+                </article>
+                <article class="product-card">
+                    <a class="research-link" href="/articles/ai-agent-jpa-migration-code-review.html" aria-labelledby="research-ai-agent-jpa-migration-code-review">
+                        <div class="product-visual"><img src="/articles/img/ai-agent-jpa-migration/og-preview.png" alt="17 packaged H2 checks passed. Code review found two repository bugs outside those paths: a zero-row UPDATE still reported success, and a Pageable sort was accepted and ignored." width="1200" height="630" loading="lazy" decoding="async"></div>
+                        <h3 id="research-ai-agent-jpa-migration-code-review" class="product-title">I Used an AI Agent Skill to Migrate Spring PetClinic Persistence From JPA to SQL</h3>
+                    </a>
+                    <p class="product-description">An AI agent migrated Spring PetClinic persistence to SQL. All 17 packaged H2 checks passed, but independent code review found two repository bugs.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="getting-started" class="coilbase-section" aria-labelledby="getting-started-title">
+        <div class="container">
+            <h2 id="getting-started-title">Getting started</h2>
+            <p>Avaje Jex is the recommended starting point for a new HTTP application. For Javalin and other hosts, see the <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/framework-integrations.md" target="_blank" rel="noopener noreferrer">HTTP integration guide</a>.</p>
+            <ul>
+                <li><a href="https://github.com/PVRLabs/coilbase/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer">Getting started with CoilBase and Jex</a></li>
+                <li><a href="https://github.com/PVRLabs/coilbase/tree/main/examples/hello-coilbase" target="_blank" rel="noopener noreferrer">Hello CoilBase reference application</a></li>
+                <li><a href="https://github.com/ejboy/coilbase-petclinic" target="_blank" rel="noopener noreferrer">CoilBase PetClinic</a> and its <a href="https://github.com/ejboy/coilbase-petclinic/blob/main/docs/migration.md" target="_blank" rel="noopener noreferrer">PetClinic migration notes</a></li>
+                <li><a href="https://github.com/PVRLabs/coilbase/blob/main/docs/spring-boot-migration.md" target="_blank" rel="noopener noreferrer">Spring Boot migration guide</a></li>
+                <li><a href="https://github.com/ejboy/agent-scripts/tree/main/skills/coilbase-development" target="_blank" rel="noopener noreferrer">CoilBase development skill</a></li>
+            </ul>
+            <div class="coilbase-actions">
+                <a href="https://github.com/PVRLabs/coilbase" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Explore CoilBase on GitHub</a>
+            </div>
+        </div>
+    </section>
+</main>
+<footer id="footer">
+    <div class="container">
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
+    </div>
+</footer>
+<script defer src="/script.js?v=20261129"></script>
+<!-- Default Statcounter code for PVR Labs
+https://pvrlabs.xyz/ -->
+<script>
+    var sc_project = 13137699;
+    var sc_invisible = 1;
+    var sc_security = "28f9c550";
+</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript>
+    <div class="statcounter"><a title="Web Analytics"
+                                href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img
+            class="statcounter"
+            src="https://c.statcounter.com/13137699/0/28f9c550/1/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade"></a></div>
+</noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>

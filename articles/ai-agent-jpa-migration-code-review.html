@@ -62,7 +62,7 @@
 <body>
 <header id="header"><nav class="navbar"><div class="container">
     <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
-    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li></ul>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
     <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
 </div></nav></header>
 <main><article class="article-page"><nav class="article-product-nav" aria-label="Article navigation"><a href="/articles/" class="article-product-nav__link">&larr; All articles</a></nav><h1>I Used an AI Agent Skill to Migrate Spring PetClinic Persistence From JPA to SQL</h1><div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> · <time datetime="2026-11-19">November 19, 2026</time></div><div class="article-body">
@@ -70,7 +70,7 @@
 <p>I gave a coding agent a PetClinic checkout at a fixed revision and a migration skill. Its first patch passed all 17 packaged checks, which drive the application over real HTTP and inspect committed rows in H2. Independent code review then found two bugs in the owner repository, both outside the paths those checks exercised.</p>
 
 <h2>Keep the migration boundary small</h2>
-<p>The agent moved owner, pet, and visit persistence from JPA to CoilBase and Jdbi. Spring Boot still managed the datasource and schema initialization, Spring MVC still handled the routes and validation, and Thymeleaf still rendered the views. The vet repositories continued to use JPA. The trial started from a <a href="https://github.com/spring-projects/spring-petclinic/commit/500158f732419217507c7656904b8e6aa1bcc0d6">specific upstream commit</a>. The <a href="/articles/coilbase-petclinic-rewrite.html">earlier full PetClinic rewrite</a> was outside the agent’s trial inputs.</p>
+<p>The agent moved owner, pet, and visit persistence from JPA to <a href="/coilbase/">CoilBase</a> and Jdbi. Spring Boot still managed the datasource and schema initialization, Spring MVC still handled the routes and validation, and Thymeleaf still rendered the views. The vet repositories continued to use JPA. The trial started from a <a href="https://github.com/spring-projects/spring-petclinic/commit/500158f732419217507c7656904b8e6aa1bcc0d6">specific upstream commit</a>. The <a href="/articles/coilbase-petclinic-rewrite.html">earlier full PetClinic rewrite</a> was outside the agent’s trial inputs.</p>
 <p>The skill asked the agent to trace requests through to committed rows and check the APIs against the selected versions. The migration used CoilBase Core 0.1.0-preview5 and Jdbi 3.55.0.</p>
 
 <h2>Make the visit write explicit</h2>
