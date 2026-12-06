@@ -111,6 +111,7 @@
 <p>As I expected, Javalin was noticeably lighter than Spring Boot in this experiment. It started faster, used less resident memory, and left more RAM available on the 256 MiB VM. Both applications handled the workload correctly.</p>
 <p>But I wouldn't read these results as a reason to replace Spring Boot with Javalin. Spring Boot provides a lot out of the box, including dependency injection, configuration, health checks, and integrations with the broader Java ecosystem. With Javalin, you'll need to choose and assemble more of these pieces yourself when your application requires them.</p>
 <p>For a small, focused application, I think that trade-off can make sense. For larger applications, Spring Boot's built-in functionality may easily justify its additional memory footprint. This experiment shows what you can save with a lightweight framework, not that a lightweight framework is always the better choice.</p>
+<p>For a broader comparison, see how Spring Boot, Javalin, and Avaje Jex with CoilBase perform in my <a href="/articles/five-java-stacks-512mb-vps.html">five-stack Java benchmark on a 512 MiB VPS</a>.</p>
 <h2>Sources</h2>
 <p>The public experiment package includes source, reproduction instructions, original OS and HTTP samples, final analyses and dashboard screenshots.</p>
 <p class="experiment-links">
