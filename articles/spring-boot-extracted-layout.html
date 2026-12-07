@@ -359,6 +359,7 @@
         <h2>Limits and conclusion</h2>
         <p>This is one representative application on one constrained VM, with one JDK distribution and one fixed JVM profile. It does not establish a universal Spring Boot performance rule, nor does it measure deployment extraction cost as part of startup. The result is narrower and more useful: for this setup, Spring Boot's supported extracted layout produced a large, repeatable startup and first-request improvement, while later-request latency and memory/swap changes were not materially different.</p>
         <p>Secondarily, the extracted layout made the already-demonstrated <a href="/articles/spring-boot-256mb-jdk25.html">256 MiB deployment</a> smoother at the point where startup was most expensive. That is context for this test, not a separate claim about Spring Boot hosting.</p>
+        <p>Want to reduce your app’s memory footprint? In my <a href="/articles/five-java-stacks-512mb-vps.html">five-stack Java benchmark on a 512 MiB VPS</a>, I compared the same business logic across Spring Boot, Javalin, Micronaut, and Avaje Jex with CoilBase.</p>
         <p>The method, JVM flags, paired-run evidence, and operational follow-up are in the public experiment record. Full archives, databases, and private metadata are omitted.</p>
 
         <div class="statlite-pitch">
