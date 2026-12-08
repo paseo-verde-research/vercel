@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS</title>
+      <link>https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html</guid>
+      <description>Designing an application for scalability doesn't require deploying distributed infrastructure from day one. Lessons from running an early-stage SaaS with PostgreSQL and lightweight monitoring on a single 1 GB VPS.</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg" />
+    </item>
+    <item>
       <title>Go and Java on a 512 MiB VM at 100 RPS</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</guid>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS | PVR Labs</title>
+    <meta name="description" content="Designing an application for scalability doesn't require deploying distributed infrastructure from day one. Lessons from running an early-stage SaaS with PostgreSQL and lightweight monitoring on a single 1 GB VPS.">
+    <meta name="author" content="Ted Kupolov">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html">
+    <meta property="og:title" content="Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Designing an application for scalability doesn't require deploying distributed infrastructure from day one. Lessons from running an early-stage SaaS with PostgreSQL and lightweight monitoring on a single 1 GB VPS.">
+    <meta property="article:published_time" content="2026-12-07T00:00:00-08:00">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="article:tag" content="VPS">
+    <meta property="article:tag" content="PostgreSQL">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVR Labs illustration showing an application, PostgreSQL, and monitoring on one 1 GB VPS under the headline Design for scale, deploy colocated.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS">
+    <meta name="twitter:description" content="Designing an application for scalability doesn't require deploying distributed infrastructure from day one. Lessons from running an early-stage SaaS with PostgreSQL and lightweight monitoring on a single 1 GB VPS.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg">
+    <meta name="twitter:image:alt" content="PVR Labs illustration showing an application, PostgreSQL, and monitoring on one 1 GB VPS under the headline Design for scale, deploy colocated.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS",
+      "description": "Designing an application for scalability doesn't require deploying distributed infrastructure from day one. Lessons from running an early-stage SaaS with PostgreSQL and lightweight monitoring on a single 1 GB VPS.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-12-07T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="Articles">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+    </nav>
+    <h1>Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-07">December 7, 2026</time></div>
+    <div class="article-body">
+        <img class="article-cover" src="/articles/img/design-for-scale-deploy-colocated/cover.webp" width="1480" height="968" alt="A single 1 GB VPS containing a REST API, memory-tuned PostgreSQL with a bounded connection pool, and monitoring with Beszel and StatLite." fetchpriority="high">
+
+        <p>It's easy to set up separate application servers, a managed database, and hosted monitoring before an early-stage SaaS has steady traffic. Each service can solve a real problem, but together they add recurring bills, network hops, and more systems to configure and troubleshoot.</p>
+
+        <p>I took a different route on an early-stage SaaS I worked on. I deployed the application and PostgreSQL on a single 1 GB VPS. That experience pushed me to look more closely at PostgreSQL memory use and at how much infrastructure I needed to see what the application was doing. A single machine was a reasonable fit for that project. The same decision depends on your workload, recovery needs, and the time you can spend operating it.</p>
+
+        <h2>Design for separation, deploy together</h2>
+        <p>Software architecture defines how the application talks to the database. Deployment architecture determines where each runs. Two services can have a clean boundary even when they share a machine. Use a standard PostgreSQL connection and keep the host, database name, credentials, and TLS settings in deployment configuration. Exercise that setup against a remote test database so you can verify TLS, timeouts, and recovery from a dropped connection before a move depends on them.</p>
+
+        <p>With that boundary in place, moving PostgreSQL later is mostly a data migration and an operational change. You still need to verify the new environment and plan the cutover, but the application can use the same database interface. In the meantime, a local connection removes the external network hop for every query. That matters when a request executes several queries in sequence. Those round trips still take time over loopback, and shared CPU or disk contention can outweigh the latency saved. Keep query counts under control whether the database is local or remote.</p>
+
+        <h2>Tune PostgreSQL for a smaller memory budget</h2>
+        <p>Start with a bounded connection pool. Count connections across all application processes and leave room for background jobs and administration. A bigger pool can increase concurrent work, and a smaller one can increase time spent waiting for a connection. Measure both pool wait time and query latency under representative load.</p>
+
+        <p>Budget for shared buffers, per-query memory, and maintenance. PostgreSQL applies <code>work_mem</code> per sort or hash operation, so several operations and concurrent queries can multiply memory use. For hash operations, the limit is <code>work_mem</code> multiplied by <code>hash_mem_multiplier</code>, so a hash operation can use more than <code>work_mem</code> alone. Leave headroom for the application, the operating system and its filesystem cache, and work such as backups. Watch available memory, swap activity, and request latency while running realistic queries and write traffic. Application runtime choices matter too, as the <a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java comparison with colocated PostgreSQL on a 512 MiB VM</a> illustrates.</p>
+
+        <p>In the PVR Labs <a href="/java-performance/experiments/postgresql-low-memory.html">PostgreSQL 18 low-memory experiments</a>, the smaller-cache configuration peaked at 50.4 MiB of sampled proportional set size (PSS), compared with 180.1 MiB for defaults on a 512 MiB VM. Each configuration ran once against a short read-only workload with four active connections. Both tuned profiles also completed a short follow-up on a 256 MiB VM. These were database-only runs, and PSS measures process memory. The figures leave the application's footprint and whole-host memory needs to be measured separately. The <a href="/java-performance/experiments/mariadb-postgresql-small-vps.html">MariaDB and PostgreSQL memory comparison</a> offers more context on how tuning changes the footprint, using separate read workloads for the two engines.</p>
+
+        <h2>Keep monitoring proportional to the deployment</h2>
+        <p><strong>Host-level monitoring.</strong> <a href="https://github.com/henrygd/beszel">Beszel</a> tracks server resources and containers. Use its history to see whether CPU, memory, or disk activity changed around the time the application slowed down. On a shared machine, that helps you spot when a backup or another service is competing for resources.</p>
+
+        <p><strong>Application-level monitoring.</strong> Operating that small deployment motivated me to build <a href="https://github.com/PVRLabs/statlite">StatLite</a> at PVR Labs. It is an open-source, self-hosted Go application monitor that keeps its history in SQLite. It tracks request rates, error rates, latency, and other supported application metrics. It runs without Prometheus or Grafana, and idle StatLite uses approximately 15 MiB of RAM in the measurements described on the <a href="/statlite/">PVR Labs StatLite page</a>.</p>
+
+        <p>With self-hosted tools, you control where metrics are stored and how long they're retained, and you can avoid recurring monitoring service fees. Budget disk space and maintenance time for those tools. If the monitoring dashboard shares the VPS, it can disappear with the application during a host outage. An independent uptime check can still tell you when the service is unreachable.</p>
+
+        <h2>Understand the trade-offs</h2>
+        <p>A shared host is a shared failure domain. A reboot or disk failure can take down the application and database together. A busy query can compete with the application for CPU, memory, or disk I/O. You also have limited room to scale either service independently.</p>
+
+        <p>Self-managing PostgreSQL means owning security updates, access controls, database maintenance, and recovery. Automate off-site backups and periodically restore one to a separate machine. Record how long recovery takes and how much data you would lose when restoring from the latest usable backup. A managed database can be worth its recurring cost if it saves substantial engineering time or helps meet recovery requirements. A founder's time is part of the budget.</p>
+
+        <h2>When to separate the infrastructure</h2>
+        <p>Look for sustained contention that affects users, such as rising request latency while database jobs saturate the disk. Move the database when it needs a different capacity profile, such as more RAM or faster storage. Availability or recovery targets, recurring maintenance work, and business or compliance requirements can also justify a move before the VPS runs out of capacity.</p>
+
+        <p>Decide using observed behavior and explicit requirements. A request count alone tells you little about the cost of each request, what else runs on the host, or how much downtime the business can tolerate.</p>
+
+        <h2>Conclusion</h2>
+        <p>The smallest VPS is a starting point if it leaves enough headroom for the workload. Use resources efficiently, then add infrastructure when you can identify what it improves, whether that's response time, recovery time, or the hours you spend on maintenance.</p>
+
+        <p><strong>Design for scale, but deploy for your current needs.</strong></p>
+    </div>
+    <section class="article-comments" aria-labelledby="discussion-heading">
+        <h2 id="discussion-heading">Discussion</h2>
+        <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+        <script src="https://giscus.app/client.js"
+                data-repo="PVRLabs/experiments"
+                data-repo-id="R_kgDOT9zNzA"
+                data-category="Article Comments"
+                data-category-id="DIC_kwDOT9zNzM4DL41t"
+                data-mapping="pathname"
+                data-strict="1"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="dark"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>
