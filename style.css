@@ -402,7 +402,8 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
 }
 
-.service-card:hover {
+a.service-card:hover,
+a.service-card:focus-visible {
     transform: translateY(-10px);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
@@ -428,20 +429,20 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text-secondary);
 }
 
-.services-more {
+.service-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.25rem 1.5rem;
-    margin-top: 2rem;
-    text-align: center;
-    font-weight: 600;
+    column-gap: 1.25rem;
 }
 
-.services-more a {
+.service-link {
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     min-height: 44px;
+    margin-top: 0.25rem;
+    font-weight: 600;
 }
 
 /* --- About Us Section --- */

@@ -405,14 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // --- Active nav link based on current path (for cross-page nav links) ---
     const articlesLink = document.querySelector('.nav-link[href="/articles/"]');
-    const consultingLink = document.querySelector('.nav-link[href="/java-performance/"]');
-    if (articlesLink || consultingLink) {
-        const path = window.location.pathname;
-        if (articlesLink && path.startsWith('/articles/')) {
-            articlesLink.classList.add('active');
-        }
-        if (consultingLink && path.startsWith('/java-performance/')) {
-            consultingLink.classList.add('active');
-        }
+    if (articlesLink && window.location.pathname.startsWith('/articles/')) {
+        articlesLink.classList.add('active');
     }
 });

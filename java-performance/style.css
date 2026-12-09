@@ -159,6 +159,71 @@
     background: var(--bg-light);
 }
 
+.lab-featured-experiment {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem 1.5rem;
+    align-items: center;
+}
+
+.lab-rss-chart {
+    --rss-max: 250;
+    font-size: 0.9rem;
+}
+
+.lab-rss-chart figcaption {
+    margin-bottom: 0.6rem;
+    color: var(--text-secondary);
+}
+
+.lab-rss-chart strong {
+    color: var(--text-primary);
+}
+
+.lab-rss-chart ul {
+    display: grid;
+    gap: 0.35rem;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.lab-rss-chart li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr) 6ch;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+}
+
+.lab-rss-chart li > :last-child {
+    text-align: right;
+}
+
+.lab-rss-track,
+.lab-rss-track::before {
+    display: block;
+    height: 0.55rem;
+    border-radius: 0.2rem;
+}
+
+.lab-rss-track {
+    background: var(--bg-dark);
+}
+
+.lab-rss-track::before {
+    content: "";
+    width: calc(var(--rss) / var(--rss-max) * 100%);
+    background: var(--text-secondary);
+}
+
+.lab-rss-highlight {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.lab-rss-highlight .lab-rss-track::before {
+    background: currentColor;
+}
+
 .lab-entry-tags {
     display: flex;
     flex-wrap: wrap;
@@ -297,6 +362,10 @@
 
 .case-story p {
     margin-bottom: 0;
+}
+
+.modernization-approaches {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
 .lab-cta {
@@ -593,6 +662,15 @@
 }
 
 @media (max-width: 480px) {
+    .lab-rss-chart li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .lab-rss-track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
     .persistence-callout-actions {
         flex-direction: column;
     }

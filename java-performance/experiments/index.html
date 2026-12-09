@@ -232,7 +232,7 @@
             <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
             <ul class="nav-menu" id="primary-navigation">
                 <li><a href="/" class="nav-link">Home</a></li>
-                <li><a href="/java-performance/" class="nav-link active">Consulting</a></li>
+                <li><a href="/#consulting" class="nav-link active">Consulting</a></li>
                 <li><a href="/#products" class="nav-link">Products</a></li>
                 <li><a href="/articles/" class="nav-link">Articles</a></li>
                 <li><a href="/#about" class="nav-link">About</a></li>
@@ -281,6 +281,13 @@
             <!-- Curated featured experiments. New entries go in More experiments unless this selection is deliberately revised. -->
             <h2 class="lab-index-heading">Featured experiments</h2>
             <div class="lab-index">
+                <article class="lab-entry" data-tags="java memory vps frameworks postgresql jdbc">
+                    <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
+                    <h3><a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java on a 512 MiB VM at 100 RPS</a></h3>
+                    <p class="lab-entry-meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+                    <p>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</p>
+                    <p class="lab-entry-links"><a href="/java-performance/experiments/go-comparison-512mib.html">Read the experiment</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Benchmark evidence</a></p>
+                </article>
                 <article class="lab-entry" data-tags="spring-boot memory persistence">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Persistence</span>
@@ -342,13 +349,6 @@
 
             <h2 class="lab-index-heading">More experiments</h2>
             <div class="lab-index">
-                <article class="lab-entry" data-tags="java memory vps frameworks postgresql jdbc">
-                    <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
-                    <h3><a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java on a 512 MiB VM at 100 RPS</a></h3>
-                    <p class="lab-entry-meta"><time datetime="2026-12-04">December 4, 2026</time></p>
-                    <p>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</p>
-                    <p class="lab-entry-links"><a href="/java-performance/experiments/go-comparison-512mib.html">Read the experiment</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Benchmark evidence</a></p>
-                </article>
                 <article class="lab-entry" data-tags="java memory vps frameworks postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/helidon-27-512mib.html">Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99</a></h3>
