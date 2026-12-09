@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modernizing Java Applications in the AI Era: Optimize, Refactor or Rewrite? | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="When should you optimize Spring Boot, adopt a lightweight Java framework, or use AI-assisted migration to Go or Rust? A practical, evidence-based guide.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html">
+    <meta property="og:title" content="Modernizing Java Applications in the AI Era: Optimize, Refactor or Rewrite?">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="When should you optimize Spring Boot, adopt a lightweight Java framework, or use AI-assisted migration to Go or Rust? A practical, evidence-based guide.">
+    <meta property="article:published_time" content="2026-12-09T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-09T00:00:00-08:00">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="AI-assisted development">
+    <meta property="article:tag" content="Application modernization">
+    <meta property="article:tag" content="Go">
+    <meta property="article:tag" content="Resource efficiency">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/ai-assisted-java-modernization/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="An existing Java application has three paths: optimize the current stack, modernize with lightweight Java, or rewrite in Go or Rust.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Modernizing Java Applications in the AI Era: Optimize, Refactor or Rewrite?">
+    <meta name="twitter:description" content="When should you optimize Spring Boot, adopt a lightweight Java framework, or use AI-assisted migration to Go or Rust? A practical, evidence-based guide.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/ai-assisted-java-modernization/og-preview.png">
+    <meta name="twitter:image:alt" content="An existing Java application has three paths: optimize the current stack, modernize with lightweight Java, or rewrite in Go or Rust.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/java-performance/style.css?v=20261209b">
+    <style>
+        .modernization-chart {
+            padding: clamp(0.9rem, 3vw, 1.5rem);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-light);
+        }
+        .modernization-chart figcaption {
+            margin-top: 0;
+        }
+        .modernization-chart ul {
+            margin: 0;
+            padding: 0;
+        }
+        .modernization-chart li {
+            margin: 0;
+        }
+        .modernization-chart p {
+            margin: 0.85rem 0 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .modernization-table {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .modernization-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
+        .modernization-table caption {
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+            text-align: left;
+        }
+        .modernization-table th,
+        .modernization-table td {
+            padding: 0.4rem clamp(0.2rem, 1.5vw, 0.75rem);
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+        .modernization-table th:first-child {
+            text-align: left;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Modernizing Java Applications in the AI Era: Optimize, Refactor or Rewrite?",
+  "description": "When should you optimize Spring Boot, adopt a lightweight Java framework, or use AI-assisted migration to Go or Rust? A practical, evidence-based guide.",
+  "mainEntityOfPage": "https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://pvrlabs.xyz/#ted-kupolov",
+    "name": "Ted Kupolov",
+    "url": "https://github.com/ejboy"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://pvrlabs.xyz/#organization",
+    "name": "PVR Labs",
+    "url": "https://pvrlabs.xyz/"
+  },
+  "datePublished": "2026-12-09T00:00:00-08:00",
+  "dateModified": "2026-12-09T00:00:00-08:00",
+  "image": "https://pvrlabs.xyz/articles/img/ai-assisted-java-modernization/og-preview.png",
+  "keywords": [
+    "Java",
+    "AI-assisted development",
+    "Application modernization",
+    "Go",
+    "Resource efficiency"
+  ]
+}
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main>
+<article class="article-page">
+    <nav class="article-product-nav" aria-label="Article navigation">
+        <a href="/articles/" class="article-product-nav__link">&larr; All articles</a>
+    </nav>
+    <h1>Modernizing Java Applications in the AI Era: Optimize, Refactor or Rewrite?</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-09">December 9, 2026</time></div>
+    <div class="article-body">
+<p>AI-assisted development changes what it costs to try a rewrite. An assistant can trace an unfamiliar codebase, translate a route or repository, and help build a prototype in another language. That makes a rewrite worth evaluating in cases where even a prototype used to be too expensive. The work of preserving behavior, proving transactional guarantees, and operating the replacement still belongs in the migration budget.</p>
+<p>For an existing Java application, you can optimize the current stack, simplify the architecture within Java, or rewrite a selected workload in Go or Rust. The smallest change that meets your requirements is usually the best place to stop.</p>
+
+<h2>Start with the problem</h2>
+<p>Before changing frameworks, define what needs to improve and by how much. If the goal is deployment density, measure application resident set size (RSS), database memory, and host headroom under realistic load. For slow rollouts, measure time from process launch to readiness and look at the memory consumed while old and new instances overlap. For latency, look at request percentiles alongside CPU, garbage collection, connection pool waits, and query timings.</p>
+<p>Maintenance problems need a baseline too. Pick a change the team makes regularly and trace it from HTTP through transactions to committed data. A slow query, implicit transaction behavior, and a hard-to-change domain model each point to different work. A rewrite that leaves the expensive query intact carries its cost into the new stack.</p>
+
+<h2>Optimize the application you already run</h2>
+<p>Spring Boot earns its place when the application depends on mature integrations for security, messaging, persistence, and operations. Before replacing those integrations, try changes that preserve them. Upgrade to a suitable JDK, tune heap and garbage collection under load, and check which dependencies and auto-configurations the application uses. Review connection pools, transaction scope, and queries. Consider JDBC for persistence paths where explicit SQL fits the workload.</p>
+<p>In a small Spring Boot application, switching from Spring Data JPA and Hibernate to <code>JdbcTemplate</code> cut application RSS from about 237 to 146 MiB in a two-run comparison on one Mac. That result depended on the application and its persistence needs. Native compilation is another option worth measuring if startup or footprint matters. Include build time, compatibility checks, and debugging in that evaluation.</p>
+<p>See the experiments on <a href="/java-performance/experiments/spring-boot-jpa-vs-jdbc.html">Spring Boot JPA vs JDBC</a>, <a href="/articles/spring-boot-hotspot-native-image.html">Spring Boot on HotSpot and Native Image</a>, and <a href="/articles/spring-boot-jdbc-pool-reclaim.html">reclaiming PostgreSQL memory with smaller idle pools</a>.</p>
+
+<h2>Modernize within Java</h2>
+<p>A small database-backed API might need HTTP routing, JSON, transactions, and monitoring. Quarkus and Micronaut offer broad application infrastructure with more work done at build time. Helidon offers options for both lightweight services and standards-based development. Javalin and Avaje Jex make sense when a team wants focused HTTP routing and is comfortable wiring the rest. Plain JDBC or Jdbi can be enough for persistence.</p>
+<p>Compare complete stacks, including the capabilities you would have to replace. For example, an explicit transaction boundary can make a write path easier to follow, while moving a service with extensive Spring Security rules can force the team to reimplement and retest authorization. The <a href="/articles/spring-boot-quarkus-micronaut-jdbc.html">Spring Boot, Quarkus, and Micronaut JDBC comparison</a> and the <a href="/articles/spring-boot-vs-javalin-jdbi.html">Spring Boot and Javalin/Jdbi comparison</a> show how to measure alternatives around the same application workload.</p>
+<p>The <a href="/java-performance/experiments/helidon-27-512mib.html">Helidon Data JDBC experiment</a> compares five Java stacks on a 512 MiB VM with PostgreSQL. At 100 requests per second, Helidon used about 29% less peak application RSS than Spring Boot in that comparison.</p>
+
+<h3>Where CoilBase fits</h3>
+<p>At PVR Labs, we built CoilBase for Java applications that still benefit from repositories, constructor wiring, and clear transaction boundaries. It uses Jdbi for SQL-first persistence, provides repository conventions and explicit transactions, and offers an optional Avaje Jex integration. The core can be used independently of the HTTP host and dependency injection container.</p>
+<p>Ordinary Java classes and visible SQL give reviewers and coding assistants concrete places to trace which connection a write uses and what rolls back with it. If an application needs ORM, sophisticated transaction propagation, or extensive framework-managed security, those capabilities still carry weight in a framework decision. For a small service, plain Jdbi may cover the persistence layer on its own.</p>
+<p>The <a href="https://github.com/PVRLabs/coilbase" target="_blank" rel="noopener noreferrer">CoilBase project</a> documents the <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/comparison-with-spring-boot.md" target="_blank" rel="noopener noreferrer">differences from Spring Boot</a> and the <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/spring-boot-migration.md" target="_blank" rel="noopener noreferrer">scope of a Spring Boot migration</a>.</p>
+
+<h2>Evaluate a rewrite in another language</h2>
+<p>Go is worth evaluating for network services and database-backed APIs when memory and startup are significant constraints. Rust is another candidate when memory control or predictable runtime behavior matters. For either language, budget for production libraries, debugging and incident response, deployment changes, team familiarity, and ownership after cutover. Start with a representative service boundary so the prototype tests the constraints that could actually decide the migration.</p>
+
+<h3>Same workload, different memory footprints</h3>
+<p>For Framework Benchmarks, we rewrote a portfolio service in Go. It exposes HTTP APIs, performs database transactions, values portfolios, and ingests market prices. The four implementations ran sequentially on the same Debian VM with one vCPU, 512 MiB of RAM, no swap, and colocated PostgreSQL. Each ran twice at 100 requests per second for 185 seconds. All eight runs completed their scheduled requests without errors, timeouts, or unsent requests.</p>
+
+<figure class="modernization-chart lab-rss-chart">
+    <figcaption><strong>Sampled peak application RSS (MiB)</strong><br>512 MiB VM · PostgreSQL · 100 RPS</figcaption>
+    <ul>
+        <li style="--rss: 228.93">
+            <span>Spring Boot + JDBC</span><span class="lab-rss-track" aria-hidden="true"></span><span>228.93</span>
+        </li>
+        <li style="--rss: 201.46">
+            <span>Quarkus + CoilBase</span><span class="lab-rss-track" aria-hidden="true"></span><span>201.46</span>
+        </li>
+        <li class="lab-rss-highlight" style="--rss: 154">
+            <span>Jex + CoilBase</span><span class="lab-rss-track" aria-hidden="true"></span><span>154.00</span>
+        </li>
+        <li class="lab-rss-highlight" style="--rss: 16.04">
+            <span>Go net/http</span><span class="lab-rss-track" aria-hidden="true"></span><span>16.04</span>
+        </li>
+    </ul>
+    <p><strong>33% lower with Jex + CoilBase</strong> · <strong>93% lower with Go</strong><br>Both compared with Spring Boot + JDBC. Average of two runs per stack.</p>
+</figure>
+
+<div class="modernization-table">
+    <table>
+        <caption>Two-run averages. p99 is the mean of the two per-run percentiles.</caption>
+        <thead><tr><th scope="col">Stack</th><th scope="col">Ready (s)</th><th scope="col">Peak app RSS (MiB)</th><th scope="col">p99 (ms)</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Spring Boot + JDBC</th><td>11.12</td><td>228.93</td><td>9.93</td></tr>
+            <tr><th scope="row">Quarkus + CoilBase</th><td>6.38</td><td>201.46</td><td>8.87</td></tr>
+            <tr><th scope="row">Jex + CoilBase</th><td>4.93</td><td>154.00</td><td>9.25</td></tr>
+            <tr><th scope="row">Go net/http</th><td>0.47</td><td>16.04</td><td>7.49</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<p>Memory and readiness showed the largest differences. Tail latency was closer at 7.49 to 9.93 ms, and the VM spent about a third of the sustained window outside CPU idle in all four cases. The runs measured behavior at a fixed offered load. A capacity plan still needs peak-load tests, host memory measurements, and the cost of operating the database and other services. These RSS measurements cover the application process. Infrastructure costs depend on what capacity the deployment can actually give back.</p>
+<p>See the <a href="/java-performance/experiments/go-comparison-512mib.html">full experiment and methodology</a> and the <a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison" target="_blank" rel="noopener noreferrer">benchmark evidence</a>.</p>
+
+<h2>What AI changes about migration work</h2>
+<p>A coding assistant can map dependencies, translate portable logic, draft an HTTP or database adapter, and generate candidate regression tests. That helps reduce the work of building a comparison. Behavioral equivalence still needs evidence from the old system, real client contracts, or independently specified business rules.</p>
+<p>The Go implementation passed the shared PostgreSQL functional verifier before measurement. It checked API behavior, concurrent edits, transaction rollback, and recovery after a database outage. That let us compare the measured implementations against the same functional baseline.</p>
+<p>A passing suite only covers the cases it exercises. In a separate <a href="/articles/ai-agent-jpa-migration-code-review.html">AI-assisted PetClinic persistence migration</a>, all 17 packaged checks passed and independent review still found two repository bugs. When preparing a production migration, look for gaps in authorization, rounding, retries and idempotency, failure recovery, and compatibility with existing clients. For writes, verify committed state through a separate connection as well as checking the HTTP response.</p>
+
+<h2>Choose the smallest change that meets the goal</h2>
+<ol>
+    <li><strong>Set a target.</strong> Record current resource use, readiness, latency, and operational constraints. Decide what would count as a sufficient improvement.</li>
+    <li><strong>Capture behavior.</strong> Record representative requests, data invariants, failure cases, and compatibility requirements before changing the implementation.</li>
+    <li><strong>Measure the existing stack after tuning.</strong> Use this improved baseline when comparing a lighter architecture or a rewrite.</li>
+    <li><strong>Prototype the risky path.</strong> Exercise real database access, concurrent writes, and failure recovery so the comparison includes more than happy-path requests.</li>
+    <li><strong>Compare the cost of ownership.</strong> Weigh measured savings against implementation, verification, migration, and maintenance. For example, memory savings matter financially if they let you remove instances or move to a smaller tier.</li>
+    <li><strong>Plan the cutover.</strong> Move a bounded workload first. Decide how to route traffic back and reconcile writes if the new service and the old one diverge.</li>
+</ol>
+<p>The decision can differ even between services on the same team. One may only need a smaller pool, another may benefit from explicit SQL and a lighter Java stack, and a third may justify moving to Go or Rust after the prototype demonstrates enough benefit to cover the migration and ongoing maintenance.</p>
+<p>For help evaluating or implementing these options, see <a href="/java-performance/">PVR Labs’ Java Performance &amp; Application Modernization practice</a>.</p>
+    </div>
+</article>
+</main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

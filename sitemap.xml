@@ -6,6 +6,10 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
   <url>
+    <loc>https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
@@ -55,7 +59,7 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/java-performance/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/java-performance/experiments/</loc>
@@ -133,7 +137,7 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/leanbar-menu-bar-control-panel.html</loc>
