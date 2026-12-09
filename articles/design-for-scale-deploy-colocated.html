@@ -54,6 +54,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-12-07T00:00:00-08:00",
+      "dateModified": "2026-12-09",
       "image": "https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg"
     }
     </script>
@@ -99,7 +100,11 @@
         <h2>Understand the trade-offs</h2>
         <p>A shared host is a shared failure domain. A reboot or disk failure can take down the application and database together. A busy query can compete with the application for CPU, memory, or disk I/O. You also have limited room to scale either service independently.</p>
 
-        <p>Self-managing PostgreSQL means owning security updates, access controls, database maintenance, and recovery. Automate off-site backups and periodically restore one to a separate machine. Record how long recovery takes and how much data you would lose when restoring from the latest usable backup. A managed database can be worth its recurring cost if it saves substantial engineering time or helps meet recovery requirements. A founder's time is part of the budget.</p>
+        <p>Self-managing PostgreSQL means owning security updates, access controls, database maintenance, and recovery. From day one, understand how to back up the database and recover the application on a fresh server. During alpha or closed beta testing with disposable data, you can defer backup automation.</p>
+
+        <p>Before accepting important customer data, automate off-site backups and test recovery on a separate machine, regardless of traffic volume. Measure how long recovery takes and how much data you could lose when restoring from the latest usable backup. Repeat the recovery test periodically.</p>
+
+        <p>As availability and recovery requirements increase, consider moving the database to separate infrastructure or using a managed database service. A managed service can be worth its recurring cost if it saves substantial engineering time or helps meet those requirements.</p>
 
         <h2>When to separate the infrastructure</h2>
         <p>Look for sustained contention that affects users, such as rising request latency while database jobs saturate the disk. Move the database when it needs a different capacity profile, such as more RAM or faster storage. Availability or recovery targets, recurring maintenance work, and business or compliance requirements can also justify a move before the VPS runs out of capacity.</p>
