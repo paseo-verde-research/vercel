@@ -2,17 +2,22 @@
   "use strict";
 
   const integrations = {
-    caddy: { type: "caddy", path: "/metrics" },
-    traefik: { type: "traefik", port: "8082" },
-    fastapi: { type: "fastapi", port: "8000" },
-    django: { type: "django", port: "8000" },
-    flask: { type: "flask", port: "8000" },
-    express: { type: "express", port: "3000" },
-    fastify: { type: "fastify", port: "3000" },
-    spring: { type: "spring", path: "/actuator" },
-    micronaut: { type: "micronaut", path: "/prometheus" },
-    quarkus: { type: "quarkus", path: "/q/metrics" },
-    "statlite-metrics": { type: "statlite-metrics", path: "/statlite/metrics" }
+    caddy: { path: "/metrics" },
+    traefik: { port: "8082" },
+    fastapi: { port: "8000" },
+    django: { port: "8000" },
+    flask: { port: "8000" },
+    express: { port: "3000" },
+    fastify: { port: "3000" },
+    hono: { port: "3000" },
+    axum: { port: "3000" },
+    actix: { port: "3000" },
+    laravel: { port: "8000", requiresNamespace: true },
+    symfony: { port: "8000", requiresNamespace: true },
+    spring: { path: "/actuator" },
+    micronaut: { path: "/prometheus" },
+    quarkus: { path: "/q/metrics" },
+    "statlite-metrics": { path: "/statlite/metrics" }
   };
 
   const elements = {
@@ -23,24 +28,23 @@
     port: document.querySelector("#port"),
     https: document.querySelector("#https"),
     output: document.querySelector("#yaml-output"),
-    springGuide: document.querySelector("#spring-guide"),
-    quarkusGuide: document.querySelector("#quarkus-guide"),
-    micronautGuide: document.querySelector("#micronaut-guide"),
-    caddyGuide: document.querySelector("#caddy-guide"),
+    integrationGuides: document.querySelectorAll("[data-integration-guide]"),
     caddyUrl: document.querySelector("#caddy-url"),
     caddyHost: document.querySelector("#caddy-host"),
-    frameworkGuides: document.querySelector("#framework-guides"),
     copyConfig: document.querySelector("#copy-config"),
     validation: document.querySelector("#endpoint-validation"),
     metricsPath: document.querySelector("#metrics-path"),
     service: document.querySelector("#traefik-service"),
+    namespace: document.querySelector("#prometheus-namespace"),
     djangoMode: document.querySelector("#django-mode"),
     nativeInspect: document.querySelector("#native-inspect"),
     nativeCommand: document.querySelector("#native-inspect-command"),
     copyStatus: document.querySelector("#copy-status")
   };
 
-  const selectedValue = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
+  const selectedRadio = () => document.querySelector('input[name="integration"]:checked');
+  const selectedIntegration = () => selectedRadio().value;
+  const namespaceByIntegration = new Map();
 
   const portDefault = (integration) => {
     if (integration === "django" && elements.djangoMode.value === "separate") return "8001";
@@ -65,7 +69,7 @@
   const shellQuote = (value) => `'${value.replaceAll("'", "'\"'\"'")}'`;
 
   const updateYaml = () => {
-    const integration = selectedValue("integration");
+    const integration = selectedIntegration();
     if (integration === "inspect") return;
     const target = integrations[integration];
     const isCaddy = integration === "caddy";
@@ -76,12 +80,14 @@
     const scheme = elements.https.checked ? "https" : "http";
     const url = isCaddy ? elements.caddyUrl.value.trim() : `${scheme}://${urlHost(host)}:${port}${path}`;
     const service = elements.service.value.trim();
+    const namespace = elements.namespace.value.trim();
     const mode = elements.djangoMode.value;
     const caddyHost = elements.caddyHost.value.trim();
     const invalidHost = !isCaddy && (!host || /[\s\/\\@?#]/u.test(host));
     const invalidPort = !isCaddy && (!/^\d{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535);
     const invalidPath = isNative && (!path.startsWith("/") || /[\s\\?#]/u.test(path) || !validHttpUrl(`http://localhost${path}`));
     const invalidService = integration === "traefik" && (!/^[^@\p{Cc}]+@[a-zA-Z0-9_-]+$/u.test(service) || new TextEncoder().encode(service).length > 1024);
+    const invalidNamespace = Boolean(target.requiresNamespace) && !/^[A-Za-z_][A-Za-z_0-9]*$/.test(namespace);
     const invalidUrl = !validHttpUrl(url);
     const validation = [
       [elements.caddyUrl, isCaddy && invalidUrl, "Enter a valid Caddy HTTP or HTTPS metrics URL."],
@@ -89,7 +95,8 @@
       [elements.host, invalidHost, "Enter a hostname or IP address."],
       [elements.port, invalidPort, "Enter a port from 1 to 65535."],
       [elements.metricsPath, invalidPath, "Enter a metrics path beginning with /, without a query or fragment."],
-      [elements.service, invalidService, "Enter a Traefik service like alpha@file."]
+      [elements.service, invalidService, "Enter a Traefik service like alpha@file."],
+      [elements.namespace, invalidNamespace, "Enter the exact exporter prefix using letters, digits, and underscores. Start with a letter or underscore."]
     ];
     let message = "";
     for (const [field, invalid, error] of validation) {
@@ -113,10 +120,12 @@
     if (isCaddy) targetOptions.push(`host: ${JSON.stringify(caddyHost)}`);
     if (integration === "traefik") targetOptions.push(`service: ${JSON.stringify(service)}`);
     if (integration === "django") targetOptions.push(`django_metrics_mode: ${mode}`);
+    if (target.requiresNamespace) targetOptions.push(`prometheus_namespace: ${JSON.stringify(namespace)}`);
     if (isNative) {
-      const command = ["statlite", "inspect", "--type", target.type];
+      const command = ["statlite", "inspect", "--type", integration];
       if (integration === "traefik") command.push("--service", shellQuote(service));
       if (integration === "django") command.push("--django-metrics-mode", mode);
+      if (target.requiresNamespace) command.push("--prometheus-namespace", shellQuote(namespace));
       command.push(shellQuote(url));
       elements.nativeCommand.textContent = command.join(" ");
     }
@@ -131,7 +140,7 @@ polling:
 
 targets:
   - name: ${JSON.stringify(elements.name.value.trim() || "my-app")}
-    type: ${target.type}
+    type: ${integration}
     url: ${JSON.stringify(url)}
 ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
   };
@@ -144,21 +153,20 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
   };
 
   const updateIntegration = () => {
-    const integration = selectedValue("integration");
+    const integration = selectedIntegration();
     const isInspect = integration === "inspect";
     elements.builder.hidden = isInspect;
     elements.inspect.hidden = !isInspect;
-    elements.caddyGuide.hidden = integration !== "caddy";
     document.querySelectorAll("[data-app-endpoint]").forEach((field) => { field.hidden = integration === "caddy"; });
     document.querySelectorAll("[data-caddy-endpoint]").forEach((field) => { field.hidden = integration !== "caddy"; });
     document.querySelector("[data-native-endpoint]").hidden = !integrations[integration]?.port;
     document.querySelector("[data-traefik-service]").hidden = integration !== "traefik";
     document.querySelector("[data-django-mode]").hidden = integration !== "django";
-    document.querySelectorAll("[data-native-guide]").forEach((guide) => { guide.hidden = guide.dataset.nativeGuide !== integration; });
-    elements.springGuide.hidden = integration !== "spring";
-    elements.quarkusGuide.hidden = integration !== "quarkus";
-    elements.micronautGuide.hidden = integration !== "micronaut";
-    elements.frameworkGuides.hidden = integration !== "statlite-metrics";
+    document.querySelector("[data-prometheus-namespace]").hidden = !integrations[integration]?.requiresNamespace;
+    elements.namespace.value = namespaceByIntegration.get(integration) || "";
+    elements.integrationGuides.forEach((guide) => {
+      guide.hidden = guide.dataset.integrationGuide !== integration;
+    });
     if (!isInspect && integration !== "caddy") updatePort(integration);
     updateYaml();
   };
@@ -211,17 +219,57 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
     }, 1800);
   };
 
+  const ecosystemButtons = [...document.querySelectorAll("[data-ecosystem]")];
+  const syncEcosystem = () => {
+    const activePanel = selectedRadio().closest(".integration-grid");
+    ecosystemButtons.forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      const active = panel === activePanel;
+      button.setAttribute("aria-pressed", String(active));
+      panel.hidden = !active;
+    });
+    updateIntegration();
+  };
+
+  const chooseEcosystem = (button, choice) => {
+    const current = selectedRadio();
+    current.closest(".integration-grid").dataset.choice = current.value;
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const inputs = [...panel.querySelectorAll("input")];
+    const next = inputs.find((input) => input.value === (choice || panel.dataset.choice)) || inputs[0];
+    next.checked = true;
+    syncEcosystem();
+    return next;
+  };
+
+  ecosystemButtons.forEach((button) => {
+    button.addEventListener("click", () => chooseEcosystem(button));
+  });
+  const otherEcosystem = document.querySelector('[data-ecosystem="other"]');
+  document.querySelector("#choose-inspect").addEventListener("click", () => {
+    chooseEcosystem(otherEcosystem, "inspect").focus();
+  });
+  document.querySelectorAll(".recipe-select").forEach((button) => {
+    button.addEventListener("click", () => {
+      chooseEcosystem(otherEcosystem, "statlite-metrics").focus();
+    });
+  });
   document.querySelectorAll('input[name="integration"]').forEach((input) => {
-    input.addEventListener("change", updateIntegration);
+    input.addEventListener("change", syncEcosystem);
   });
   [elements.name, elements.host, elements.port, elements.caddyUrl, elements.caddyHost, elements.metricsPath, elements.service].forEach((input) => input.addEventListener("input", updateYaml));
+  elements.namespace.addEventListener("input", () => {
+    namespaceByIntegration.set(selectedIntegration(), elements.namespace.value);
+    updateYaml();
+  });
   elements.djangoMode.addEventListener("change", () => {
     updatePort("django");
     updateYaml();
   });
   elements.https.addEventListener("change", updateYaml);
-  document.querySelector("#copy-config").addEventListener("click", (event) => copyText(elements.output.textContent, event.currentTarget));
+  elements.copyConfig.addEventListener("click", (event) => copyText(elements.output.textContent, event.currentTarget));
   document.querySelector("#copy-command").addEventListener("click", (event) => copyText(document.querySelector("#inspect-command").textContent, event.currentTarget));
 
-  updateIntegration();
+  syncEcosystem();
+  window.addEventListener("pageshow", syncEcosystem);
 })();
