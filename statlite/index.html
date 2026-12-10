@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A0A0A">
-    <title>StatLite | Lightweight Application Monitoring for Small Servers</title>
-    <meta name="description" content="Monitor Spring Boot, JavaScript and TypeScript, Python, Rust, and PHP with StatLite, a lightweight self-hosted dashboard with local SQLite history.">
+    <title>StatLite - Lightweight Monitoring for Spring Boot and Beyond</title>
+    <meta name="description" content="StatLite turns Spring Boot Actuator metrics into a lightweight self-hosted dashboard with local SQLite history, well suited to small VPS deployments. Native integrations include Traefik, FastAPI, Django, Flask, Express, Fastify, and NestJS.">
     <link rel="canonical" href="https://pvrlabs.xyz/statlite/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pvrlabs.xyz/statlite/">
-    <meta property="og:title" content="StatLite | Lightweight Application Monitoring for Small Servers">
+    <meta property="og:title" content="StatLite - Lightweight Monitoring for Spring Boot and Beyond">
     <meta property="og:site_name" content="StatLite">
-    <meta property="og:description" content="Monitor Spring Boot, JavaScript and TypeScript, Python, Rust, and PHP with StatLite, a lightweight self-hosted dashboard with local SQLite history.">
+    <meta property="og:description" content="Lightweight, self-hosted Spring Boot monitoring with local SQLite history, well suited to small VPS deployments. Native integrations include Traefik, FastAPI, Django, Flask, Express, Fastify, and NestJS.">
     <meta property="og:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="StatLite | Lightweight Application Monitoring for Small Servers">
-    <meta name="twitter:description" content="Monitor Spring Boot, JavaScript and TypeScript, Python, Rust, and PHP with StatLite, a lightweight self-hosted dashboard with local SQLite history.">
+    <meta name="twitter:title" content="StatLite - Lightweight Monitoring for Spring Boot and Beyond">
+    <meta name="twitter:description" content="Lightweight, self-hosted Spring Boot monitoring with local SQLite history, well suited to small VPS deployments. Native integrations include Traefik, FastAPI, Django, Flask, Express, Fastify, and NestJS.">
     <meta name="twitter:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
 
     <script type="application/ld+json">
@@ -31,7 +31,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "applicationCategory": "DeveloperApplication",
-      "description": "Lightweight application monitoring for small servers with a self-hosted dashboard, local SQLite history, and native Spring Boot, JavaScript, Python, Rust, and PHP integrations.",
+      "description": "A lightweight self-hosted dashboard for Spring Boot Actuator, well suited to small VPS deployments, with native integrations for Quarkus, Micronaut, Caddy, Traefik, FastAPI, Django, Flask, Express, Fastify, and NestJS, plus the StatLite Metrics v1 format.",
       "url": "https://pvrlabs.xyz/statlite/",
       "license": "https://opensource.org/licenses/MIT"
     }
@@ -71,8 +71,8 @@
     <section class="hero-section">
         <div class="container hero-grid">
             <div class="hero-copy">
-                <h1>Lightweight application monitoring for small servers</h1>
-                <p class="hero-description">Track application health and HTTP performance in a self-hosted dashboard with local SQLite history. Connect Spring Boot Actuator or use native integrations for JavaScript, Python, Rust, and PHP.</p>
+                <h1>Lightweight monitoring for Spring Boot and beyond</h1>
+                <p class="hero-description">Turn Spring Boot Actuator into a self-hosted dashboard with history, charts, restart detection, and local SQLite storage. Use the same dashboard with native integrations for Traefik, FastAPI, Django, Flask, Express, Fastify, and NestJS.</p>
                 <p class="proof-line">One Go binary. About 15 MiB idle. No external monitoring services.</p>
                 <div class="hero-actions">
                     <a href="#install" class="button button-primary">Install StatLite</a>
@@ -152,7 +152,7 @@
     <section class="section integrations-section">
         <div class="container integration-grid">
             <div class="integration-copy">
-                <h2>Start with Spring Boot Actuator</h2>
+                <h2>Built for Spring Boot, usable beyond it</h2>
                 <p>Point StatLite at your <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/spring.md" target="_blank" rel="noopener">Spring Boot Actuator</a> endpoint to track health, request volume, latency, CPU, memory, and restarts. StatLite keeps the history in local SQLite and serves its own dashboard.</p>
                 <div class="code-card"><div class="code-label">statlite.yml</div><pre><code>targets:
   - name: "my-app"
@@ -166,28 +166,20 @@
             <div class="integration-details">
                 <div class="integration-list">
                     <div>
-                        <h3>JavaScript / TypeScript</h3>
-                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md" target="_blank" rel="noopener">Express</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md" target="_blank" rel="noopener">Fastify</a> provide HTTP metrics, with optional process CPU, heap usage, and restart detection. <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md" target="_blank" rel="noopener">NestJS</a> uses the same native Prometheus targets through its Express or Fastify adapter. <a href="/articles/lightweight-express-monitoring.html">Read the Express monitoring article</a>.</p>
-                    </div>
-                    <div>
-                        <h3>Python</h3>
-                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md" target="_blank" rel="noopener">FastAPI</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md" target="_blank" rel="noopener">Django</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/flask.md" target="_blank" rel="noopener">Flask</a> provide HTTP metrics through existing instrumentation libraries.</p>
-                    </div>
-                    <div>
-                        <h3>Rust</h3>
-                        <p>Native <a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/targets/axum.md">Axum</a> and <a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/targets/actix.md">Actix Web</a> targets track HTTP requests, errors, and latency, with optional process CPU and uptime on Linux. For application-owned instrumentation, see the separate Metrics v1 recipes for <a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/rust/axum.md">Axum</a> and <a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/rust/actix-web.md">Actix Web</a>.</p>
-                    </div>
-                    <div>
-                        <h3>PHP</h3>
-                        <p>Native <a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/targets/laravel.md">Laravel</a> and <a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/targets/symfony.md">Symfony</a> targets read HTTP request, error, and latency metrics from supported Prometheus exporters using APCu in PHP-FPM.</p>
-                    </div>
-                    <div>
                         <h3>Other Java frameworks</h3>
                         <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/quarkus.md" target="_blank" rel="noopener">Quarkus</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/micronaut.md" target="_blank" rel="noopener">Micronaut</a> have native Micrometer integrations with optional health checks. <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/java/javalin.md" target="_blank" rel="noopener">Javalin</a> exposes application-owned metrics through StatLite Metrics v1.</p>
                     </div>
                     <div>
                         <h3>Reverse proxies</h3>
                         <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/caddy.md" target="_blank" rel="noopener">Caddy</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md" target="_blank" rel="noopener">Traefik</a> show requests, HTTP errors, and latency without changes to your apps.</p>
+                    </div>
+                    <div>
+                        <h3>Node.js</h3>
+                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md" target="_blank" rel="noopener">Express</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md" target="_blank" rel="noopener">Fastify</a> provide HTTP metrics, with optional process CPU, heap usage, and restart detection. <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md" target="_blank" rel="noopener">NestJS</a> uses the same native Prometheus targets through its Express or Fastify adapter. <a href="/articles/lightweight-express-monitoring.html">Read the Express monitoring article</a>.</p>
+                    </div>
+                    <div>
+                        <h3>Python</h3>
+                        <p><a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastapi.md" target="_blank" rel="noopener">FastAPI</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md" target="_blank" rel="noopener">Django</a>, and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/flask.md" target="_blank" rel="noopener">Flask</a> provide HTTP metrics through existing instrumentation libraries.</p>
                     </div>
                     <div>
                         <h3>Custom metrics and self-monitoring</h3>
