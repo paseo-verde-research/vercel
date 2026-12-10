@@ -9,6 +9,10 @@
     flask: { type: "flask", port: "8000" },
     express: { type: "express", port: "3000" },
     fastify: { type: "fastify", port: "3000" },
+    axum: { type: "axum", port: "3000" },
+    actix: { type: "actix", port: "3000" },
+    laravel: { type: "laravel", port: "8000", requiresNamespace: true },
+    symfony: { type: "symfony", port: "8000", requiresNamespace: true },
     spring: { type: "spring", path: "/actuator" },
     micronaut: { type: "micronaut", path: "/prometheus" },
     quarkus: { type: "quarkus", path: "/q/metrics" },
@@ -34,13 +38,15 @@
     validation: document.querySelector("#endpoint-validation"),
     metricsPath: document.querySelector("#metrics-path"),
     service: document.querySelector("#traefik-service"),
+    namespace: document.querySelector("#prometheus-namespace"),
     djangoMode: document.querySelector("#django-mode"),
     nativeInspect: document.querySelector("#native-inspect"),
     nativeCommand: document.querySelector("#native-inspect-command"),
     copyStatus: document.querySelector("#copy-status")
   };
 
-  const selectedValue = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
+  const selectedIntegration = () => document.querySelector('input[name="integration"]:checked').value;
+  const namespaceByIntegration = new Map();
 
   const portDefault = (integration) => {
     if (integration === "django" && elements.djangoMode.value === "separate") return "8001";
@@ -65,7 +71,7 @@
   const shellQuote = (value) => `'${value.replaceAll("'", "'\"'\"'")}'`;
 
   const updateYaml = () => {
-    const integration = selectedValue("integration");
+    const integration = selectedIntegration();
     if (integration === "inspect") return;
     const target = integrations[integration];
     const isCaddy = integration === "caddy";
@@ -76,12 +82,14 @@
     const scheme = elements.https.checked ? "https" : "http";
     const url = isCaddy ? elements.caddyUrl.value.trim() : `${scheme}://${urlHost(host)}:${port}${path}`;
     const service = elements.service.value.trim();
+    const namespace = elements.namespace.value.trim();
     const mode = elements.djangoMode.value;
     const caddyHost = elements.caddyHost.value.trim();
     const invalidHost = !isCaddy && (!host || /[\s\/\\@?#]/u.test(host));
     const invalidPort = !isCaddy && (!/^\d{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535);
     const invalidPath = isNative && (!path.startsWith("/") || /[\s\\?#]/u.test(path) || !validHttpUrl(`http://localhost${path}`));
     const invalidService = integration === "traefik" && (!/^[^@\p{Cc}]+@[a-zA-Z0-9_-]+$/u.test(service) || new TextEncoder().encode(service).length > 1024);
+    const invalidNamespace = target.requiresNamespace && !/^[A-Za-z_][A-Za-z_0-9]*$/.test(namespace);
     const invalidUrl = !validHttpUrl(url);
     const validation = [
       [elements.caddyUrl, isCaddy && invalidUrl, "Enter a valid Caddy HTTP or HTTPS metrics URL."],
@@ -89,7 +97,8 @@
       [elements.host, invalidHost, "Enter a hostname or IP address."],
       [elements.port, invalidPort, "Enter a port from 1 to 65535."],
       [elements.metricsPath, invalidPath, "Enter a metrics path beginning with /, without a query or fragment."],
-      [elements.service, invalidService, "Enter a Traefik service like alpha@file."]
+      [elements.service, invalidService, "Enter a Traefik service like alpha@file."],
+      [elements.namespace, invalidNamespace, "Enter the exact exporter prefix using letters, digits, and underscores. Start with a letter or underscore."]
     ];
     let message = "";
     for (const [field, invalid, error] of validation) {
@@ -113,10 +122,12 @@
     if (isCaddy) targetOptions.push(`host: ${JSON.stringify(caddyHost)}`);
     if (integration === "traefik") targetOptions.push(`service: ${JSON.stringify(service)}`);
     if (integration === "django") targetOptions.push(`django_metrics_mode: ${mode}`);
+    if (target.requiresNamespace) targetOptions.push(`prometheus_namespace: ${JSON.stringify(namespace)}`);
     if (isNative) {
       const command = ["statlite", "inspect", "--type", target.type];
       if (integration === "traefik") command.push("--service", shellQuote(service));
       if (integration === "django") command.push("--django-metrics-mode", mode);
+      if (target.requiresNamespace) command.push("--prometheus-namespace", shellQuote(namespace));
       command.push(shellQuote(url));
       elements.nativeCommand.textContent = command.join(" ");
     }
@@ -144,7 +155,7 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
   };
 
   const updateIntegration = () => {
-    const integration = selectedValue("integration");
+    const integration = selectedIntegration();
     const isInspect = integration === "inspect";
     elements.builder.hidden = isInspect;
     elements.inspect.hidden = !isInspect;
@@ -154,6 +165,8 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
     document.querySelector("[data-native-endpoint]").hidden = !integrations[integration]?.port;
     document.querySelector("[data-traefik-service]").hidden = integration !== "traefik";
     document.querySelector("[data-django-mode]").hidden = integration !== "django";
+    document.querySelector("[data-prometheus-namespace]").hidden = !integrations[integration]?.requiresNamespace;
+    elements.namespace.value = namespaceByIntegration.get(integration) || "";
     document.querySelectorAll("[data-native-guide]").forEach((guide) => { guide.hidden = guide.dataset.nativeGuide !== integration; });
     elements.springGuide.hidden = integration !== "spring";
     elements.quarkusGuide.hidden = integration !== "quarkus";
@@ -211,10 +224,37 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
     }, 1800);
   };
 
+  const ecosystemButtons = [...document.querySelectorAll("[data-ecosystem]")];
+  const chooseEcosystem = (button, choice) => {
+    const current = ecosystemButtons.find((item) => item.getAttribute("aria-pressed") === "true");
+    const currentPanel = document.getElementById(current.getAttribute("aria-controls"));
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    currentPanel.dataset.choice = selectedIntegration();
+    current.setAttribute("aria-pressed", "false");
+    currentPanel.hidden = true;
+    button.setAttribute("aria-pressed", "true");
+    panel.hidden = false;
+    const inputs = [...panel.querySelectorAll("input")];
+    const next = inputs.find((input) => input.value === (choice || panel.dataset.choice)) || inputs[0];
+    next.checked = true;
+    updateIntegration();
+    return next;
+  };
+
+  ecosystemButtons.forEach((button) => {
+    button.addEventListener("click", () => chooseEcosystem(button));
+  });
+  document.querySelector("#choose-inspect").addEventListener("click", () => {
+    chooseEcosystem(document.querySelector('[data-ecosystem="other"]'), "inspect").focus();
+  });
   document.querySelectorAll('input[name="integration"]').forEach((input) => {
     input.addEventListener("change", updateIntegration);
   });
   [elements.name, elements.host, elements.port, elements.caddyUrl, elements.caddyHost, elements.metricsPath, elements.service].forEach((input) => input.addEventListener("input", updateYaml));
+  elements.namespace.addEventListener("input", () => {
+    namespaceByIntegration.set(selectedIntegration(), elements.namespace.value);
+    updateYaml();
+  });
   elements.djangoMode.addEventListener("change", () => {
     updatePort("django");
     updateYaml();
