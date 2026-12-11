@@ -54,7 +54,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-12-07T00:00:00-08:00",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-11",
       "image": "https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg"
     }
     </script>
@@ -82,6 +82,8 @@
         <p>Software architecture defines how the application talks to the database. Deployment architecture determines where each runs. Two services can have a clean boundary even when they share a machine. Use a standard PostgreSQL connection and keep the host, database name, credentials, and TLS settings in deployment configuration. Exercise that setup against a remote test database so you can verify TLS, timeouts, and recovery from a dropped connection before a move depends on them.</p>
 
         <p>With that boundary in place, moving PostgreSQL later is mostly a data migration and an operational change. You still need to verify the new environment and plan the cutover, but the application can use the same database interface. In the meantime, a local connection removes the external network hop for every query. That matters when a request executes several queries in sequence. Those round trips still take time over loopback, and shared CPU or disk contention can outweigh the latency saved. Keep query counts under control whether the database is local or remote.</p>
+
+        <p>For an app and PostgreSQL sharing a trusted host, consider using a Unix domain socket if your driver supports it, or set <code>sslmode=disable</code> on the app's loopback TCP connection with a driver such as <a href="https://jdbc.postgresql.org/documentation/use/#connection-parameters">pgJDBC</a>. Keep TLS enabled on the server and use it for remote connections or untrusted environments. The <a href="/java-performance/experiments/postgresql-low-memory.html#local-postgresql-tls">loopback microbenchmark</a> shows the latency cost even when the app reuses a connection.</p>
 
         <h2>Tune PostgreSQL for a smaller memory budget</h2>
         <p>Start with a bounded connection pool. Count connections across all application processes and leave room for background jobs and administration. A bigger pool can increase concurrent work, and a smaller one can increase time spent waiting for a connection. Measure both pool wait time and query latency under representative load.</p>

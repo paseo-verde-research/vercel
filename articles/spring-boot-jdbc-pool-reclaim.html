@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="PVR Labs">
     <meta property="og:description" content="Two Spring Boot pools released 18 idle connections. PostgreSQL cgroup memory was approximately 29 MiB lower, with a measured cost when traffic returned.">
     <meta property="article:published_time" content="2026-10-09T00:00:00-07:00">
-    <meta property="article:modified_time" content="2026-10-17T00:00:00-07:00">
+    <meta property="article:modified_time" content="2026-12-11T00:00:00-08:00">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="og:image" content="https://pvrlabs.xyz/articles/img/spring-boot-jdbc-pool-reclaim/cover.jpg?v=20261017">
     <meta property="og:image:type" content="image/jpeg">
@@ -87,7 +87,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-10-09T00:00:00-07:00",
-      "dateModified": "2026-10-17T00:00:00-07:00",
+      "dateModified": "2026-12-11T00:00:00-08:00",
       "image": "https://pvrlabs.xyz/articles/img/spring-boot-jdbc-pool-reclaim/cover.jpg?v=20261017"
     }
     </script>
@@ -103,7 +103,7 @@
         <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
     </nav>
     <h1>Reducing PostgreSQL Memory Use by Shrinking Idle Connection Pools</h1>
-    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> · <time datetime="2026-10-09">October 9, 2026</time> · Updated <time datetime="2026-10-17">October 17, 2026</time></div>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> · <time datetime="2026-10-09">October 9, 2026</time> · Updated <time datetime="2026-12-11">December 11, 2026</time></div>
     <div class="article-body" data-lightbox-scope>
 <p>At my previous company, many application VMs connected to a shared PostgreSQL database. Shrinking idle connection pools across those instances produced substantial aggregate memory savings. I wanted to revisit that tradeoff in a small, reproducible setup: how much database memory would idle retirement release, and what would it cost when traffic returned?</p>
 <p>HikariCP’s fixed-size default is <a href="https://github.com/brettwooldridge/HikariCP#frequently-used">documented behavior</a>. This experiment measures its database-side footprint and the cost of rebuilding capacity. Two quiet Spring Boot instances retained <strong>20 PostgreSQL connections</strong> with default pool sizing. Allowing excess idle connections to retire reduced that to <strong>2</strong>, associated with approximately <strong>29 MiB lower PostgreSQL cgroup memory</strong>. Median connection-acquisition time when traffic returned rose from <strong>under 3 ms to about 200 ms</strong> in this test.</p>
@@ -144,6 +144,7 @@
 <p>All 2,280 measured requests succeeded. All six scenarios were valid, with zero sampling errors or supporting warnings. After revisits, the pools again held ten connections each, showing successful regrowth after retirement.</p>
 <p>These short synthetic waves show an observed cost of rebuilding pool capacity. They do not establish general production latency.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Revisit latency"><table><thead><tr><th>Scenario</th><th>A acquisition</th><th>B acquisition</th><th>A request</th><th>B request</th></tr></thead><tbody><tr><td>default-1</td><td>1.9 ms</td><td>1.5 ms</td><td>1019.4 ms</td><td>1017.0 ms</td></tr><tr><td>no-reclaim-1</td><td>2.8 ms</td><td>0.9 ms</td><td>1022.6 ms</td><td>1018.7 ms</td></tr><tr><td>reclaim-1</td><td>204.1 ms</td><td>202.4 ms</td><td>1450.7 ms</td><td>1439.3 ms</td></tr><tr><td>reclaim-2</td><td>193.7 ms</td><td>206.8 ms</td><td>1436.7 ms</td><td>1457.1 ms</td></tr><tr><td>no-reclaim-2</td><td>1.3 ms</td><td>0.7 ms</td><td>1022.1 ms</td><td>1018.2 ms</td></tr><tr><td>default-2</td><td>2.2 ms</td><td>0.4 ms</td><td>1025.9 ms</td><td>1030.6 ms</td></tr></tbody></table></div><p>Per-instance medians from ten requests per revisit. Request times include the intentional one-second connection hold.</p>
+<p>When the app and database share a trusted host, connection TLS is another variable to check. The <a href="/java-performance/experiments/postgresql-low-memory.html#local-postgresql-tls">separate PostgreSQL loopback microbenchmark</a> covers client TLS settings and measures both connection setup and query latency on a reused connection.</p>
 <h2>The practical change</h2>
 <p>Idle retirement can free connection slots as well as database memory. This PostgreSQL server allowed 100 connections; the two quiet default pools occupied 20 of them.</p>
 <p>Choose <code>maximumPoolSize</code> from how many database operations must run at once and from PostgreSQL&#x27;s connection capacity. Set <code>minimumIdle</code> below that maximum when you want the pool to shrink, choosing how many connections are worth keeping warm. Leave <code>idleTimeout</code> enabled. Hikari’s <a href="https://github.com/brettwooldridge/HikariCP#frequently-used">configuration documentation</a> gives a 10-minute default. Choose a production timeout based on application demand and the cost of rebuilding connections; this experiment did not validate production timeout settings. <code>minimumIdle=1</code> is the setting that demonstrated the mechanism here. An application with frequent bursts can keep a higher idle target and still stay below the maximum.</p>

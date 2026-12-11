@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</loc>
@@ -213,7 +213,7 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/spring-boot-jdbc-pool-reclaim.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/importing-a-million-csv-rows.html</loc>
@@ -249,7 +249,7 @@
     <loc>https://pvrlabs.xyz/java-performance/experiments/scriptella-1-7-csv-import-benchmark.html</loc>
     <lastmod>2026-11-03</lastmod>
   </url>
-  <url><loc>https://pvrlabs.xyz/java-performance/experiments/postgresql-low-memory.html</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://pvrlabs.xyz/java-performance/experiments/postgresql-low-memory.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/mariadb-postgresql-small-vps.html</loc><lastmod>2026-11-15</lastmod></url>
 <url><loc>https://pvrlabs.xyz/articles/coilbase-petclinic-rewrite.html</loc><lastmod>2026-11-16</lastmod></url>
   <url>
