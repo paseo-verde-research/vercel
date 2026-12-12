@@ -29,35 +29,31 @@
     return cycle ** 2 * (weekend ? 0.48 : 1);
   }
 
-  const COUNTS = ["requests", "http_404", "http_4xx", "http_5xx"];
-  const GAUGES = [
-    "heap_used_bytes", "process_cpu_usage", "host_cpu_usage", "host_memory_used_bytes",
-    "host_memory_total_bytes", "host_disk_used_bytes", "host_disk_total_bytes", "host_disk_usage"
-  ];
-
+  // Each successful poll has the same gauges for its target. Only latency can be null.
   function bucketSeries(start, width, host) {
-    const gauges = host ? GAUGES : GAUGES.slice(0, 2);
-    const fields = COUNTS.concat(gauges);
-    const sums = new Float64Array(fields.length);
-    const counts = new Uint16Array(fields.length);
     const points = [];
     let bucket;
+    let point;
+    let samples = 0;
     let weightedLatency = 0;
     let latencyRequests = 0;
 
     function flush() {
-      if (bucket === undefined) return;
-      const point = { timestamp: new Date(bucket).toISOString() };
-      fields.forEach((key, index) => {
-        if (counts[index]) {
-          point[key] = index < COUNTS.length ? sums[index] : sums[index] / counts[index];
-        }
-      });
+      if (!point) return;
+      point.heap_used_bytes /= samples;
+      point.process_cpu_usage /= samples;
+      if (host) {
+        point.host_cpu_usage /= samples;
+        point.host_memory_used_bytes /= samples;
+        point.host_memory_total_bytes /= samples;
+        point.host_disk_used_bytes /= samples;
+        point.host_disk_total_bytes /= samples;
+        point.host_disk_usage /= samples;
+      }
       point.average_latency_seconds = latencyRequests ? weightedLatency / latencyRequests : null;
       points.push(point);
-      bucket = undefined;
-      sums.fill(0);
-      counts.fill(0);
+      point = undefined;
+      samples = 0;
       weightedLatency = 0;
       latencyRequests = 0;
     }
@@ -69,14 +65,24 @@
         if (bucket !== aligned) {
           flush();
           bucket = aligned;
-        }
-        for (let index = 0; index < fields.length; index++) {
-          const value = metrics[fields[index]];
-          if (value != null) {
-            sums[index] += value;
-            counts[index]++;
+          point = { timestamp: new Date(bucket).toISOString(), ...metrics };
+        } else {
+          point.requests += metrics.requests;
+          point.http_404 += metrics.http_404;
+          point.http_4xx += metrics.http_4xx;
+          point.http_5xx += metrics.http_5xx;
+          point.heap_used_bytes += metrics.heap_used_bytes;
+          point.process_cpu_usage += metrics.process_cpu_usage;
+          if (host) {
+            point.host_cpu_usage += metrics.host_cpu_usage;
+            point.host_memory_used_bytes += metrics.host_memory_used_bytes;
+            point.host_memory_total_bytes += metrics.host_memory_total_bytes;
+            point.host_disk_used_bytes += metrics.host_disk_used_bytes;
+            point.host_disk_total_bytes += metrics.host_disk_total_bytes;
+            point.host_disk_usage += metrics.host_disk_usage;
           }
         }
+        samples++;
         if (metrics.average_latency_seconds != null && metrics.requests > 0) {
           weightedLatency += metrics.average_latency_seconds * metrics.requests;
           latencyRequests += metrics.requests;

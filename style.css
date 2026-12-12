@@ -772,6 +772,10 @@ a.service-card:focus-visible {
 }
 
 @media (pointer: coarse) {
+    .contact-details form button[type="submit"] {
+        min-height: 44px;
+    }
+
     #footer :is(a[href="/#about"], a[href="/#contact"]) {
         position: relative;
     }
@@ -908,6 +912,7 @@ a.service-card:focus-visible {
     }
     .nav-menu {
         position: fixed;
+        visibility: hidden;
         left: -100%; /* Hidden off-screen */
         top: var(--header-height);
         flex-direction: column;
@@ -920,6 +925,7 @@ a.service-card:focus-visible {
         overflow-y: auto; /* For many menu items */
     }
     .nav-menu.active {
+        visibility: visible;
         left: 0; /* Slide in */
     }
     .nav-menu li {

@@ -203,7 +203,28 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.toggle('no-scroll', open);
         }
 
-        hamburger.addEventListener('click', () => setMenuOpen(!navMenu.classList.contains('active')));
+        hamburger.addEventListener('click', () => {
+            const open = !navMenu.classList.contains('active');
+            setMenuOpen(open);
+            if (open) {
+                navMenu.scrollTop = 0;
+                navMenu.querySelector('a')?.focus({ preventScroll: true });
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
+        document.addEventListener('focusin', event => {
+            if (navMenu.classList.contains('active') && event.target !== hamburger && !navMenu.contains(event.target)) {
+                setMenuOpen(false);
+            }
+        });
+        window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
+            if (!event.matches && navMenu.classList.contains('active')) setMenuOpen(false);
+        });
         navLinks.forEach(link => link.addEventListener('click', () => {
             if (navMenu.classList.contains('active')) setMenuOpen(false);
         }));
@@ -231,7 +252,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Article Topic Filters ---
     const articleFilters = Array.from(document.querySelectorAll('.article-filter'));
-    const articleEntries = Array.from(document.querySelectorAll('.article-entry'));
+    const articleEntries = Array.from(document.querySelectorAll('.article-entry'), element => ({
+        element,
+        tags: element.dataset.tags.split(/\s+/)
+    }));
     if (articleFilters.length && articleEntries.length) {
         articleFilters.forEach(filter => {
             const count = filter.querySelector('[data-article-count]');
@@ -239,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const topic = filter.dataset.filter;
             const matchingEntries = topic === 'all'
                 ? articleEntries
-                : articleEntries.filter(article => article.dataset.tags.split(/\s+/).includes(topic));
+                : articleEntries.filter(entry => entry.tags.includes(topic));
             count.textContent = `(${matchingEntries.length})`;
         });
 
@@ -253,9 +277,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     button.setAttribute('aria-pressed', String(isActive));
                 });
 
-                articleEntries.forEach(article => {
-                    const tags = article.dataset.tags.split(/\s+/);
-                    article.hidden = selectedFilter !== 'all' && !tags.includes(selectedFilter);
+                articleEntries.forEach(({ element, tags }) => {
+                    element.hidden = selectedFilter !== 'all' && !tags.includes(selectedFilter);
                 });
 
             });

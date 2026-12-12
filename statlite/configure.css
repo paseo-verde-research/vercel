@@ -258,7 +258,7 @@ code { font-family: var(--mono); }
 }
 
 @media (pointer: coarse) {
-  .copy-button, .toggle, .guide-link, .metrics-recipe-links a, .metrics-recipes .metrics-recipe-links a { min-height: 44px; }
+  .recipe-select, .copy-button, .toggle, .guide-link, .metrics-recipe-links a, .metrics-recipes .metrics-recipe-links a { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

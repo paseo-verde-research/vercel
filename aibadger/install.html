@@ -113,6 +113,10 @@
             width: auto;
             min-width: 0;
         }
+        @media (pointer: coarse) {
+            .tabs-header { flex-wrap: wrap; }
+            .tab-btn { min-width: 44px; min-height: 44px; }
+        }
         .tab-btn:hover {
             color: var(--text-primary);
         }

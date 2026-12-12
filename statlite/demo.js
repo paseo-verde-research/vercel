@@ -41,6 +41,8 @@ function attachInteractions() {
 
   document.querySelectorAll("[data-range]").forEach((button) => {
     button.addEventListener("click", () => {
+      // Unlike the live dashboard, the demo has no newer samples to fetch.
+      if (state.range === button.dataset.range) return;
       state.range = button.dataset.range;
       renderRangeSelection();
       updateURL();
@@ -601,12 +603,14 @@ function updateChart(chart, timestamps, values) {
   values.forEach((datasetValues, index) => {
     const dataset = chart.data.datasets[index];
     dataset.data = datasetValues.map((value, pointIndex) => ({ x: timestamps[pointIndex], y: value ?? null }));
-    const isolated = datasetValues.map((value, pointIndex) =>
-      Number.isFinite(value) &&
-      !Number.isFinite(datasetValues[pointIndex - 1]) &&
-      !Number.isFinite(datasetValues[pointIndex + 1]) ? 3 : 0
-    );
-    dataset.pointRadius = isolated.some((radius) => radius > 0) ? isolated : 0;
+    let radii;
+    datasetValues.forEach((value, i) => {
+      if (Number.isFinite(value) && !Number.isFinite(datasetValues[i - 1]) && !Number.isFinite(datasetValues[i + 1])) {
+        radii ??= new Array(datasetValues.length).fill(0);
+        radii[i] = 3;
+      }
+    });
+    dataset.pointRadius = radii ?? 0;
   });
   chart.update();
 }

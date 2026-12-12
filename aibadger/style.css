@@ -867,6 +867,7 @@ h1, h2, h3, h4 {
 
     .nav-menu {
         position: fixed;
+        visibility: hidden;
         left: -100%;
         top: var(--header-height);
         flex-direction: column;
@@ -881,6 +882,7 @@ h1, h2, h3, h4 {
     }
 
     .nav-menu.active {
+        visibility: visible;
         left: 0;
     }
 

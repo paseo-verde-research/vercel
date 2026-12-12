@@ -102,7 +102,7 @@
         <h2>Set up StatLite in a few minutes</h2>
         <p>These steps assume an existing Spring Boot application. To try StatLite without one, install it (step 2) and run the <a href="#bundled-demo">bundled demo</a> below.</p>
         <h3>1. Expose health and metrics from Spring Boot</h3>
-        <p>Add <code>spring-boot-starter-actuator</code> if the application does not already include it, then expose the health and metrics endpoints. StatLite reads Actuator JSON; no Prometheus registry is required. Keep Actuator reachable only from trusted networks and add authentication where your deployment requires it.</p>
+        <p>Add <code>spring-boot-starter-actuator</code> if the application does not already include it, then expose the health and metrics endpoints. StatLite reads <a href="/articles/spring-boot-actuator-metrics-vs-prometheus.html">Actuator JSON instead of Prometheus output</a>, so you don’t need a Prometheus registry. Keep Actuator reachable only from trusted networks and add authentication where your deployment requires it.</p>
         <pre data-lang="yaml"><code>management:
   endpoints:
     web:

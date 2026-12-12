@@ -111,33 +111,7 @@
     }
 
     document.querySelectorAll('.article-body pre[data-lang="javascript"] > code').forEach(codeBlock => {
-        const source = codeBlock.textContent;
-        const highlightedCode = document.createDocumentFragment();
-        let sourceIndex = 0;
-
-        for (const match of source.matchAll(javascriptTokenPattern)) {
-            const token = match[0];
-            const tokenIndex = match.index;
-
-            if (tokenIndex > sourceIndex) {
-                highlightedCode.append(source.slice(sourceIndex, tokenIndex));
-            }
-
-            const tokenClass = javascriptTokenClass(token);
-            if (tokenClass) {
-                const tokenElement = document.createElement('span');
-                tokenElement.className = tokenClass;
-                tokenElement.textContent = token;
-                highlightedCode.append(tokenElement);
-            } else {
-                highlightedCode.append(token);
-            }
-
-            sourceIndex = tokenIndex + token.length;
-        }
-
-        highlightedCode.append(source.slice(sourceIndex));
-        codeBlock.replaceChildren(highlightedCode);
+        highlightArticleCode(codeBlock, javascriptTokenPattern, javascriptTokenClass);
     });
 
     const pythonKeywords = new Set([

@@ -308,7 +308,10 @@
     right: 0;
 }
 
-.statlite-demo .help:hover + .tooltip,
+@media (hover: hover) {
+    .statlite-demo .help:hover + .tooltip { display: block; }
+}
+
 .statlite-demo .help:focus-visible + .tooltip,
 .statlite-demo .help.open + .tooltip {
     display: block;
@@ -537,6 +540,7 @@
         flex-direction: column;
     }
 
+    .statlite-demo .target-type-wrap .tooltip { left: 0; right: auto; }
     .statlite-demo .target-picker { width: 100%; }
     .statlite-demo .target-select { max-width: 100%; width: 100%; }
     .statlite-demo .target-endpoint { flex: 0 1 auto; max-width: 100%; }
@@ -629,6 +633,15 @@
   #attention-summary { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (pointer: coarse) {
+  .statlite-demo .target-context { margin-bottom: 16px; }
+  .statlite-demo .help { position: relative; flex-shrink: 0; }
+  /* Extend the 16px icon to a 44px touch target, including its 1px border. */
+  .statlite-demo .help::before {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    z-index: 1;
+  }
   .attention-row button { min-height: 44px; }
   #attention-dismiss { min-width: 44px; }
 }

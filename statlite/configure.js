@@ -171,6 +171,7 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
     updateYaml();
   };
 
+  const labelTimers = new WeakMap();
   let statusTimer;
   const copyText = async (text, button) => {
     let copied = false;
@@ -211,9 +212,12 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
       elements.copyStatus.classList.add("error");
     }
     elements.copyStatus.classList.add("visible");
+    clearTimeout(labelTimers.get(button));
+    labelTimers.set(button, setTimeout(() => {
+      label.textContent = button.dataset.defaultLabel;
+    }, 1800));
     clearTimeout(statusTimer);
     statusTimer = setTimeout(() => {
-      label.textContent = button.dataset.defaultLabel;
       elements.copyStatus.classList.remove("visible");
       elements.copyStatus.classList.remove("error");
     }, 1800);
