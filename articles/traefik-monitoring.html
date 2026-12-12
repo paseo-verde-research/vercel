@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Monitor Traefik Services Without Prometheus and Grafana | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="Monitor Traefik services without a Prometheus server or Grafana. Track HTTP requests, errors and latency with StatLite, SQLite and no backend instrumentation.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/traefik-monitoring.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/traefik-monitoring.html">
+    <meta property="og:title" content="How to Monitor Traefik Services Without Prometheus and Grafana">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Monitor Traefik services without a Prometheus server or Grafana. Track HTTP requests, errors and latency with StatLite, SQLite and no backend instrumentation.">
+    <meta property="article:published_time" content="2026-12-11T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-11T00:00:00-08:00">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/traefik-monitoring/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Monitor Traefik Services Without Prometheus and Grafana - StatLite dashboard showing requests, HTTP errors and latency.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Monitor Traefik Services Without Prometheus and Grafana">
+    <meta name="twitter:description" content="Monitor Traefik services without a Prometheus server or Grafana. Track HTTP requests, errors and latency with StatLite, SQLite and no backend instrumentation.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/traefik-monitoring/og-preview.jpg">
+    <meta name="twitter:image:alt" content="Monitor Traefik Services Without Prometheus and Grafana - StatLite dashboard showing requests, HTTP errors and latency.">
+    <style>
+        .article-page h1 { font-size: clamp(1.65rem, 4.4vw, 2.2rem); }
+        .article-body figure a { display: block; min-height: 44px; }
+        .monitoring-table table { width: 100%; border-collapse: collapse; }
+        .monitoring-table th, .monitoring-table td {
+            padding: 0.65rem clamp(0.35rem, 1.5vw, 0.85rem);
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+        .monitoring-table th[scope="row"] { font-weight: 600; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Monitor Traefik Services Without Prometheus and Grafana",
+      "description": "Monitor Traefik services without a Prometheus server or Grafana. Track HTTP requests, errors and latency with StatLite, SQLite and no backend instrumentation.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/traefik-monitoring.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-12-11T00:00:00-08:00",
+      "dateModified": "2026-12-11T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/traefik-monitoring/og-preview.jpg"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="StatLite article links">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+        <a href="/statlite/" class="article-product-nav__link article-product-nav__link--product">StatLite</a>
+    </nav>
+    <h1>How to Monitor Traefik Services Without Prometheus and Grafana</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-11">December 11, 2026</time></div>
+    <div class="article-body" data-lightbox-scope>
+<p>Traefik already sees the HTTP traffic reaching your applications. Its built-in exporter can tell you how many requests each service handled, which returned errors, and how long responses took. You can collect those signals without adding metrics instrumentation to your backends.</p>
+<p>A conventional setup uses Prometheus to collect the metrics and Grafana to visualize them. If you run a few services on a VPS and mainly want to see what changed during an incident, <a href="/statlite/">StatLite</a> can read Traefik's Prometheus-format endpoint directly, keep history in SQLite, and serve charts. StatLite is an open-source project developed by PVR Labs. This setup requires neither a Prometheus server nor Grafana.</p>
+
+<h2>What Traefik can tell you about each service</h2>
+<div class="monitoring-table">
+<table>
+    <thead><tr><th scope="col">Signal</th><th scope="col">What it tells you</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">HTTP requests</th><td>Completed requests observed for the selected service.</td></tr>
+        <tr><th scope="row">HTTP 404</th><td>Not-found responses attributed to the service.</td></tr>
+        <tr><th scope="row">HTTP 4xx</th><td>Client error responses, including the 404s counted above.</td></tr>
+        <tr><th scope="row">HTTP 5xx</th><td>Server error responses, including some upstream failures.</td></tr>
+        <tr><th scope="row">Average response time</th><td>Mean request duration measured by Traefik for the interval.</td></tr>
+    </tbody>
+</table>
+</div>
+<p>Look at services individually. If a busy API keeps returning successful responses while a quieter service starts failing, proxy-wide totals can hide the smaller service's error spike.</p>
+<p>The <a href="https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/">Traefik dashboard</a> shows which routers, services and middleware are configured now. Keep it for checking route rules and wiring. Historical HTTP charts answer a different question: a service that looks fine at noon may have spent ten minutes returning errors or responding slowly that morning.</p>
+
+<h2>How collection fits into the deployment</h2>
+<figure>
+    <img src="/articles/img/traefik-monitoring/architecture.svg" width="640" height="340" alt="Solid arrows show HTTP requests going through Traefik to two backends. Dashed arrows show StatLite polling Traefik, storing history in SQLite and serving its dashboard." decoding="async">
+    <figcaption>Traefik forwards application traffic. StatLite polls a dedicated metrics listener independently, outside the request path.</figcaption>
+</figure>
+<p>The same setup works for HTTP backends written in different languages. They need no changes because Traefik supplies the metrics. StatLite bundles collection and charts in a single Go binary, with no external database or Grafana dashboards to configure. Published Linux and macOS measurements report roughly 10 to 15 MiB of idle resident memory. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/low-resource-monitoring.md">resource measurements</a> report loaded runs separately.</p>
+
+<h2>1. Enable Traefik metrics</h2>
+<p>For Traefik and StatLite running directly on the same host, merge these keys into your existing Traefik <strong>static</strong> configuration. Preserve your existing entry points, providers and other settings, then restart Traefik to apply the change.</p>
+<pre data-lang="yaml"><code>entryPoints:
+  observability:
+    address: "127.0.0.1:8082"
+
+metrics:
+  prometheus:
+    entryPoint: observability
+    addServicesLabels: true</code></pre>
+<p>Check that the <a href="https://doc.traefik.io/traefik/reference/install-configuration/observability/metrics/">Traefik metrics exporter</a> responds on the dedicated loopback listener:</p>
+<pre data-lang="bash"><code>curl -fsS http://127.0.0.1:8082/metrics</code></pre>
+<p>Send a request through each application's normal Traefik route, then find the per-service request counters:</p>
+<pre data-lang="bash"><code>curl -fsS http://127.0.0.1:8082/metrics \
+  | grep '^traefik_service_requests_total'</code></pre>
+<p>Copy the exact <code>service</code> label value, including its provider suffix. For example, the file provider can export <code>alpha@file</code> and <code>beta@file</code>, while a service discovered by the Docker provider might be <code>myapp@docker</code>. Use the exporter output to confirm the name. A scrape of the dedicated listener does not generate traffic for your service.</p>
+
+<h2>2. Install StatLite</h2>
+<p>On Linux or macOS, install the latest stable binary with the project's installer. Follow any PATH instructions it prints.</p>
+<pre data-lang="bash"><code>curl -fsSL https://raw.githubusercontent.com/PVRLabs/statlite/main/install.sh | sh</code></pre>
+<p>The <a href="/statlite/install.html">installation instructions</a> cover other platforms and installation methods. Prebuilt container images and persistent storage examples are in the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/docker.md">Docker guide</a>.</p>
+
+<h2>3. Configure one target per Traefik service</h2>
+<p>Save this as <code>statlite.yaml</code> in a directory where StatLite can write its database. Substitute your actual service labels. If you already run StatLite, merge just the target entries into your existing file.</p>
+<pre data-lang="yaml"><code>server:
+  listen: "127.0.0.1:9090"
+
+storage:
+  sqlite_path: "./statlite.sqlite"
+
+polling:
+  interval: "30s"
+
+targets:
+  - name: alpha-via-traefik
+    type: traefik
+    url: http://127.0.0.1:8082/metrics
+    service: alpha@file
+
+  - name: beta-via-traefik
+    type: traefik
+    url: http://127.0.0.1:8082/metrics
+    service: beta@file</code></pre>
+<p>Both targets read the same endpoint. StatLite filters the series by <code>service</code> and keeps separate history under each target name. Check the first selector with typed inspection:</p>
+<pre data-lang="bash"><code>statlite inspect --type traefik \
+  --service alpha@file \
+  http://127.0.0.1:8082/metrics</code></pre>
+<p>Inspection reports the signals it can collect and prints matching YAML. If it recognizes Traefik but reports partial compatibility, check the selector against the exporter and send a request through that route. An unused service may have no request series yet.</p>
+<pre data-lang="bash"><code>statlite --config ./statlite.yaml</code></pre>
+<p>Open <code>http://127.0.0.1:9090</code>. The first usable poll establishes the baseline. Send traffic after that poll and allow another polling interval for counts and timing to appear.</p>
+<p>If you run multiple Traefik instances, configure a stable metrics endpoint for each instance and point separate StatLite targets at those endpoints. Avoid scraping through a load-balanced address. Consecutive polls can land on different instances with independent counters, which can produce misleading counts or gaps in the charts.</p>
+
+<h2>4. Read the monitoring dashboard</h2>
+<figure data-gallery>
+    <a class="screenshot-link" href="/articles/img/traefik-monitoring/traefik-dashboard.webp" aria-label="Open the Traefik service dashboard screenshot at full size"><img src="/articles/img/traefik-monitoring/traefik-dashboard.webp" width="2904" height="1730" loading="lazy" decoding="async" alt="StatLite dashboard for Traefik target alpha showing request volume, 404, 4xx and 5xx spikes, and changes in average latency across a gap."></a>
+    <figcaption>StatLite monitoring <code>alpha@file</code> during a controlled Traefik test. The history includes deliberate errors, slower responses and a gap around a Traefik restart.</figcaption>
+</figure>
+<p>Request and error charts show counts per polling interval. Compare an error spike with the request chart over the same period to see whether failures rose with traffic. Use average latency to spot slower responses even when request volume and status codes look steady. An idle interval has no response-time sample.</p>
+<p>StatLite's <a href="https://github.com/PVRLabs/statlite/blob/main/docs/attention.md">Attention</a> strip automatically flags elevated 5xx rates when enough recent samples are comparable. By default it checks a rolling ten-minute window for at least 100 requests, at least 10 server errors and a 5xx rate of at least 10%. Open the strip to see how much of the window the counts cover. The warning can appear while the target remains UP.</p>
+
+<h2>Troubleshoot Traefik services with HTTP metrics</h2>
+<p><strong>5xx counts rise.</strong> Start with the affected service and time range. Compare Traefik access logs with application logs. An application exception may produce a 500, while a failed upstream connection can produce a gateway error. The StatLite chart groups these codes under 5xx. Use the logs or the exporter's <code>code</code> labels to distinguish them.</p>
+<p><strong>502 Bad Gateway.</strong> In the <a href="https://github.com/PVRLabs/statlite/tree/main/test/integration/traefik">integration test</a>, a refused backend connection returned 502 and incremented only the affected service's counters. Check whether the backend is listening on the expected port and whether Traefik can reach it from its own network.</p>
+<p><strong>504 Gateway Timeout.</strong> The test also produced a service-attributed 504 when the upstream took too long to send response headers. Compare backend request timings and dependency delays with Traefik's upstream timeout settings.</p>
+<p><strong>Responses get slower.</strong> Compare latency with request volume and recent deployments. If status codes stay successful, look for slower backend work such as database queries or calls to another service. The average can hide a small number of very slow responses, so use logs or traces to investigate individual requests.</p>
+<p><strong>404 counts rise.</strong> Check the requested host and path, the router rule, and any rewrite middleware. A missing application endpoint can produce a service-attributed 404. A request that matches no router may instead return a Traefik 404 outside the selected service's counters.</p>
+
+<h2>Running Traefik and StatLite in Docker</h2>
+<p>In separate containers, <code>127.0.0.1</code> points to each container itself. Attach both containers to a shared private Docker network and use a dedicated listener reachable over that network. In the Traefik example above, change the <code>observability</code> address to <code>":8082"</code>. Keep the Prometheus settings and leave port 8082 unpublished. This address listens on Traefik's container interfaces, so keep access to its attached networks restricted.</p>
+<p>In the StatLite config, use <code>http://traefik:8082/metrics</code> if <code>traefik</code> is the service name on the shared network, and use the exact label, such as <code>myapp@docker</code>. Set <code>server.listen</code> to <code>"0.0.0.0:9090"</code> inside the StatLite container and <code>storage.sqlite_path</code> to <code>"/data/statlite.sqlite"</code>. If your existing shared network is named <code>monitoring</code>, run:</p>
+<pre data-lang="bash"><code>docker run -d --name statlite \
+  --network monitoring \
+  -p 127.0.0.1:9090:9090 \
+  -v "$PWD/statlite.yaml:/etc/statlite/statlite.yaml:ro" \
+  -v statlite-data:/data \
+  ghcr.io/pvrlabs/statlite:latest</code></pre>
+<p>This publishes the dashboard on host loopback and stores history in a named volume. StatLite only needs HTTP access to the exporter, with no Docker socket or extra container privileges. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/docker.md">Docker deployment guide</a> for other network and storage layouts.</p>
+<p>The verified setup uses one Traefik 3.8.0 instance, the file provider, two HTTP backends and a host loopback listener. The container steps describe how to wire the same exporter over Docker networking.</p>
+
+<h2>What the proxy cannot tell you</h2>
+<ul>
+    <li><strong>Backend health and internals.</strong> UP means StatLite can collect metrics for the selected service. A backend can be failing while collection works, and a service that has yet to emit metrics can show DOWN. Proxy metrics give no backend CPU, heap, process uptime, restart history or application-specific internals. <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrations.md">Direct integrations</a> can add application metrics for supported frameworks.</li>
+    <li><strong>Every response code.</strong> Per-service counters include responses Traefik attributes to that service. The test's unmatched-router 404s and empty-backend-pool 503s appeared outside those counters.</li>
+    <li><strong>Uninterrupted history.</strong> A restart or configuration reload can create gaps while StatLite establishes a new baseline. Traefik updates request counters and duration histograms separately, so a transient mismatch can leave latency blank even when request counts are usable.</li>
+</ul>
+<p>Use logs, distributed tracing and application profiling when you need to explain an individual failure or slowdown. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md">Traefik integration guide</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/metrics.md#traefik-service-http-source">metric reference</a> detail attribution, continuity and histogram matching.</p>
+<p>If you use Caddy, see <a href="/articles/monitoring-applications-behind-caddy.html">how to collect per-host HTTP metrics with StatLite</a>.</p>
+
+<h2>StatLite vs. Prometheus and Grafana</h2>
+<div class="monitoring-table">
+<table>
+    <thead><tr><th scope="col">Capability</th><th scope="col">StatLite</th><th scope="col">Prometheus + Grafana</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Historical HTTP and per-service Traefik metrics</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Dashboards</th><td>Built in, with limited customization</td><td>Configured or imported, with extensive customization</td></tr>
+        <tr><th scope="row">Storage</th><td>Embedded SQLite</td><td>Prometheus TSDB</td></tr>
+        <tr><th scope="row">PromQL and custom metrics</th><td>Built-in signals, no PromQL</td><td>PromQL and flexible visualization of collected metrics</td></tr>
+        <tr><th scope="row">Deployment</th><td>One monitoring application</td><td>Separate components in a conventional deployment</td></tr>
+    </tbody>
+</table>
+</div>
+<p>Prometheus and Grafana are a good fit for custom metrics, flexible queries and advanced alerting. StatLite fits deployments that need a predefined set of application health and HTTP signals in one process.</p>
+
+<div class="statlite-pitch">
+    <p>If your applications already run behind Traefik, you can add per-service HTTP history without modifying them. The interactive demo uses simulated data from other integrations to show how the dashboard works.</p>
+    <div class="article-actions">
+        <a href="/statlite/demo.html" class="btn btn-primary">Open the demo</a>
+        <a href="https://github.com/PVRLabs/statlite" class="btn btn-secondary">View on GitHub</a>
+    </div>
+    <p>To set up your own server, follow the <a href="/statlite/install.html">installation instructions</a> and the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/traefik.md">Traefik integration guide</a>.</p>
+</div>
+<dialog class="screenshot-lightbox" aria-label="Expanded screenshot" data-screenshot-lightbox>
+    <button type="button" class="screenshot-lightbox__close" aria-label="Close expanded screenshot" data-lightbox-close>&times;</button>
+    <figure class="screenshot-lightbox__content">
+        <img class="screenshot-lightbox__image" data-lightbox-image alt="">
+        <figcaption class="screenshot-lightbox__caption" data-lightbox-caption></figcaption>
+    </figure>
+</dialog>
+    </div>
+<section class="article-comments" aria-labelledby="discussion-heading">
+    <h2 id="discussion-heading">Discussion</h2>
+    <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+    <script src="https://giscus.app/client.js"
+            data-repo="PVRLabs/experiments"
+            data-repo-id="R_kgDOT9zNzA"
+            data-category="Article Comments"
+            data-category-id="DIC_kwDOT9zNzM4DL41t"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+</section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script defer src="/article-highlighting.js"></script>
+<script src="/script.js?v=20261129"></script>
+<script src="/screenshot-gallery.js?v=20261005b"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

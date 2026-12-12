@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor Traefik Services | Social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&amp;family=Sora:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../style.css">
+<!-- Serve the repository locally and open /articles/img/traefik-monitoring/og-preview.html
+     in playwright-cli. Then run this command from the repository root:
+     playwright-cli run-code 'async page => {
+       await page.setViewportSize({width:1200,height:630});
+       await page.evaluate(async () => {
+         const fonts = await Promise.all([document.fonts.load("600 56px Sora"), document.fonts.load("500 27px Inter")]);
+         await document.fonts.ready;
+         if (fonts.some(faces => !faces.length)) throw Error("Preview fonts unavailable");
+       });
+       await page.screenshot({path:"articles/img/traefik-monitoring/og-preview.jpg", quality:90, fullPage:true, scale:"css"});
+     }' -->
+<style>
+body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #080a09;
+}
+body::after {
+    content: none;
+}
+main {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    padding: 398px 42px 0;
+    background:
+        radial-gradient(ellipse 490px 225px at 87% 93%, #080a09e6, transparent),
+        url("traefik-dashboard.webp") center / contain no-repeat;
+    color: #f3f7f4;
+}
+.headline {
+    width: 530px;
+}
+h1 {
+    margin: 0;
+    color: inherit;
+    font: 600 56px/1.06 var(--font-heading);
+    letter-spacing: -0.04em;
+}
+.subtitle {
+    margin-top: 12px;
+    color: #e7ece9;
+    font: 500 27px/1.3 var(--font-body);
+}
+</style>
+</head>
+<body>
+<main>
+    <div class="headline">
+        <h1>Monitor Traefik<br>Services</h1>
+        <p class="subtitle">Without Prometheus and Grafana</p>
+    </div>
+</main>
+</body>
+</html>

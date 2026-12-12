@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">
+  <title>Traefik request routing and StatLite metrics collection</title>
+  <desc>Solid arrows lead from HTTP clients through Traefik to two backends. A dashed arrow leads from StatLite to Traefik's metrics endpoint. StatLite stores history in SQLite and serves a dashboard.</desc>
+  <defs>
+    <marker id="request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#83baff"/>
+    </marker>
+    <marker id="monitor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#82e2ad"/>
+    </marker>
+  </defs>
+  <rect width="640" height="340" rx="16" fill="#101923"/>
+  <g fill="#1b2938" stroke="#52677f">
+    <rect x="24" y="73" width="146" height="56" rx="9"/>
+    <rect x="237" y="73" width="166" height="56" rx="9"/>
+    <rect x="470" y="33" width="146" height="56" rx="9"/>
+    <rect x="470" y="113" width="146" height="56" rx="9"/>
+    <rect x="237" y="230" width="166" height="56" rx="9"/>
+    <rect x="24" y="230" width="146" height="56" rx="9"/>
+    <rect x="470" y="230" width="146" height="56" rx="9"/>
+  </g>
+  <g fill="none" stroke="#83baff" stroke-width="3" marker-end="url(#request)">
+    <path d="M170 101h67"/>
+    <path d="M403 101h33V61h34"/>
+    <path d="M436 101v40h34"/>
+  </g>
+  <g fill="none" stroke="#82e2ad" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#monitor)">
+    <path d="M320 230V129"/>
+    <path d="M237 258h-67"/>
+    <path d="M403 258h67"/>
+  </g>
+  <g fill="#f1f6fc" font-family="system-ui, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+    <text x="97" y="109">HTTP clients</text>
+    <text x="320" y="109">Traefik</text>
+    <text x="543" y="69">Backend A</text>
+    <text x="543" y="149">Backend B</text>
+    <text x="320" y="266">StatLite</text>
+    <text x="97" y="266">SQLite</text>
+    <text x="543" y="266">Dashboard</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="20">
+    <text x="344" y="190" fill="#82e2ad">GET /metrics</text>
+    <path d="M55 315h35" stroke="#83baff" stroke-width="3"/>
+    <text x="100" y="322" fill="#c1d8f3">HTTP request path</text>
+    <path d="M335 315h35" stroke="#82e2ad" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="380" y="322" fill="#b7ead0">Monitoring</text>
+  </g>
+</svg>

@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>How to Monitor Traefik Services Without Prometheus and Grafana</title>
+      <link>https://pvrlabs.xyz/articles/traefik-monitoring.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/traefik-monitoring.html</guid>
+      <description>Monitor Traefik services without a Prometheus server or Grafana. Track HTTP requests, errors and latency with StatLite, SQLite and no backend instrumentation.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/traefik-monitoring/og-preview.jpg" />
+    </item>
+    <item>
       <title>Modernizing Java Applications in the AI Era: Optimize, Refactor or Rewrite?</title>
       <link>https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html</guid>

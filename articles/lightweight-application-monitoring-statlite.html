@@ -154,7 +154,7 @@ metrics = PrometheusMetrics(app)</code></pre>
         <p>The configured recipe covers requests, exact 404s, 4xx and 5xx, and average latency when histogram counts match. It also provides CPU, V8 heap and process restart signals. Use one worker and a direct metrics URL. Application health is unavailable, and exceeding 256 request tuples fails the poll. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md">Fastify target guide</a>.</p>
 
         <h2 id="reverse-proxies">Monitor HTTP traffic at the reverse proxy</h2>
-        <p>If you only need HTTP metrics, collect them at the proxy without changing your backend applications. <a href="/articles/monitoring-applications-behind-caddy.html">Caddy reports per-host HTTP metrics</a>. Traefik reports per-service HTTP metrics. In both cases, requests, errors and latency reflect what the proxy sees. Backend application health, CPU, heap and restart information require a direct application integration.</p>
+        <p>If you only need HTTP metrics, collect them at the proxy without changing your backend applications. <a href="/articles/monitoring-applications-behind-caddy.html">Caddy reports per-host HTTP metrics</a>. <a href="/articles/traefik-monitoring.html">Traefik reports per-service HTTP metrics</a>. In both cases, requests, errors and latency reflect what the proxy sees. Backend application health, CPU, heap and restart information require a direct application integration.</p>
         <p>For Traefik, merge a dedicated Prometheus listener into the proxy’s static configuration:</p>
         <pre data-lang="yaml"><code>entryPoints:
   observability:

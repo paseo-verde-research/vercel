@@ -6,6 +6,10 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
   <url>
+    <loc>https://pvrlabs.xyz/articles/traefik-monitoring.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://pvrlabs.xyz/articles/ai-assisted-java-modernization.html</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
