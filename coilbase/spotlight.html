@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>CoilBase Feature Spotlight | PVR Labs</title>
+    <meta name="description" content="New capabilities, practical examples, and integration recipes for CoilBase, the lightweight Java foundation from PVR Labs.">
+    <link rel="canonical" href="https://pvrlabs.xyz/coilbase/spotlight.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:url" content="https://pvrlabs.xyz/coilbase/spotlight.html">
+    <meta property="og:title" content="CoilBase Feature Spotlight | PVR Labs">
+    <meta property="og:description" content="New capabilities, practical examples, and integration recipes for CoilBase, the lightweight Java foundation from PVR Labs.">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/coilbase-hero.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="451">
+    <meta property="og:image:alt" content="CoilBase logo beside a layered Java application and database illustration">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CoilBase Feature Spotlight | PVR Labs">
+    <meta name="twitter:description" content="New capabilities, practical examples, and integration recipes for CoilBase, the lightweight Java foundation from PVR Labs.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/coilbase-hero.webp">
+    <meta name="twitter:image:alt" content="CoilBase logo beside a layered Java application and database illustration">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "CoilBase Feature Spotlight",
+          "url": "https://pvrlabs.xyz/coilbase/spotlight.html",
+          "description": "New capabilities, practical examples, and integration recipes for CoilBase, the lightweight Java foundation from PVR Labs.",
+          "breadcrumb": {"@id": "https://pvrlabs.xyz/coilbase/spotlight.html#breadcrumb"},
+          "about": {"@type": "SoftwareApplication", "name": "CoilBase", "url": "https://pvrlabs.xyz/coilbase/"},
+          "publisher": {"@id": "https://pvrlabs.xyz/#organization", "@type": "Organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://pvrlabs.xyz/coilbase/spotlight.html#breadcrumb",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pvrlabs.xyz/"},
+            {"@type": "ListItem", "position": 2, "name": "CoilBase", "item": "https://pvrlabs.xyz/coilbase/"},
+            {"@type": "ListItem", "position": 3, "name": "Feature Spotlight", "item": "https://pvrlabs.xyz/coilbase/spotlight.html"}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        .coilbase-header a { display: inline-flex; align-items: center; min-height: 44px; }
+        .spotlight-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; margin-bottom: .75rem; }
+        .spotlight-subtitle { color: var(--text-secondary); }
+        .spotlight-entry { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color); }
+        .spotlight-heading { display: flex; align-items: center; gap: .25rem; margin-bottom: .25rem; }
+        .spotlight-entry h2 { margin: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+        .spotlight-entry .article-meta { margin-bottom: .75rem; }
+        .spotlight-entry p { margin-bottom: .85rem; }
+        .spotlight-entry p:last-child { margin-bottom: 0; }
+        .spotlight-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+        .spotlight-page main a { text-decoration: underline; text-underline-offset: .15em; }
+        .spotlight-page .spotlight-permalink {
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+        .spotlight-page .spotlight-permalink:is(:hover, :focus-visible) {
+            color: var(--primary-green);
+            background: var(--bg-light);
+        }
+        .spotlight-copy-status {
+            position: fixed;
+            z-index: 1001;
+            inset: auto 1rem 1rem auto;
+            margin: 0;
+            border-radius: 6px;
+            background: var(--bg-light);
+            color: var(--text-primary);
+        }
+        .spotlight-copy-status:not(:empty) { padding: .5rem .75rem; border: 1px solid var(--border-color); }
+        .spotlight-page a:focus-visible { outline: 2px solid var(--primary-green); outline-offset: 3px; }
+        @media (max-width: 768px) {
+            .coilbase-header .nav-menu:not(.active) { visibility: hidden; }
+        }
+        @media (pointer: coarse) {
+            .spotlight-page :is(main, footer) a:not(.spotlight-permalink) {
+                display: inline-flex;
+                align-items: center;
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+    </style>
+</head>
+<body class="spotlight-page">
+<header id="header" class="coilbase-header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="/java-performance/experiments/" class="nav-link">Experiments</a></li>
+                <li><a href="/coilbase/" class="nav-link">CoilBase</a></li>
+                <li><a href="https://github.com/PVRLabs/coilbase" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+<main class="article-page">
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <symbol id="spotlight-link-icon" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7 .5l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+    <nav class="spotlight-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/coilbase/">CoilBase</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Feature Spotlight</span>
+    </nav>
+    <h1>CoilBase Feature Spotlight</h1>
+    <p class="spotlight-subtitle">New capabilities, practical examples, and integration recipes.</p>
+
+    <div class="article-body">
+        <article class="spotlight-entry" aria-labelledby="runtime-diagnostics">
+            <div class="spotlight-heading">
+                <h2 id="runtime-diagnostics">Inspect running Java apps with runtime diagnostics</h2>
+                <a class="spotlight-permalink" href="#runtime-diagnostics" aria-label="Copy link to Inspect running Java apps with runtime diagnostics" title="Copy link to this entry">
+                    <svg width="18" height="18" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.2.0" target="_blank" rel="noopener noreferrer">CoilBase 0.2.0</a></p>
+            <p>Jex can serve on-demand plain-text snapshots of the JVM, memory, platform thread counts, and application state. Developers and AI coding agents can compare snapshots to verify progress. In Job Service, a falling pending count shows that the worker is processing the batch, while the failure count shows whether any jobs failed.</p>
+            <p>Keep the registry returned by <code>enableDiagnostics(config)</code>, then register a thread-safe supplier during route setup.</p>
+            <pre data-lang="java"><code>diagnostics.register("jobs", worker::snapshot);</code></pre>
+            <p>In a local footprint benchmark, enabled diagnostics increased median process RSS by <strong>2,170 KiB on the JVM</strong> and <strong>216 KiB in Native Image</strong> versus baseline after 40 requests. The enabled runs read diagnostic routes, while baseline runs requested readiness.</p>
+            <p>Diagnostics are experimental and opt-in. Protect <code>/diagnostics</code> and every subpath with application access controls before enabling them.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/runtime-diagnostics.md">Runtime diagnostics guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/job-service#troubleshoot-a-batch">Job Service walkthrough</a>
+                <a href="https://github.com/PVRLabs/experiments/tree/main/java/coilbase/runtime-diagnostics/footprint">Footprint results</a>
+            </p>
+        </article>
+
+        <article class="spotlight-entry" aria-labelledby="typed-configuration">
+            <div class="spotlight-heading">
+                <h2 id="typed-configuration">Validate typed configuration at startup</h2>
+                <a class="spotlight-permalink" href="#typed-configuration" aria-label="Copy link to Validate typed configuration at startup" title="Copy link to this entry">
+                    <svg width="18" height="18" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.2.0" target="_blank" rel="noopener noreferrer">CoilBase 0.2.0</a></p>
+            <p>The optional <code>ConfigProperties</code> helper reads and validates typed values one at a time. Explicit overrides take priority, followed by JVM system properties, named environment variables, and defaults. Declare each lookup in Java and keep rules that span multiple settings in an application-owned configuration record.</p>
+            <pre data-lang="java"><code>var props = new ConfigProperties();
+int port = props.integer(
+    "hello.http.port", "PORT", 8080, 0, 65535);</code></pre>
+            <p>The Jex-based Hello CoilBase example exposes <code>--check-config</code>. It runs the same configuration factory as normal startup and exits before creating a datasource or starting the server. Invalid values fail in either mode.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/application-configuration.md">Application configuration guide</a>
+            </p>
+        </article>
+
+        <article class="spotlight-entry" aria-labelledby="langchain4j">
+            <div class="spotlight-heading">
+                <h2 id="langchain4j">Add LangChain4j to an ordinary Java service</h2>
+                <a class="spotlight-permalink" href="#langchain4j" aria-label="Copy link to Add LangChain4j to an ordinary Java service" title="Copy link to this entry">
+                    <svg width="18" height="18" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Recipe first documented in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.2.0" target="_blank" rel="noopener noreferrer">CoilBase 0.2.0</a></p>
+            <p>Add LangChain4j alongside CoilBase and pass a <code>ChatModel</code> into your service through its constructor. This recipe works without Spring AI or extra CoilBase modules. Its tests exercise chat, structured output, and tool calls with a stand-in model, so they can run without a model API.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/langchain4j.md">LangChain4j integration guide</a>
+                <a href="https://github.com/PVRLabs/experiments/tree/main/java/coilbase/langchain4j-recipe#quick-start">Runnable LangChain4j recipe</a>
+            </p>
+        </article>
+
+        <article class="spotlight-entry" aria-labelledby="oauth2">
+            <div class="spotlight-heading">
+                <h2 id="oauth2">Protect Java REST endpoints with OAuth2 access tokens</h2>
+                <a class="spotlight-permalink" href="#oauth2" aria-label="Copy link to Protect Java REST endpoints with OAuth2 access tokens" title="Copy link to this entry">
+                    <svg width="18" height="18" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Recipe first documented in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.2.0" target="_blank" rel="noopener noreferrer">CoilBase 0.2.0</a></p>
+            <p>Use an application-owned Jex filter and Nimbus JOSE + JWT to validate signed JWT access tokens from your identity provider. The recipe checks the issuer, audience, and expiration, then leaves authorization to your application. Its reports route requires the <code>reports:read</code> scope.</p>
+            <p>The integration guide distinguishes API access tokens from OpenID Connect ID tokens used for sign-in. The runnable recipe focuses on securing a REST API with a Jex filter and a JWT library.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/oauth2.md">OAuth2 and OpenID Connect guide</a>
+                <a href="https://github.com/PVRLabs/experiments/tree/main/java/coilbase/oauth2-recipe">Runnable OAuth2 recipe</a>
+            </p>
+        </article>
+    </div>
+    <p class="spotlight-copy-status" role="status"></p>
+</main>
+<footer id="footer">
+    <div class="container">
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
+    </div>
+</footer>
+<script defer src="/script.js?v=20261129"></script>
+<script defer src="/article-highlighting.js"></script>
+<script>
+    {
+        const status = document.querySelector('.spotlight-copy-status');
+        const canonical = document.querySelector('link[rel="canonical"]').href;
+        let statusTimer;
+
+        document.querySelectorAll('.spotlight-permalink').forEach(link => {
+            link.addEventListener('click', async event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                    return;
+                }
+
+                window.clearTimeout(statusTimer);
+                status.textContent = '';
+                try {
+                    await navigator.clipboard.writeText(new URL(link.hash, canonical).href);
+                    status.textContent = 'Link copied';
+                } catch {
+                    status.textContent = 'Copy the link from the address bar';
+                }
+                window.clearTimeout(statusTimer);
+                statusTimer = window.setTimeout(() => { status.textContent = ''; }, 2200);
+            });
+        });
+    }
+</script>
+<!-- Default Statcounter code for PVR Labs
+https://pvrlabs.xyz/ -->
+<script>
+    var sc_project = 13137699;
+    var sc_invisible = 1;
+    var sc_security = "28f9c550";
+</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript>
+    <div class="statcounter"><a title="Web Analytics"
+                                href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img
+            class="statcounter"
+            src="https://c.statcounter.com/13137699/0/28f9c550/1/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade"></a></div>
+</noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>

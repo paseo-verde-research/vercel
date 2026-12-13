@@ -47,7 +47,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <style>
         .coilbase-header a { display: inline-flex; align-items: center; min-height: 44px; }
-        .coilbase-hero { min-height: auto; padding: calc(var(--header-height) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(2.5rem, 6vw, 5rem); }
+        .coilbase-hero { min-height: auto; padding: calc(var(--header-height) + clamp(1rem, 2vw, 1.5rem)) 0 clamp(1rem, 2vw, 1.5rem); }
         .coilbase-hero .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .6rem; }
         .coilbase-hero h2 { color: var(--text-primary); font-size: clamp(1.25rem, 3vw, 1.85rem); }
         .coilbase-hero .hero-subtitle { margin-bottom: 1.25rem; }
@@ -55,6 +55,9 @@
         .coilbase-hero .product-visual, .research-grid .product-visual { margin: 0; }
         .coilbase-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
         .coilbase-actions .btn { margin: 0; min-height: 44px; text-align: center; }
+        .coilbase-update { display: grid; gap: .15rem; margin-top: .75rem; font-size: .875rem; }
+        .coilbase-update p { margin: 0; }
+        .coilbase-update a { width: fit-content; text-decoration: underline; text-underline-offset: .15em; }
         .coilbase-actions .github-star-count {
             margin-left: .4rem;
             padding-left: .65rem;
@@ -62,7 +65,7 @@
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
-        .coilbase-section { padding: clamp(2.25rem, 5vw, 4rem) 0; }
+        .coilbase-section { padding: clamp(1rem, 2vw, 1.5rem) 0; }
         .coilbase-section:nth-child(even) { background: var(--bg-medium); }
         .coilbase-section h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
         .coilbase-section p + p { margin-top: .75rem; }
@@ -95,7 +98,7 @@
             .coilbase-hero .hero-content, .coilbase-hero .hero-visual { width: 100%; max-width: 100%; }
         }
         @media (pointer: coarse) {
-            .coilbase-section a:not(.btn, .research-link), .coilbase-hero small a, .coilbase-page #footer a {
+            .coilbase-section a:not(.btn, .research-link), .coilbase-hero small a, .coilbase-update a, .coilbase-page #footer a {
                 display: inline-flex;
                 align-items: center;
                 min-width: 44px;
@@ -135,6 +138,10 @@
                     <a href="https://github.com/PVRLabs/coilbase" class="btn btn-secondary github-star" data-repository="PVRLabs/coilbase" target="_blank" rel="noopener noreferrer">View on GitHub <span class="github-star-count" hidden></span></a>
                 </div>
                 <small><a href="https://github.com/PVRLabs/coilbase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a> · Java 17+ for Core · Java 21+ for Jex</small>
+                <div class="coilbase-update">
+                    <p><strong>New in 0.2.0:</strong> <a href="/coilbase/spotlight.html#runtime-diagnostics">Runtime diagnostics</a> · <a href="/coilbase/spotlight.html#typed-configuration">Typed configuration</a></p>
+                    <a href="/coilbase/spotlight.html">View Feature Spotlight</a>
+                </div>
             </div>
             <div class="hero-visual product-visual">
                 <img src="/img/coilbase-hero.webp"
@@ -219,11 +226,8 @@
 
     <section class="coilbase-section" aria-labelledby="ai-applications-title">
         <div class="container">
-            <h2 id="ai-applications-title">AI applications</h2>
-            <h3>Build AI-powered Java applications without Spring AI</h3>
-            <p>Use LangChain4j directly from ordinary CoilBase services and pass the model through the constructor. The recipe uses your existing CoilBase module and requires no Spring dependencies.</p>
-            <p>The recipe checks chat, structured output, and tool calling with a stand-in model. LangChain4j also documents RAG, conversation memory, and streaming.</p>
-            <p><a href="https://github.com/PVRLabs/coilbase/blob/main/docs/langchain4j.md" target="_blank" rel="noopener noreferrer">LangChain4j integration guide</a></p>
+            <h2 id="ai-applications-title">AI applications with LangChain4j</h2>
+            <p>Call LangChain4j from an ordinary CoilBase service and pass the chat model through its constructor. The <a href="/coilbase/spotlight.html#langchain4j">LangChain4j integration recipe</a> covers chat, structured output, and tool calls without Spring AI or extra CoilBase modules.</p>
         </div>
     </section>
 
