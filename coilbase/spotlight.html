@@ -149,12 +149,11 @@
             <p>For example, a background job service can register a snapshot supplier that reports pending, completed, and failed jobs.</p>
             <pre data-lang="java"><code>diagnostics.register("jobs", worker::snapshot);</code></pre>
             <p>The runnable Job Service example shows how two snapshots can distinguish a paused queue from one processing jobs. A falling pending count confirms that the worker is making progress.</p>
-            <p>Runtime diagnostics are available through the CoilBase Jex integration and work independently of external monitoring. In a local benchmark, enabling diagnostics added about <strong>2 MiB on the JVM</strong> and <strong>216 KiB with Native Image</strong> to median resident memory.</p>
+            <p>Runtime diagnostics are available through the CoilBase Jex integration, collect data only on demand, and work independently of external monitoring.</p>
             <p>Diagnostics are experimental and opt-in. Protect the diagnostic endpoints with application access controls before enabling them.</p>
             <p class="spotlight-links">
                 <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/runtime-diagnostics.md">Runtime diagnostics guide</a>
                 <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/job-service#troubleshoot-a-batch">Job Service walkthrough</a>
-                <a href="https://github.com/PVRLabs/experiments/tree/main/java/coilbase/runtime-diagnostics/footprint">Footprint results</a>
             </p>
         </article>
 
@@ -172,10 +171,9 @@
 int port = props.integer(
     "hello.http.port", "PORT", 8080, 0, 65535);</code></pre>
             <p>This defines an HTTP port that defaults to <code>8080</code> and can be set through the <code>hello.http.port</code> system property or the <code>PORT</code> environment variable.</p>
-            <p>Configuration preflight catches deployment errors by validating settings without starting the server. <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/hello-coilbase">Hello CoilBase</a>, a runnable Jex application, demonstrates typed configuration and preflight validation.</p>
-            <pre data-lang="bash"><code>java -jar hello-coilbase.jar --check-config</code></pre>
             <p class="spotlight-links">
                 <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/application-configuration.md">Application configuration guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/hello-coilbase">Hello CoilBase example</a>
             </p>
         </article>
 
