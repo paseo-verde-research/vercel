@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>Developer Resources | PVR Labs</title>
+    <meta name="description" content="Open-source projects, engineering experiments, curated collections, and developer communities maintained by PVR Labs.">
+    <link rel="canonical" href="https://pvrlabs.xyz/resources/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pvrlabs.xyz/resources/">
+    <meta property="og:title" content="Developer Resources | PVR Labs">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Open-source projects, engineering experiments, curated collections, and developer communities maintained by PVR Labs.">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Developer Resources | PVR Labs">
+    <meta name="twitter:description" content="Open-source projects, engineering experiments, curated collections, and developer communities maintained by PVR Labs.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Developer Resources",
+      "url": "https://pvrlabs.xyz/resources/",
+      "description": "Open-source projects, engineering experiments, curated collections, and developer communities maintained by PVR Labs.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/java-performance/style.css?v=20261209b">
+    <style>
+        .resources-page .container {
+            max-width: 60rem;
+        }
+        .resources-page .lab-hero {
+            padding: clamp(1rem, 3vw, 1.75rem) 0 0.75rem;
+            background: var(--bg-dark);
+        }
+        .resources-page .lab-hero h1 {
+            margin-bottom: 0.4rem;
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+        }
+        .resources-page .lab-lead {
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+        .resources-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 0.85rem;
+            font-size: 0.9rem;
+        }
+        .resources-nav span {
+            color: var(--text-secondary);
+        }
+        .resources-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-width: 44px;
+            min-height: 2rem;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
+        .resources-page :is(.products-section, .lab-section) {
+            padding: clamp(1.15rem, 2.6vw, 1.85rem) 0;
+        }
+        .resources-page .products-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+            gap: 0.75rem;
+        }
+        .resources-page .product-card {
+            padding: 0.85rem 1rem;
+            transition: none;
+        }
+        .resources-page .product-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        .resources-page .product-card h3 {
+            margin-bottom: 0.25rem;
+            font-size: 1.125rem;
+        }
+        .resources-page .product-card p {
+            margin-bottom: 0.35rem;
+        }
+        .resources-page .product-features {
+            margin-bottom: 0.35rem;
+        }
+        .resources-page .product-features li {
+            margin-bottom: 0.15rem;
+        }
+        .resources-page .product-actions {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.15rem 0.75rem;
+        }
+        .resources-page .product-actions .btn {
+            width: auto;
+            padding: 0.35rem 0.65rem;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .resources-page .product-actions .btn-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 0;
+            text-align: left;
+        }
+        .resources-page .case-stories {
+            margin-top: 0;
+            gap: 0.75rem 1.25rem;
+        }
+        .resources-page .case-story {
+            padding: 0.5rem 0 0;
+            border: 0;
+            border-top: 1px solid var(--border-color);
+            border-radius: 0;
+            background: transparent;
+        }
+        .resources-page .case-story h3 {
+            margin-bottom: 0.2rem;
+        }
+        .resources-page .case-story p {
+            font-size: 0.95rem;
+        }
+        .resources-page .lab-footer-note {
+            margin-top: 0.65rem;
+        }
+        @media (pointer: coarse) {
+            .resources-page :is(.resources-nav, .product-actions, .product-features) a {
+                display: inline-flex;
+                align-items: center;
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+
+        #featured-projects,
+        #engineering-resources,
+        #developer-utilities,
+        #curated-collections,
+        #developer-communities,
+        .product-card[id],
+        .case-story[id],
+        .product-features li[id],
+        .product-actions a[id] {
+            scroll-margin-top: 0.75rem;
+        }
+        .resource-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .resources-page .resource-heading h2 {
+            margin-bottom: 0;
+            font-size: clamp(1.25rem, 2.7vw, 1.65rem);
+            text-align: left;
+        }
+        .resource-permalink {
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            padding-inline-end: 10px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+        .resource-permalink:is(:hover, :focus-visible) {
+            color: var(--primary-green);
+            background: var(--bg-light);
+        }
+        .case-story h3 a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: inherit;
+            text-decoration: none;
+        }
+        .case-story h3 a:is(:hover, :focus-visible) {
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
+        .resource-copy-status {
+            position: fixed;
+            z-index: 1001;
+            inset: auto 1rem 1rem auto;
+            margin: 0;
+            border-radius: 6px;
+            background: var(--bg-light);
+            color: var(--text-primary);
+        }
+        .resource-copy-status:not(:empty) {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+<header id="header">
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/#products" class="nav-link">Products</a></li>
+                <li><a href="/java-performance/experiments/" class="nav-link">Experiments</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="/#consulting" class="nav-link">Consulting</a></li>
+                <li><a href="/#about" class="nav-link">About</a></li>
+                <li><a href="/#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main class="lab-page resources-page">
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <symbol id="resource-link-icon" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7 .5l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+    <section class="lab-hero">
+        <div class="container">
+            <h1>Developer Resources</h1>
+            <p class="lab-lead">Open-source projects, experiments, tools, and communities for efficient software and practical engineering.</p>
+            <nav class="resources-nav" aria-label="On this page">
+                <span>On this page</span>
+                <a href="#featured-projects">Featured Projects</a>
+                <a href="#engineering-resources">Engineering Resources</a>
+                <a href="#developer-utilities">Developer Utilities</a>
+                <a href="#curated-collections">Curated Collections</a>
+                <a href="#developer-communities">Communities</a>
+            </nav>
+        </div>
+    </section>
+
+    <section class="products-section" aria-labelledby="featured-projects">
+        <div class="container">
+            <div class="resource-heading">
+                <h2 id="featured-projects" class="section-title-left">Featured Open Source Projects</h2>
+                <a class="resource-permalink" href="#featured-projects" aria-label="Copy link to Featured Open Source Projects" title="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#resource-link-icon"></use></svg></a>
+            </div>
+            <div class="products-grid">
+                <article class="product-card" id="statlite">
+                    <h3>StatLite</h3>
+                    <p>Lightweight self-hosted application monitoring with dashboards and alerts.</p>
+                    <div class="product-actions">
+                        <a class="btn btn-primary" href="/statlite/" aria-label="StatLite overview">Overview</a>
+                        <a class="btn-link" href="https://github.com/PVRLabs/statlite" target="_blank" rel="noopener noreferrer" aria-label="StatLite on GitHub">GitHub</a>
+                    </div>
+                </article>
+                <article class="product-card" id="coilbase">
+                    <h3>CoilBase</h3>
+                    <p>A lightweight Java application framework with a Spring Boot-inspired structure and explicit SQL.</p>
+                    <div class="product-actions">
+                        <a class="btn btn-primary" href="/coilbase/" aria-label="CoilBase overview">Overview</a>
+                        <a class="btn-link" href="https://github.com/PVRLabs/coilbase" target="_blank" rel="noopener noreferrer" aria-label="CoilBase on GitHub">GitHub</a>
+                    </div>
+                </article>
+                <article class="product-card" id="scriptella">
+                    <h3>Scriptella ETL</h3>
+                    <p>A lightweight Java tool for ETL and database migration using SQL and scripts.</p>
+                    <ul class="product-features">
+                        <li id="scriptella-testcontainers"><a href="https://github.com/scriptella/scriptella-testcontainers" target="_blank" rel="noopener noreferrer">Scriptella Testcontainers</a> - Real-database compatibility tests.</li>
+                        <li id="scriptella-benchmarks"><a href="https://github.com/scriptella/scriptella-benchmarks" target="_blank" rel="noopener noreferrer">Scriptella Benchmarks</a> - Reproducible data-import benchmarks.</li>
+                    </ul>
+                    <div class="product-actions">
+                        <a class="btn btn-primary" href="https://scriptella.org/" target="_blank" rel="noopener noreferrer" aria-label="Scriptella ETL overview">Overview</a>
+                        <a class="btn btn-secondary" id="scriptella-examples" href="https://github.com/scriptella/scriptella-examples" target="_blank" rel="noopener noreferrer" aria-label="Scriptella Examples">Examples</a>
+                        <a class="btn-link" href="https://github.com/scriptella/scriptella-etl" target="_blank" rel="noopener noreferrer" aria-label="Scriptella ETL on GitHub">GitHub</a>
+                    </div>
+                </article>
+                <article class="product-card" id="ai-badger">
+                    <h3>AI Badger</h3>
+                    <p>Local-first tools for preparing repository context and getting an independent AI code review.</p>
+                    <ul class="product-features">
+                        <li><a href="https://github.com/PVRLabs/aibadger" target="_blank" rel="noopener noreferrer">AI Badger on GitHub</a></li>
+                        <li id="ai-badger-vscode"><a href="https://github.com/PVRLabs/aibadger-vscode" target="_blank" rel="noopener noreferrer">AI Badger for VS Code on GitHub</a></li>
+                    </ul>
+                    <div class="product-actions">
+                        <a class="btn btn-primary" href="/aibadger/" aria-label="AI Badger overview">Overview</a>
+                        <a class="btn btn-secondary" href="https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger" target="_blank" rel="noopener noreferrer">Install for VS Code</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="lab-section" aria-labelledby="engineering-resources">
+        <div class="container">
+            <div class="resource-heading"><h2 id="engineering-resources">Experiments &amp; Engineering Resources</h2><a class="resource-permalink" href="#engineering-resources" aria-label="Copy link to Experiments and Engineering Resources" title="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#resource-link-icon"></use></svg></a></div>
+            <div class="case-stories modernization-approaches">
+                <article class="case-story" id="framework-benchmarks">
+                    <h3>Framework Benchmarks</h3>
+                    <p>Reproducible benchmarks comparing application framework performance and resource use across languages.</p>
+                    <p><a class="lab-text-link" href="https://github.com/PVRLabs/framework-benchmarks" target="_blank" rel="noopener noreferrer">Framework Benchmarks on GitHub</a></p>
+                </article>
+                <article class="case-story" id="pvrlabs-experiments">
+                    <h3>PVR Labs Experiments</h3>
+                    <p>Hands-on experiments in software efficiency, with source code and steps to reproduce the results.</p>
+                    <p><a class="lab-text-link" href="https://github.com/PVRLabs/experiments" target="_blank" rel="noopener noreferrer">PVR Labs Experiments on GitHub</a></p>
+                </article>
+                <article class="case-story" id="maven-repository">
+                    <h3>PVR Labs Maven Repository</h3>
+                    <p>A Maven repository for open-source Java libraries and preview releases.</p>
+                    <p><a class="lab-text-link" href="https://github.com/PVRLabs/maven-repo" target="_blank" rel="noopener noreferrer">Maven repository on GitHub</a></p>
+                    <p><a class="lab-text-link" href="https://pvrlabs.github.io/maven/" target="_blank" rel="noopener noreferrer">Public Maven repository</a></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="lab-section lab-section--alt" aria-labelledby="developer-utilities">
+        <div class="container">
+            <div class="resource-heading"><h2 id="developer-utilities">Developer Utilities</h2><a class="resource-permalink" href="#developer-utilities" aria-label="Copy link to Developer Utilities" title="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#resource-link-icon"></use></svg></a></div>
+            <div class="case-stories modernization-approaches">
+                <article class="case-story" id="agent-scripts">
+                    <h3>Agent Scripts</h3>
+                    <p>Command-line utilities that reduce build output noise and help coding agents find relevant context.</p>
+                    <p><a class="lab-text-link" href="https://github.com/ejboy/agent-scripts" target="_blank" rel="noopener noreferrer">Agent Scripts on GitHub</a></p>
+                </article>
+                <article class="case-story" id="leanbar">
+                    <h3>LeanBar</h3>
+                    <p>A lightweight macOS menu bar app for running local scripts.</p>
+                    <p><a class="lab-text-link" href="https://github.com/PVRLabs/leanbar" target="_blank" rel="noopener noreferrer">LeanBar on GitHub</a></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="lab-section" aria-labelledby="curated-collections">
+        <div class="container">
+            <div class="resource-heading"><h2 id="curated-collections">Curated Collections</h2><a class="resource-permalink" href="#curated-collections" aria-label="Copy link to Curated Collections" title="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#resource-link-icon"></use></svg></a></div>
+            <div class="case-stories modernization-approaches">
+                <article class="case-story" id="awesome-efficient-devtools">
+                    <h3>Awesome Efficient Devtools</h3>
+                    <p>Curated developer tools that use fewer resources or simplify workflows.</p>
+                    <p><a class="lab-text-link" href="https://github.com/ejboy/awesome-efficient-devtools" target="_blank" rel="noopener noreferrer">Awesome Efficient Devtools on GitHub</a></p>
+                </article>
+                <article class="case-story" id="awesome-modern-spring-boot">
+                    <h3>Awesome Modern Spring Boot</h3>
+                    <p>Curated tools and resources for Spring Boot development.</p>
+                    <p><a class="lab-text-link" href="https://github.com/ejboy/awesome-modern-spring-boot" target="_blank" rel="noopener noreferrer">Awesome Modern Spring Boot on GitHub</a></p>
+                </article>
+                <article class="case-story" id="awesome-java-self-hosting">
+                    <h3>Awesome Java Self-Hosting</h3>
+                    <p>Resources for running JVM applications efficiently on self-managed infrastructure.</p>
+                    <p><a class="lab-text-link" href="https://github.com/ejboy/awesome-java-self-hosting" target="_blank" rel="noopener noreferrer">Awesome Java Self-Hosting on GitHub</a></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="lab-section lab-section--alt" aria-labelledby="developer-communities">
+        <div class="container">
+            <div class="resource-heading"><h2 id="developer-communities">Developer Communities</h2><a class="resource-permalink" href="#developer-communities" aria-label="Copy link to Developer Communities" title="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#resource-link-icon"></use></svg></a></div>
+            <div class="case-stories modernization-approaches">
+                <article class="case-story" id="efficient-self-hosting">
+                    <h3><a href="https://daily.dev/squads/efficientselfhosting" target="_blank" rel="noopener noreferrer"><span class="lab-community-icon" aria-hidden="true"></span>Efficient Self-Hosting</a></h3>
+                    <p>Running software efficiently on small servers.</p>
+                </article>
+                <article class="case-story" id="java-experiments">
+                    <h3><a href="https://daily.dev/squads/javaexperiments" target="_blank" rel="noopener noreferrer"><span class="lab-community-icon" aria-hidden="true"></span>Java Experiments</a></h3>
+                    <p>Hands-on experiments in Java and JVM performance.</p>
+                </article>
+                <article class="case-story" id="data-engineering-hub">
+                    <h3><a href="https://daily.dev/squads/dataengineeringhub" target="_blank" rel="noopener noreferrer"><span class="lab-community-icon" aria-hidden="true"></span>Data Engineering Hub</a></h3>
+                    <p>Practical discussions about data pipelines and database migration.</p>
+                </article>
+            </div>
+            <p class="lab-footer-note"><a class="lab-text-link" href="https://github.com/PVRLabs" target="_blank" rel="noopener noreferrer">Explore PVR Labs on GitHub</a></p>
+        </div>
+    </section>
+</main>
+
+<footer id="footer">
+    <div class="container">
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span></p>
+        <p>Practical developer tools, application modernization, and database migration.</p>
+    </div>
+</footer>
+<p class="resource-copy-status" role="status"></p>
+<script src="/script.js?v=20261129"></script>
+<script>
+    {
+        const status = document.querySelector('.resource-copy-status');
+        const canonical = document.querySelector('link[rel="canonical"]').href;
+        let statusTimer;
+
+        document.querySelectorAll('.resource-permalink').forEach(link => {
+            link.addEventListener('click', async event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                    return;
+                }
+                window.clearTimeout(statusTimer);
+                status.textContent = '';
+                try {
+                    await navigator.clipboard.writeText(new URL(link.hash, canonical).href);
+                    status.textContent = 'Link copied';
+                } catch {
+                    status.textContent = 'Copy the link from the address bar';
+                }
+                statusTimer = window.setTimeout(() => { status.textContent = ''; }, 2200);
+            });
+        });
+    }
+</script>
+<!-- Default Statcounter code for PVR Labs
+https://pvrlabs.xyz/ -->
+<script>
+    var sc_project = 13137699;
+    var sc_invisible = 1;
+    var sc_security = "28f9c550";
+</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript>
+    <div class="statcounter"><a title="Web Analytics"
+                                href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img
+            class="statcounter"
+            src="https://c.statcounter.com/13137699/0/28f9c550/1/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade"></a></div>
+</noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>
