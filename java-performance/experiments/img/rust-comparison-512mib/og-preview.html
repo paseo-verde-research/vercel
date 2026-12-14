@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust, Go and Java on a 512 MiB VM - social preview</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; width: 1200px; height: 630px; padding: 48px 64px; color: #f3f5f3; font-family: Arial, sans-serif; background-color: #080e0a;  }
+.logo { width: 152px; height: 38px; background: linear-gradient(90deg, #31c779 49%, #f3f5f3 49%); mask: url('../../../../img/pvrlabs_alpha_bg.png') center / contain no-repeat; }
+.series { margin-top: 4px; color: #a5afa8; font-size: 13px; font-weight: 700; letter-spacing: 3px; }
+h1 { margin: 34px 0 12px; font-size: 48px; line-height: 1.12; letter-spacing: -1.5px; }
+h1 span { color: #31c779; }
+.subtitle { margin: 0; font-size: 23px; color: #bcc5be; }
+table { width: 100%; margin-top: 26px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #384139; border-radius: 14px; background: #111812; font-variant-numeric: tabular-nums; }
+th, td { padding: 17px 14px; border-bottom: 1px solid #303a32; }
+thead th { color: #bcc5be; font-size: 18px; white-space: nowrap; }
+tbody th { text-align: left; font-size: 21px; font-weight: 400; white-space: nowrap; }
+thead th:first-child { text-align: left; }
+tbody td { text-align: right; color: #f3f5f3; font-size: 22px; }
+tbody tr:last-child > * { border-bottom: 0; }
+.rss { width: 48%; }
+.rss-value { display: grid; grid-template-columns: 1fr 76px; gap: 12px; align-items: center; }
+.track { height: 16px; background: #243027; }
+.bar { display: block; height: 100%; background: #31c779; }
+strong { color: #31c779; }
+footer { display: flex; justify-content: space-between; margin-top: 28px; color: #98a39b; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="logo" role="img" aria-label="PVR Labs"></div>
+<div class="series">JAVA PERFORMANCE EXPERIMENTS</div>
+<h1>Rust vs Go vs Java on a 512 MiB VM</h1>
+<p class="subtitle">Averages across two rounds</p>
+<table aria-label="Two-round benchmark averages">
+<thead><tr><th scope="col">Application stack</th><th scope="col">Peak app RSS (MiB)</th><th scope="col">Ready (s)</th><th scope="col">p99 (ms)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rust + Axum</th><td class="rss"><div class="rss-value"><div class="track" aria-hidden="true"><span class="bar" style="width: 2.7361%"></span></div><strong>6.2</strong></div></td><td>0.38</td><td>7.09</td></tr>
+<tr><th scope="row">Go + net/http</th><td class="rss"><div class="rss-value"><div class="track" aria-hidden="true"><span class="bar" style="width: 6.9948%"></span></div><strong>15.9</strong></div></td><td>0.47</td><td>7.44</td></tr>
+<tr><th scope="row">Jex + Jdbi</th><td class="rss"><div class="rss-value"><div class="track" aria-hidden="true"><span class="bar" style="width: 69.4567%"></span></div><strong>157.6</strong></div></td><td>4.37</td><td>7.87</td></tr>
+<tr><th scope="row">Spring Boot + JDBC</th><td class="rss"><div class="rss-value"><div class="track" aria-hidden="true"><span class="bar" style="width: 100.0000%"></span></div><strong>226.9</strong></div></td><td>10.25</td><td>9.46</td></tr>
+</tbody>
+</table>
+<footer><span>pvrlabs.xyz</span><span>1 vCPU &middot; PostgreSQL &middot; 100 RPS</span></footer>
+</body>
+</html>

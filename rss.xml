@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</guid>
+      <description>Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png" />
+    </item>
+    <item>
       <title>How to Monitor Traefik Services Without Prometheus and Grafana</title>
       <link>https://pvrlabs.xyz/articles/traefik-monitoring.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/traefik-monitoring.html</guid>
