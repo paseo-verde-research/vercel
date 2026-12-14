@@ -100,6 +100,15 @@
 <li><strong><a href="https://go.dev/">Go</a>:</strong> Go 1.27.4 with the standard library's net/http and pgx/pgxpool 5.7.6.</li>
 <li><strong><a href="https://www.rust-lang.org/">Rust</a>:</strong> Rust 1.100.1, Axum 0.8.9, Tokio 1.54.1, SQLx 0.8.6 and Serde 1.0.230.</li>
 </ul>
+<h3>Candidate selection and future comparisons</h3>
+<p>I kept Spring Boot as the mainstream Java baseline and Jex + CoilBase because it had the lowest application memory footprint among the Java stacks in my earlier comparisons.</p>
+<p>Earlier experiments evaluated Quarkus, Micronaut and Helidon. Helidon recorded the lowest p99 latency among five Java stacks in both rounds of its comparison.</p>
+<ul>
+<li><a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java on a 512 MiB VM at 100 RPS</a></li>
+<li><a href="/java-performance/experiments/helidon-27-512mib.html">Helidon 27 on a 512 MiB VM</a></li>
+</ul>
+<p>I limited the number of implementations to keep execution time manageable because all candidates run sequentially on the same VM.</p>
+<p>A broader comparison under protocol v3 is planned with the previously tested frameworks and Vert.x. The earlier runs used a different PostgreSQL TLS configuration, which limits direct comparisons with these results. Follow the <a href="https://github.com/PVRLabs/framework-benchmarks/issues/3">protocol v3 promotion issue</a> for progress.</p>
 <h2>Results</h2>
 <div class="table-scroll" role="region" aria-label="Benchmark results" tabindex="0">
 <table>
