@@ -150,7 +150,7 @@
             and an invalid lifecycle failure fell from <strong>2,730 bytes to 228 bytes</strong>. Maven’s exit status
             was preserved, complete failure logs were retained, and Maven arguments were not echoed in compact failure
             output.</p>
-        <p>Full measurements and methodology are available in the <a href="https://github.com/ejboy/agent-scripts/blob/main/experiments/test/PVR-LABS-FINANCIAL-ENGINE-APP.md" target="_blank" rel="noopener noreferrer">compatibility experiment report</a>.</p>
+        <p>Full measurements and methodology are available in the <a href="https://github.com/ejboy/agent-scripts/blob/bd3689b776b2fe8cdac3e6ba5159dbf38430560c/experiments/test/PVR-LABS-FINANCIAL-ENGINE-APP.md" target="_blank" rel="noopener noreferrer">compatibility experiment report</a>.</p>
         <p>The goal is not to replace Maven’s diagnostics. It is to keep them from consuming an agent’s context unless
             they are needed.</p>
 
@@ -216,8 +216,8 @@ Re-run with --full for complete live output.</code></pre>
         <p><code>mvn-lite</code> produced <code>PASS · 3.944 s</code>, reducing successful agent-visible output by more
             than <strong>99.7%</strong>. It effectively matched the former helper; the two-byte difference is
             operationally meaningless.</p>
-        <p>As an additional real-world check, I also ran <code>mvn-lite</code> against the <a href="https://scriptella.org/" target="_blank" rel="noopener noreferrer">Scriptella</a> reactor under JDK 17. The normal Maven run produced hundreds of lines, while <code>mvn-lite</code> completed with a single <code>PASS · 11.137 s</code> line. See the <a href="https://github.com/ejboy/agent-scripts/blob/main/experiments/test/SCRIPTELLA-MVN-LITE-SMOKE-TEST.md" target="_blank" rel="noopener noreferrer">Scriptella smoke test</a>.</p>
-        <p>A later <code>mvn-lite</code> 0.2.0 check used a pinned Apache Commons CLI revision with system Maven instead of a Maven Wrapper. Its 985-test lifecycle compacted a 203-line, 15,079-byte Maven log to <code>PASS · 26.995 s</code>. An induced Surefire failure preserved the nonzero status and surfaced the failed goal and direct cause. See the <a href="https://github.com/ejboy/agent-scripts/blob/main/experiments/test/APACHE-COMMONS-CLI-MVN-LITE-SMOKE-TEST.md" target="_blank" rel="noopener noreferrer">Apache Commons CLI smoke test</a>.</p>
+        <p>As an additional real-world check, I also ran <code>mvn-lite</code> against the <a href="https://scriptella.org/" target="_blank" rel="noopener noreferrer">Scriptella</a> reactor under JDK 17. The normal Maven run produced hundreds of lines, while <code>mvn-lite</code> completed with a single <code>PASS · 11.137 s</code> line. See the <a href="https://github.com/ejboy/agent-scripts/blob/bd3689b776b2fe8cdac3e6ba5159dbf38430560c/experiments/test/SCRIPTELLA-MVN-LITE-SMOKE-TEST.md" target="_blank" rel="noopener noreferrer">Scriptella smoke test</a>.</p>
+        <p>A later <code>mvn-lite</code> 0.2.0 check used a pinned Apache Commons CLI revision with system Maven instead of a Maven Wrapper. Its 985-test lifecycle compacted a 203-line, 15,079-byte Maven log to <code>PASS · 26.995 s</code>. An induced Surefire failure preserved the nonzero status and surfaced the failed goal and direct cause. See the <a href="https://github.com/ejboy/agent-scripts/blob/bd3689b776b2fe8cdac3e6ba5159dbf38430560c/experiments/test/APACHE-COMMONS-CLI-MVN-LITE-SMOKE-TEST.md" target="_blank" rel="noopener noreferrer">Apache Commons CLI smoke test</a>.</p>
 
         <h2>Failure results</h2>
         <p>The initial failure experiment invoked an invalid Maven lifecycle phase:</p>
@@ -287,7 +287,7 @@ mvn-lite --help-mvn-lite</code></pre>
 
         <h2>Limitations</h2>
         <p>This was a focused compatibility and adoption experiment: one real multi-module application, one successful module build, one synthetic lifecycle error, one real Surefire environmental failure, warm incremental state, and single measured runs.</p>
-        <p>This article summarizes the main findings. The <a href="https://github.com/ejboy/agent-scripts/blob/main/experiments/test/PVR-LABS-FINANCIAL-ENGINE-APP.md" target="_blank" rel="noopener noreferrer">complete experiment report</a> contains the full environment, controls, intermediate results, checksums, and supporting evidence.</p>
+        <p>This article summarizes the main findings. The <a href="https://github.com/ejboy/agent-scripts/blob/bd3689b776b2fe8cdac3e6ba5159dbf38430560c/experiments/test/PVR-LABS-FINANCIAL-ENGINE-APP.md" target="_blank" rel="noopener noreferrer">complete experiment report</a> contains the full environment, controls, intermediate results, checksums, and supporting evidence.</p>
         <p>The results do not establish a fixed savings percentage, diagnostic parity for every Maven plugin or failure
             category, or that Maven itself runs faster.</p>
         <p>The claim is narrower:</p>
