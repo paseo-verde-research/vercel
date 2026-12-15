@@ -15,6 +15,7 @@
     <meta property="og:site_name" content="PVR Labs">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="article:published_time" content="2026-12-14T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-15T00:00:00-08:00">
     <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -59,7 +60,7 @@
             .experiment-links { flex-direction: column; }
         }
     </style>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?", "datePublished": "2026-12-14T00:00:00-08:00", "description": "Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?", "datePublished": "2026-12-14T00:00:00-08:00", "dateModified": "2026-12-15T00:00:00-08:00", "description": "Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
 </head>
 <body>
 <header id="header">
@@ -88,6 +89,7 @@
     <h1>Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?</h1>
     <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> &middot; <time datetime="2026-12-14">December 14, 2026</time></div>
     <div class="article-body">
+<p><strong>Update, December 15, 2026.</strong> The <a href="/java-performance/experiments/framework-benchmarks-v3.html">seven-stack protocol v3 reference</a> adds Quarkus, Micronaut and Helidon, updates measured dependencies and compares the new results with this experiment.</p>
 <p>The <a href="/java-performance/experiments/go-comparison-512mib.html">previous Go and Java comparison</a> put Go's peak application RSS at about 16 MiB on a 512 MiB VM. Could a Rust implementation of the same database-backed app use even less memory? To find out, we added Rust with Axum and SQLx and ran it alongside Go, Jex and Spring Boot.</p>
 <h2>The experiment</h2>
 <p>All four stacks ran the Market Replay Portfolio workload against PostgreSQL 18.7 on the same Debian 13 QEMU/KVM guest with one vCPU, 512 MiB of allocated RAM and no swap. The workload used 1,000 seeded users and mixed portfolio reads, edits, valuations, latest quotes and quote history. Each stack used up to four database connections. Both Java stacks used OpenJDK 27 build 27+35-2325 with G1, a 16 MiB initial heap, and an 80 MiB maximum heap.</p>

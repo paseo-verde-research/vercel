@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</guid>
+      <description>Seven Java, Go and Rust stacks ran the same PostgreSQL-backed workload at 100 RPS on a 512 MiB VM. Compare readiness, memory, latency and guest CPU.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-og.png" />
+    </item>
+    <item>
       <title>Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</guid>
