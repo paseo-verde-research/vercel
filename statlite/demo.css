@@ -517,10 +517,13 @@
     .statlite-demo .range {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, minmax(44px, 1fr));
     }
 
-    .statlite-demo .range button { min-width: 0; }
+    .statlite-demo .range button {
+        min-width: 0;
+        padding-inline: 4px;
+    }
 
     .statlite-demo .event {
         grid-template-columns: 1fr;

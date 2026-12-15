@@ -10,7 +10,8 @@
     "1h": { duration: HOUR },
     "24h": { duration: DAY, bucket: 5 * MINUTE },
     "7d": { duration: 7 * DAY, bucket: 30 * MINUTE },
-    "30d": { duration: 30 * DAY, bucket: 2 * HOUR }
+    "30d": { duration: 30 * DAY, bucket: 2 * HOUR },
+    "90d": { duration: 90 * DAY, bucket: 6 * HOUR }
   };
 
   function mulberry32(seed) {
@@ -100,7 +101,7 @@
     const noise = () => (random() + random() + random() - 1.5) * 2;
     const phase = config.pollSecond * 1000;
     const end = Math.floor((now.getTime() - phase) / POLL) * POLL + phase;
-    const start = end - RANGES["30d"].duration;
+    const start = end - RANGES["90d"].duration;
     const restartPoll = end - config.restartHoursAgo * HOUR;
     const processStart = Number.isFinite(restartPoll) ? restartPoll - 13_000 : start - 6 * DAY;
     const incident = end - config.incidentHoursAgo * HOUR;

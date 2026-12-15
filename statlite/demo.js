@@ -168,7 +168,7 @@ function localTimeTicks(min, max) {
   day.setHours(0, 0, 0, 0);
   const daily = state.range !== "24h";
   if (daily && +day < min) day.setDate(day.getDate() + 1);
-  const step = state.range === "30d" ? 5 : 1;
+  const step = { "30d": 5, "90d": 15 }[state.range] ?? 1;
   while (+day <= max) {
     for (let hour = 0; hour < (daily ? 1 : 24); hour += 3) {
       const tick = new Date(day);
@@ -701,7 +701,7 @@ function formatDateTime(value) {
 function formatTick(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  if (state.range === "30d" || state.range === "7d") {
+  if (["7d", "30d", "90d"].includes(state.range)) {
     return date.toLocaleString([], { month: "short", day: "2-digit" });
   }
   return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -738,7 +738,8 @@ function initializeFromURL() {
     const match = Object.entries(state.fixtures).find(([, fixture]) => fixture.summary.selected_target.name === target);
     if (match) state.target = match[0];
   }
-  if (["1h", "24h", "7d", "30d"].includes(params.get("range"))) state.range = params.get("range");
+  const range = params.get("range");
+  if (Object.hasOwn(state.fixtures[state.target].ranges, range)) state.range = range;
   renderRangeSelection();
 }
 
