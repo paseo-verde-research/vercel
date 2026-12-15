@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/coilbase/init.sh",
+      "destination": "https://raw.githubusercontent.com/PVRLabs/coilbase/main/init.sh",
+      "permanent": false
+    }
+  ]
+}
