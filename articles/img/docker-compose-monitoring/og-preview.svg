@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+    <title id="title">Docker Compose Monitoring</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Orbitron:wght@700&amp;family=Sora:wght@700&amp;display=swap");
+        .brand { font-family: Orbitron, sans-serif; font-weight: 700; }
+        .headline { font-family: Sora, sans-serif; font-weight: 700; }
+        .support { font-family: Inter, sans-serif; }
+    </style>
+    <defs>
+        <linearGradient id="background" x2="100%" y2="100%">
+            <stop stop-color="#111b21"/>
+            <stop offset="1" stop-color="#080c10"/>
+        </linearGradient>
+        <clipPath id="dashboard-corners">
+            <rect x="628" y="151" width="532" height="328" rx="10"/>
+        </clipPath>
+    </defs>
+    <rect width="1200" height="630" fill="url(#background)"/>
+    <text x="54" y="72" class="brand" font-size="26" fill="#f8fafc"><tspan fill="#2ecc71">PVR</tspan> Labs</text>
+    <text x="54" y="136" class="support" font-size="18" font-weight="600" letter-spacing="2" fill="#93a5ad">EFFICIENT SELF-HOSTING</text>
+    <text x="50" y="226" class="headline" font-size="62" fill="#f8fafc">Docker Compose</text>
+    <text x="50" y="300" class="headline" font-size="62" fill="#4ade80">Monitoring</text>
+    <text x="54" y="366" class="support" font-size="28" fill="#cbd5e1">One extra container.</text>
+    <text x="54" y="408" class="support" font-size="28" fill="#cbd5e1">No Prometheus or Grafana.</text>
+    <path d="M54 463.5h284" stroke="#334155"/>
+    <text x="54" y="526" class="support" font-size="44" font-weight="700" fill="#f8fafc">~15 MiB <tspan font-size="26" font-weight="600" fill="#94a3b8">idle</tspan></text>
+    <text x="54" y="580" class="support" font-size="24" fill="#94a3b8">StatLite · SQLite</text>
+    <image href="../../../img/statlite-dashboard.webp" x="628" y="151" width="532" height="328" clip-path="url(#dashboard-corners)"/>
+    <rect x="627.5" y="150.5" width="533" height="329" rx="10.5" fill="none" stroke="#29363e"/>
+</svg>

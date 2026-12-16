@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lightweight Docker Compose Monitoring Without Prometheus or Grafana | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="Add lightweight application monitoring to your existing Docker Compose stack with StatLite, SQLite, and built-in dashboards. No Prometheus or Grafana required.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/docker-compose-monitoring.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/docker-compose-monitoring.html">
+    <meta property="og:title" content="Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Add lightweight application monitoring to your existing Docker Compose stack with StatLite, SQLite, and built-in dashboards. No Prometheus or Grafana required.">
+    <meta property="article:published_time" content="2026-12-16T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-16T00:00:00-08:00">
+    <meta property="article:section" content="Efficient Self-Hosting">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/docker-compose-monitoring/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lightweight Docker Compose monitoring with StatLite: one extra container, approximately 15 MiB idle, and a built-in application dashboard.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes">
+    <meta name="twitter:description" content="Add lightweight application monitoring to your existing Docker Compose stack with StatLite, SQLite, and built-in dashboards. No Prometheus or Grafana required.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/docker-compose-monitoring/og-preview.png">
+    <meta name="twitter:image:alt" content="Lightweight Docker Compose monitoring with StatLite: one extra container, approximately 15 MiB idle, and a built-in application dashboard.">
+    <style>
+        .article-subtitle { color: var(--text-secondary); font-size: 1.1rem; font-style: italic; line-height: 1.6; margin-bottom: 12px; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes",
+      "description": "Add lightweight application monitoring to your existing Docker Compose stack with StatLite, SQLite, and built-in dashboards. No Prometheus or Grafana required.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/docker-compose-monitoring.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "articleSection": "Efficient Self-Hosting",
+      "datePublished": "2026-12-16T00:00:00-08:00",
+      "dateModified": "2026-12-16T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/docker-compose-monitoring/og-preview.png"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="StatLite article links">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+        <a href="/statlite/" class="article-product-nav__link article-product-nav__link--product">StatLite</a>
+    </nav>
+    <h1>Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes</h1>
+    <p class="article-subtitle">One extra container, one small config file, no Prometheus or Grafana.</p>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-16">December 16, 2026</time></div>
+    <div class="article-body">
+<p>If your application runs on a VPS with Docker Compose, you probably already have a <code>compose.yaml</code> with your app, a database, and maybe a reverse proxy. What you may be missing is an easy way to answer everyday questions:</p>
+<ul>
+    <li>Is the app up right now?</li>
+    <li>Did errors spike after the last deployment?</li>
+    <li>Did it restart overnight?</li>
+    <li>Is it getting slower?</li>
+    <li>Is application memory usage growing?</li>
+</ul>
+<p>Prometheus, Grafana, and exporters can answer those questions. For one or two apps on a small server, that can be a lot of infrastructure to maintain. This walkthrough adds one service to the Compose file you already have.</p>
+<p><a href="https://github.com/PVRLabs/statlite">StatLite</a> is an open-source application monitoring dashboard from PVR Labs. It polls your application over the Compose network, keeps history in SQLite, and serves charts for the signals your application exposes. StatLite uses approximately 15 MiB of RAM at idle in <a href="https://github.com/PVRLabs/statlite/blob/main/docs/low-resource-monitoring.md">measured standalone deployments</a>.</p>
+
+<figure>
+    <img src="/img/statlite-dashboard.webp" width="2926" height="1804" decoding="async" alt="StatLite dashboard showing Spring Boot health, a recent restart, and charts for requests, HTTP errors, latency, JVM memory, and CPU">
+    <figcaption>StatLite's built-in application dashboard showing health, HTTP traffic, errors, latency, and runtime metrics.</figcaption>
+</figure>
+<p>Want to see the result before changing your Compose file? Explore the <a href="/statlite/demo.html">interactive dashboard demo</a>.</p>
+
+<h2>What you will end up with</h2>
+<pre data-lang="text"><code>your compose.yaml
+├── app       (existing application)
+├── db        (optional)
+└── statlite  (new monitoring service)</code></pre>
+<ul>
+    <li>StatLite reaches your application by its <strong>Compose service name</strong>. The metrics port can stay unpublished on the host.</li>
+    <li>SQLite history lives in a <strong>named volume</strong> and survives container recreation.</li>
+    <li>The dashboard is published on <strong>host loopback</strong> for local access or an SSH tunnel.</li>
+</ul>
+
+<h2>Before you start</h2>
+<p>You need a running Compose application and a free host port 9090. The example uses Spring Boot as service <code>app</code> on internal port 8080. Other frameworks use the same Compose setup with a different target.</p>
+<p>Use Docker Engine 28 or newer when relying on loopback-only port isolation. With <a href="https://docs.docker.com/engine/network/port-publishing/#publishing-ports">older releases</a>, hosts on the same network segment could reach ports published to loopback.</p>
+<p>For Spring Boot with Actuator installed, expose <code>health</code> and <code>metrics</code> in <code>application.yaml</code>. Merge them into any existing exposure list and redeploy if you make a change.</p>
+<pre data-lang="yaml"><code>management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics</code></pre>
+<p>Restrict health and metrics endpoints to trusted services. If those paths are publicly reachable through an existing listener or proxy, block them there or require appropriate authentication. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/spring.md">Spring Boot target guide</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/quickstart-spring.md">Actuator setup</a> for dependencies, authentication, and optional detailed health reporting. The example needs only the top-level health status.</p>
+<p>To display database health separately, <a href="https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.health">enable detailed Actuator health reporting</a> for authorized monitoring clients.</p>
+
+<h2>Step 1: Add the StatLite service</h2>
+<p>Merge <code>statlite</code> into the existing <code>services</code> section and add <code>statlite-data</code> under <code>volumes</code>. Create the top-level <code>volumes</code> section if needed.</p>
+<pre data-lang="yaml"><code>services:
+  statlite:
+    image: ghcr.io/pvrlabs/statlite:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./statlite.yaml:/etc/statlite/statlite.yaml:ro
+      - statlite-data:/data
+
+volumes:
+  statlite-data:</code></pre>
+<p>The port mapping publishes the dashboard on the Docker host's loopback interface. The first mount gives StatLite read-only access to the config you create next. The named volume keeps the SQLite database across container updates.</p>
+<p>StatLite joins the default Compose network automatically. If your application uses a custom network, add the same network key under <code>services.statlite.networks</code>. Other containers on the shared network can reach StatLite directly, so limit membership to trusted services.</p>
+
+<h2>Step 2: Tell StatLite what to watch</h2>
+<p>Save this as <code>statlite.yaml</code> beside <code>compose.yaml</code>:</p>
+<pre data-lang="yaml"><code>server:
+  listen: "0.0.0.0:9090"
+
+storage:
+  sqlite_path: "/data/statlite.sqlite"
+
+polling:
+  interval: "30s"
+
+targets:
+  - name: "app"
+    type: "spring"
+    url: "http://app:8080/actuator"</code></pre>
+<p><code>0.0.0.0:9090</code> lets StatLite accept connections inside its container. The port mapping in Step 1 controls where the Docker host publishes the dashboard.</p>
+<p>Compose DNS resolves <code>app</code> on the shared network. Use your service name and its internal port in the target URL. Inside StatLite, <code>localhost</code> refers to the StatLite container itself. Keep your application's existing public port mappings.</p>
+<p>StatLite polls every 30 seconds in this example and keeps 90 days of history by default.</p>
+
+<h2>Step 3: Start it</h2>
+<p>From your Compose project directory, with your application already running, validate the Compose file and start only StatLite:</p>
+<pre data-lang="sh"><code>docker compose config -q
+docker compose up -d --no-deps statlite</code></pre>
+
+<h2>Step 4: Open the dashboard</h2>
+<p>If Docker runs on your machine, open <code>http://127.0.0.1:9090</code>. For a remote VPS, run this on your laptop:</p>
+<pre data-lang="sh"><code>ssh -N -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:19090:127.0.0.1:9090 user@your-server</code></pre>
+<p>Keep the tunnel running and open <code>http://127.0.0.1:19090</code>. No additional public ports or separate StatLite login are required. You use your existing SSH authentication.</p>
+<p>Select <code>app</code>, wait one or two polling intervals, and check that <strong>Last poll</strong> shows <strong>Successful</strong>.</p>
+<p>This confirms metrics collection. Application health is reported separately when the integration provides it. Send normal traffic and wait for another poll to see request volume, errors, and average response time. Depending on the integration, the dashboard can also show database health, process CPU, runtime memory, and restarts. These signals complement the container resource usage shown by <code>docker stats</code>.</p>
+
+<h2>Not on Spring Boot?</h2>
+<p>Keep the Compose service as written and change the target in <code>statlite.yaml</code>. For a single-process Express app running as service <code>api</code> on port 3000, install <code>express-prom-bundle</code> and its peer dependency <code>prom-client</code>. Register the metrics middleware before the routes you want to measure. It serves <code>/metrics</code> on the application listener.</p>
+<pre data-lang="yaml"><code>targets:
+  - name: "api"
+    type: "express"
+    url: "http://api:3000/metrics"</code></pre>
+<p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md">Express integration guide</a> covers middleware setup, optional runtime metrics, and protected endpoints.</p>
+<p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrations.md#support-matrix">support matrix</a> lists native targets for frameworks including Fastify, FastAPI, Django, Quarkus, and Micronaut. NestJS uses the Express or Fastify target. Recipes for Next.js, Nuxt, and Go use the shared <code>statlite-metrics</code> target with a StatLite Metrics v1 endpoint. Caddy and Traefik can also provide HTTP metrics at the proxy. Add one entry under <code>targets</code> for each app you want to monitor.</p>
+
+<h2>If the target shows DOWN</h2>
+<ol>
+    <li><strong>Check the network.</strong> Find both container names with <code>docker compose ps</code>. Run the following for each container, substituting its name for <code>APP_CONTAINER</code>, and check that they share a network.
+        <pre data-lang="sh"><code>docker inspect APP_CONTAINER \
+  --format '{{json .NetworkSettings.Networks}}'</code></pre>
+    </li>
+    <li><strong>Check the target URL.</strong> Use the service name, the internal port, and the endpoint specified by the integration.</li>
+    <li><strong>Check the metrics listener.</strong> A listener bound to <code>127.0.0.1</code> inside the app container is unreachable from StatLite. The listener needs to accept connections from the shared network.</li>
+    <li><strong>Check metrics exposure.</strong> Confirm that the required endpoints are enabled and that StatLite has access.</li>
+</ol>
+<p>Read collection errors with <code>docker compose logs statlite</code>. If polling succeeds and the application shows <strong>Unhealthy</strong>, check the application's health endpoint.</p>
+
+<h2>Try it without your own app</h2>
+<p>The repository's <a href="https://github.com/PVRLabs/statlite/tree/main/examples/spring-actuator-demo#run-with-docker-compose">runnable Compose demo</a> starts a Spring Boot app, StatLite with persistent SQLite storage, and a one-shot traffic generator. Stop any existing StatLite instance using host port 9090 before running it.</p>
+<pre data-lang="sh"><code>git clone https://github.com/PVRLabs/statlite.git
+cd statlite/examples/spring-actuator-demo
+docker compose up --build -d
+docker compose wait traffic
+docker compose logs traffic</code></pre>
+<p>The first build downloads container images and Maven dependencies and may take several minutes. The traffic generator waits until StatLite records an HTTP baseline, then sends 40 requests, including slow responses and HTTP errors.</p>
+<p>Open <code>http://127.0.0.1:9090</code>, or use the tunnel if the demo runs remotely. Select <code>spring-demo</code> and wait until request and error activity appears. Then recreate only StatLite:</p>
+<pre data-lang="sh"><code>docker compose up -d --no-deps --force-recreate statlite</code></pre>
+<p>Reload the dashboard when StatLite starts and select <code>spring-demo</code> again. The earlier activity should still be visible. Stop the demo with:</p>
+<pre data-lang="sh"><code>docker compose down</code></pre>
+<p>This keeps the recorded history. <code>docker compose down --volumes</code> also deletes the demo's recorded history.</p>
+
+<h2>Access the dashboard without an SSH tunnel</h2>
+<p>StatLite relies on deployment-level access controls and has no built-in authentication. For direct browser access, put it behind an authenticated HTTPS reverse proxy. Use the HTTPS and Basic Auth recipes for <a href="https://github.com/PVRLabs/statlite/blob/main/docs/security.md#https-and-basic-auth-with-caddy">Caddy</a> or <a href="https://github.com/PVRLabs/statlite/blob/main/docs/security.md#https-and-basic-auth-with-nginx">Nginx</a>. Keep the dashboard and API reachable only through your access controls.</p>
+
+<h2>When this is not the right tool</h2>
+<p>StatLite polls explicitly configured endpoints and charts a fixed set of operational signals. Choose a full observability platform if you need container discovery, arbitrary Prometheus metrics, custom queries, centralized logs, distributed tracing, or alert routing across a large fleet. If you change platforms, plan how long to keep the SQLite history for reference.</p>
+
+<h2>Recap</h2>
+<p>One container polls your app over the existing Compose network, saves history in a named SQLite volume, and serves charts through a private dashboard. See the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/docker.md">StatLite Docker deployment guide</a> for separate Compose projects or targets running on the Docker host.</p>
+<div class="statlite-pitch">
+    <p>Ready to monitor your own app? Get the install instructions for your server, or browse the source and runnable examples on GitHub.</p>
+    <div class="article-actions">
+        <a href="/statlite/install.html" class="btn btn-primary">Install StatLite</a>
+        <a href="https://github.com/PVRLabs/statlite" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </div>
+</div>
+<p>Related reading: <a href="/articles/lightweight-application-monitoring-statlite.html">Lightweight application monitoring with StatLite</a> and <a href="/articles/spring-boot-512mb-vps.html">Spring Boot on a 512 MB VPS</a>.</p>
+    </div>
+<section class="article-comments" aria-labelledby="discussion-heading">
+    <h2 id="discussion-heading">Discussion</h2>
+    <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+    <script src="https://giscus.app/client.js"
+            data-repo="PVRLabs/experiments"
+            data-repo-id="R_kgDOT9zNzA"
+            data-category="Article Comments"
+            data-category-id="DIC_kwDOT9zNzM4DL41t"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+</section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script defer src="/article-highlighting.js"></script>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

@@ -5,6 +5,16 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes</title>
+      <link>https://pvrlabs.xyz/articles/docker-compose-monitoring.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/docker-compose-monitoring.html</guid>
+      <description>Add lightweight application monitoring to your existing Docker Compose stack with StatLite, SQLite, and built-in dashboards. No Prometheus or Grafana required.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <category>Efficient Self-Hosting</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/docker-compose-monitoring/og-preview.png" />
+    </item>
+    <item>
       <title>Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</guid>
