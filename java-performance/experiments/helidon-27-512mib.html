@@ -14,6 +14,7 @@
     <meta property="og:description" content="Two rounds compare Helidon Data JDBC with four Java stacks at 100 requests per second on a 512 MiB Debian VM.">
     <meta property="og:site_name" content="PVR Labs">
     <meta property="article:published_time" content="2026-12-02T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-16T00:00:00-08:00">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/helidon-27-512mib-og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -59,7 +60,7 @@
             .experiment-links { flex-direction: column; }
         }
     </style>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99", "description": "Two rounds compare Helidon Data JDBC with four Java stacks at 100 requests per second on a 512 MiB Debian VM.", "datePublished": "2026-12-02T00:00:00-08:00", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/helidon-27-512mib-og.jpg", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99", "description": "Two rounds compare Helidon Data JDBC with four Java stacks at 100 requests per second on a 512 MiB Debian VM.", "datePublished": "2026-12-02T00:00:00-08:00", "dateModified": "2026-12-16T00:00:00-08:00", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/helidon-27-512mib-og.jpg", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
 </head>
 <body>
 <header id="header"><nav class="navbar"><div class="container">
@@ -101,6 +102,12 @@
 <img src="/java-performance/experiments/img/helidon-27-512mib/results-dark.svg" width="1200" height="1000" loading="lazy" decoding="async" alt="Grouped bars compare readiness, sustained p99 and sampled peak application RSS across both rounds. The preceding table provides the values.">
 <figcaption>Both measurement rounds on the same 512 MiB VM. Lower values are better for all three metrics.</figcaption>
 </figure>
+<aside class="article-cta" aria-label="Monitoring memory budget">
+<p>Helidon peaked at 167 to 168 MiB of application RSS across the two runs. On a 512 MiB VM that also runs PostgreSQL, monitoring needs its own share of the memory budget. I built <a href="/statlite/">StatLite</a> to chart HTTP request rates, errors, and latency without running a separate Prometheus server and Grafana. It uses about 15 MiB of RAM at idle in my measurements.</p>
+<div class="article-actions">
+    <a href="/statlite/demo.html" class="btn btn-primary">Try the StatLite dashboard demo</a>
+</div>
+</aside>
 <h2>What stood out</h2>
 <p>Helidon used about 29% less application memory than Spring Boot and reached readiness in roughly half the time. Only Jex used less memory. Helidon also recorded the lowest p99 in both rounds, though Quarkus was within 0.4 ms each time. The VM remained about 66% CPU idle during both sustained Helidon windows.</p>
 <p>Helidon handled this workload within the VM budget using its own persistence abstraction. The comparison covers two rounds at a fixed offered rate, with Helidon running fifth both times. It does not measure maximum throughput.</p>
