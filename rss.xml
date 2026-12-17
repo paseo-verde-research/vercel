@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Optimizing SQLite time-series queries on a 512 MiB VPS</title>
+      <link>https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</guid>
+      <description>Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/sqlite-time-series-query-optimization/og-preview.png" />
+    </item>
+    <item>
       <title>Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes</title>
       <link>https://pvrlabs.xyz/articles/docker-compose-monitoring.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/docker-compose-monitoring.html</guid>

@@ -6,6 +6,10 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
   <url>
+    <loc>https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://pvrlabs.xyz/articles/docker-compose-monitoring.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>

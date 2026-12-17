@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimizing SQLite time-series queries on a 512 MiB VPS | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html">
+    <meta property="og:title" content="Optimizing SQLite time-series queries on a 512 MiB VPS">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.">
+    <meta property="article:published_time" content="2026-12-16T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-16T00:00:00-08:00">
+    <meta property="article:section" content="Engineering / Experiments">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/sqlite-time-series-query-optimization/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SQLite 90-day query on a 512 MiB VM. Warm median fell from 503.5 ms to 58.1 ms with the same 361 points.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Optimizing SQLite time-series queries on a 512 MiB VPS">
+    <meta name="twitter:description" content="Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/sqlite-time-series-query-optimization/og-preview.png">
+    <meta name="twitter:image:alt" content="SQLite 90-day query on a 512 MiB VM. Warm median fell from 503.5 ms to 58.1 ms with the same 361 points.">
+    <style>
+        .article-body { overflow-wrap: anywhere; }
+        .article-body pre { white-space: pre; }
+        .monitoring-table { overflow-x: auto; margin-bottom: 1.5rem; }
+        .monitoring-table table { font-variant-numeric: tabular-nums; }
+        .monitoring-table tr > :not(:first-child) { text-align: right; }
+        .monitoring-table td { white-space: nowrap; }
+        .monitoring-table th { min-width: 6rem; }
+        .article-page h1 { font-size: clamp(1.65rem, 4.4vw, 2.2rem); }
+        .article-body figure a { display: block; min-height: 44px; cursor: zoom-in; }
+        .monitoring-table table { width: 100%; border-collapse: collapse; }
+        .monitoring-table th, .monitoring-table td {
+            padding: 0.65rem clamp(0.35rem, 1.5vw, 0.85rem);
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+        .monitoring-table th[scope="row"] { font-weight: 600; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Optimizing SQLite time-series queries on a 512 MiB VPS",
+      "description": "Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "articleSection": "Engineering / Experiments",
+      "datePublished": "2026-12-16T00:00:00-08:00",
+      "dateModified": "2026-12-16T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/sqlite-time-series-query-optimization/og-preview.png"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="StatLite article links">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+        <a href="/statlite/" class="article-product-nav__link article-product-nav__link--product">StatLite</a>
+    </nav>
+    <h1>Optimizing SQLite time-series queries on a 512 MiB VPS</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-16">December 16, 2026</time></div>
+    <div class="article-body" data-lightbox-scope>
+<p><em>From 503.5 ms to 58.1 ms for a 90-day historical query, without rollup tables or a change in chart resolution.</em></p>
+<p>At one poll every 30 seconds, a six-hour chart bucket contains 720 polls. For historical endpoint selection within a single application run, the selector needed just the first and last. SQLite was already using an index. The problem was that the query asked SQLite to send all 720 rows to Go so Go could decide which two to keep.</p>
+<p>Across 90 days, that meant reading roughly 259,200 poll records for one target to draw 361 points. I asked SQLite for the endpoints directly and added an index that groups polls by application run. Together, those changes gave an 8.7x speedup at the warm median. The two charts had the same checksum. I added no persistent summaries.</p>
+<p>This query powers the dashboard in <a href="https://github.com/PVRLabs/statlite">StatLite</a>, a Go monitoring tool I built and maintain. It stores raw observations in SQLite and builds historical charts on demand.</p>
+<h2>Ask for the edges of each bucket</h2>
+<p>A poll records a collection attempt. Its metric samples live in a separate table. For a long-range chart, the reader first chooses which polls will represent each time bucket, then fetches their samples. The old selector already avoided fetching most samples. Here is the <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/internal/storage/dashboard_series.go">metadata query</a> it used to decide which polls mattered.</p>
+<pre data-lang="sql"><code>SELECT p.id, p.started_at, p.app_run_id
+FROM polls p JOIN targets t ON t.id = p.target_id
+WHERE t.name = ? AND p.started_at &gt;= ? AND p.started_at &lt;= ?
+ORDER BY p.started_at ASC, p.id ASC</code></pre>
+<p>The index on <code>(target_id, started_at)</code> can locate the start of the range and walk it in order. Every poll in the range qualifies. Go parsed each timestamp and updated the first and last IDs for each pair of UTC bucket and application run.</p>
+<h3>Ask SQLite for one match at a time</h3>
+<p>A continuously running application is the easy case. In a full six-hour bucket, the first and last of 720 polls are the historical endpoints. If the reader could ignore restarts, the existing index would be enough. For a given target and time range, SQLite can walk it forward for the first poll or backward for the last. With the rows already in the requested order, <code>LIMIT 1</code> lets each query stop at the first match.</p>
+<figure>
+    <a href="/articles/img/sqlite-time-series-query-optimization/endpoint-selection.svg"><img src="/articles/img/sqlite-time-series-query-optimization/endpoint-selection.svg" width="760" height="352" alt="Conceptual timeline for one application run. The scan visits every poll. Two seeks per occupied bucket find the edges and skip a gap." decoding="async"></a>
+</figure>
+<h3>Narrow the search to one application run</h3>
+<p>Why split a bucket by run? Suppose a request counter rises from 900 to 950, the application restarts, and the next run goes from 5 to 80. Comparing 900 with 80 loses the increases visible within both runs. Keeping both pairs lets the reader compute deltas without carrying a counter across a known restart.</p>
+<p>The existing index can still answer a query for a specific run correctly. But it only tells SQLite which polls belong to the target and time range. SQLite must check <code>app_run_id</code> in the poll table as it goes. If the run is absent, I would expect SQLite to check the whole candidate range before it can rule out a match.</p>
+<p>Putting <code>app_run_id</code> between the target and timestamp lets SQLite narrow the search to one run before seeking by time. Schema v4 adds this <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/internal/storage/schema.sql">secondary index</a>.</p>
+<pre data-lang="sql"><code>CREATE INDEX IF NOT EXISTS idx_polls_target_run_started_at
+ON polls(target_id, app_run_id, started_at);</code></pre>
+<p>Fix the target and run by equality and the remaining entries are ordered by time. SQLite also stores the rowid as the tie-breaker in this secondary index. Here <code>polls.id</code> is an <code>INTEGER PRIMARY KEY</code>, an alias for that rowid. Both the timestamp and the ID are available directly from the index, including the order needed to break ties. The index covers the endpoint lookup.</p>
+<p>The <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/internal/storage/dashboard_poll_seek.go">selector</a> resolves the target name once. It visits the NULL run first, then enumerates distinct non-NULL run IDs in ascending order by seeking past the previous ID. This is the second reason to put <code>app_run_id</code> immediately after <code>target_id</code>. For a fixed target, the index already puts the runs in the required order.</p>
+<pre data-lang="sql"><code>SELECT app_run_id
+FROM polls INDEXED BY idx_polls_target_run_started_at
+WHERE target_id = ? AND app_run_id &gt; ?
+ORDER BY app_run_id LIMIT 1</code></pre>
+<p>Within each run, the forward lookup uses <code>IS ?</code> to match either a bound NULL or a specific run ID.</p>
+<pre data-lang="sql"><code>SELECT id, started_at
+FROM polls INDEXED BY idx_polls_target_run_started_at
+WHERE target_id = ? AND app_run_id IS ?
+  AND started_at &gt;= ? AND started_at &lt;= ?
+ORDER BY started_at, id LIMIT 1</code></pre>
+<p>The upper bound is the end of the <strong>whole request</strong>. In the diagram, the search after bucket 2 starts at the beginning of empty bucket 3 and lands in bucket 4. If there is no match, this run is done.</p>
+<p>From the returned timestamp, Go computes the next UTC bucket boundary. It binds the timestamp and that boundary to a backward lookup.</p>
+<pre data-lang="sql"><code>SELECT id, started_at
+FROM polls INDEXED BY idx_polls_target_run_started_at
+WHERE target_id = ? AND app_run_id IS ?
+  AND started_at &gt;= ? AND started_at &lt; ?
+ORDER BY started_at DESC, id DESC LIMIT 1</code></pre>
+<p>For a window ending inside the bucket, the last predicate becomes <code>started_at &lt;= ?</code> with the request end as a text bound. A singleton contributes one ID. The next forward seek starts at the next boundary. Failed attempts still participate in endpoint selection. The newest usable sample for the current display is found separately.</p>
+<h3>Both plans say SEARCH</h3>
+<p>I ran <code>EXPLAIN QUERY PLAN</code> separately on the six-month fixture using SQLite 3.54.1 through the project's Go driver. I ran both query shapes against schema v4, with both indexes available. This diagnostic used the fixture's original dates. The Linux timings below used a copy shifted to December.</p>
+<p>For the original query I bound <code>statlite-primary</code> and the 90-day window from <code>2026-05-11T16:55:45</code> to <code>2026-08-09T16:55:45</code> UTC.</p>
+<pre data-lang="text"><code>SEARCH t USING COVERING INDEX sqlite_autoindex_targets_1 (name=?)
+SEARCH p USING INDEX idx_polls_target_started_at (target_id=? AND started_at&gt;? AND started_at&lt;?)</code></pre>
+<p>For target 4 and run 63, the forward lookup used the same time bounds. It returned poll 1813553 at <code>2026-05-11T16:56:00Z</code>. I bound that stored timestamp and the exclusive boundary <code>2026-05-11T18:00:00</code> for the reverse lookup. It returned poll 1813680 at 17:59:30 UTC. Both endpoint statements produced the same plan line.</p>
+<pre data-lang="text"><code>SEARCH polls USING COVERING INDEX idx_polls_target_run_started_at (target_id=? AND app_run_id=? AND started_at&gt;? AND started_at&lt;?)</code></pre>
+<p><code>SEARCH</code> shows SQLite can locate a range. It says nothing about how many entries the caller consumes. The original query returns the entire range. The endpoint queries ask for one match each. They use <code>INDEXED BY</code> to require the covering index, so SQLite can skip other runs on the way to that match.</p>
+<p>One detail about the timestamps above matters at the boundary. The <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/internal/storage/sqlutil.go">production formatter</a> binds UTC request times without a suffix. The reverse lookup reuses the first poll's stored text, including its legacy <code>Z</code>. Both selectors compare text, so a legacy timestamp exactly at the request end sorts after the unsuffixed bound and is excluded even by <code>&lt;=</code>. The diagnostic window ended between polls.</p>
+<h3>How does the index change the plan?</h3>
+<p>I repeated the forward lookup for run 55, which had ended before this window. I kept the query and bindings fixed and changed only the index named in <code>INDEXED BY</code>. Both lookups returned no rows. With the old index, the plan was</p>
+<pre data-lang="text"><code>SEARCH polls USING INDEX idx_polls_target_started_at (target_id=? AND started_at&gt;? AND started_at&lt;?)</code></pre>
+<p>The target and time bounds alone matched 259,200 polls. That counts candidates. I didn't measure how many rows SQLite visited. The covering plan above also applies to run 55 and includes run membership in the search itself.</p>
+<p>I also asked for the next run after 63. Both queries returned 64. With the target/time index SQLite reported <code>USE TEMP B-TREE FOR ORDER BY</code>. With the composite index it could seek directly past run 63 using <code>(target_id=? AND app_run_id&gt;?)</code>.</p>
+<p>The old target/time index still earns its keep. A continuous read across all runs wants one chronological sequence. The new index groups rows by run first.</p>
+<h2>How much does a coarser chart buy?</h2>
+<p>I tried changing the bucket width on the same 90 days of data. These are <strong>macOS prototype</strong> storage medians, with one warmup and seven timed calls per case. The prototype also changed how selected samples were fetched. Compare the first two timing columns to isolate that change.</p>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Bucket</th><th scope="col">Points</th><th scope="col">Original scan</th><th scope="col">Scan + ID reads</th><th scope="col">Seeks + ID reads</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">6 hours</th><td>361</td><td>527 ms</td><td>458 ms</td><td>62 ms</td></tr>
+        <tr><th scope="row">12 hours</th><td>181</td><td>489 ms</td><td>466 ms</td><td>33 ms</td></tr>
+        <tr><th scope="row">24 hours</th><td>91</td><td>561 ms</td><td>460 ms</td><td>18 ms</td></tr>
+    </tbody>
+    </table>
+</div>
+<p>With ID reads held constant, cutting the output to a quarter barely moved the scan time. The scan still crossed the same 90 days. The seek version had roughly a quarter as many occupied buckets to visit.</p>
+<p>The six-hour chart already sampled endpoints. An interior gauge spike can disappear, and a counter can reset and recover between observations. With missing samples, endpoints may cover only part of a bucket. A matching checksum means the optimization preserved that sampled view. Raw history remains the place to investigate what happened between endpoints.</p>
+<h2>What changed before the switch to endpoint queries</h2>
+<p>Two earlier changes matter when interpreting the Linux numbers. Both were already in the Linux baseline.</p>
+<h3>Search backward only for counters present in the data</h3>
+<p>To compute the first increase inside a window, the reader may need the last counter reading before it. A backward search with <code>LIMIT 1</code> looks cheap when the previous poll has the key. What if this application has never exported that counter? SQLite can exhaust months of retained history proving there is no match.</p>
+<p>For sampled charts, the reader collects the keys it needs from the selected samples and the latest usable observations, including timestamp ties. For the latest reading it looks within the window first, then requests any missing historical baselines. Continuous readers request a baseline when each counter first appears. Even if the search comes up empty, that first observation becomes the next baseline.</p>
+<p>The <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/internal/storage/series.go">lookup</a> filters by target, metric key and counter kind, restricts time to before the window and at or after any retention cutoff, then uses <code>ORDER BY p.started_at DESC, p.id DESC, ms.id DESC LIMIT 1</code>. Selection and lookups share a read transaction so a concurrent write cannot change the snapshot halfway through. A newly introduced counter can still trigger a long unsuccessful search.</p>
+<p>In an early macOS test I removed the 404, 5xx and cumulative latency counters from a replica's history. The 90-day storage median fell from <strong>9,020.326 ms to 519.339 ms</strong> over seven timed calls after one warmup. That change combined demand-driven baselines with direct sample reads by poll ID.</p>
+<p>A separate macOS comparison used the original reader and the combined pre-index reader, including lazy lookups on continuous reads and the ordering change below. It removed the same three counters on the primary workload.</p>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Missing-counter case</th><th scope="col">Original</th><th scope="col">Combined</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">1-hour chart</th><td>9,056.76 ms</td><td>4.49 ms</td></tr>
+        <tr><th scope="row">24-hour chart</th><td>8,774.39 ms</td><td>83.97 ms</td></tr>
+        <tr><th scope="row">90-day chart</th><td>8,131.27 ms</td><td>381.38 ms</td></tr>
+        <tr><th scope="row">Bounded API</th><td>2,016.02 ms</td><td>113.54 ms</td></tr>
+    </tbody>
+    </table>
+</div>
+<p>Each process warmed once. The one-hour row is a median of five calls. The other rows are single timed observations per variant in one complete cohort. Chart timings include storage and aggregation. The API used a separate 4,096-poll fixture with six months of preceding history and timed the in-process HTTP handler through JSON encoding.</p>
+<h3>Sort a bounded set of polls once</h3>
+<p>A sparse list of IDs poses a different problem from a continuous time range. SQLite could walk the time index checking membership for every poll. I used <code>FROM polls p NOT INDEXED</code> and <code>CROSS JOIN</code> to drive the sparse join from integer primary keys in the bound <code>p.id IN (...)</code> list. But asking for <code>ORDER BY p.started_at, p.id, ms.id</code> still required sorting the joined sample rows.</p>
+<p>Here are the recorded <code>EXPLAIN QUERY PLAN</code> results for <strong>sample retrieval</strong> on the complete 90-day workload. The harness replayed the application's SQL with its actual arguments on the same connection.</p>
+<p>With direct ID lookups and chronological SQL ordering, SQLite reported</p>
+<pre data-lang="text"><code>SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+SEARCH t USING COVERING INDEX sqlite_autoindex_targets_1 (name=? AND rowid=?)
+SEARCH ms USING INDEX idx_metric_samples_poll_id (poll_id=?)
+USE TEMP B-TREE FOR ORDER BY</code></pre>
+<p>Changing the sparse ordering to <code>ORDER BY p.id, ms.id</code> produced</p>
+<pre data-lang="text"><code>SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+SEARCH t USING COVERING INDEX sqlite_autoindex_targets_1 (name=? AND rowid=?)
+SEARCH ms USING INDEX idx_metric_samples_poll_id (poll_id=?)</code></pre>
+<p>The reader already buffered at most 4,096 selected polls. Ascending sample IDs let the highest ID win for duplicate keys within a poll. Go then sorts the assembled polls by stored timestamp text and poll ID before computing deltas. That handles out-of-order inserts, tied times and legacy timestamp representations.</p>
+<p>The reader could reuse a small buffer and sort one record per poll instead of sorting every joined sample. In isolated macOS comparisons across 7, 30 and 90 days, peak process RSS fell by 2.37 to 3.38 MiB. Latency varied. A streaming experiment on this already bounded path gave inconsistent memory savings and hurt missing-counter latency. I kept the buffer.</p>
+<p>The <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/sqlite-time-series-queries">curated experiment evidence</a> includes the primary timing samples and endpoint query plans.</p>
+<h2>Environment</h2>
+<p>For the Linux comparison, I used a local x86-64 Lima VM with one vCPU, 512 MiB of RAM (about 456 MiB usable) and no swap. Running both Go 1.27.4 builds in the same VM kept resource limits fixed. Both the timings and the speedup can vary with hardware, cache state and workload.</p>
+<h2>Measuring the endpoint queries and index together on Linux</h2>
+<p>The generated six-month SQLite database occupied about 2.21 GiB before migration. It held 2,592,030 polls and about 31.62 million samples across five targets, polled every 30 seconds. Targets restarted every ten days. The fixture included failed and partial polls.</p>
+<p>I compared the <a href="https://github.com/PVRLabs/statlite/commit/a013f900f75031298bf1e1df30dd48a9ea33911b">optimized scan reader</a> with the schema v4 selector on copies of the same fixture. I changed the selection algorithm and its supporting index together. These timings cannot show how much of the speedup came from adding <code>app_run_id</code> alone. Refresh scheduling played no part.</p>
+<p>I froze the end at 2026-12-11 16:55:45 UTC. Storage timings include reading and aggregating the chart, excluding HTTP and JSON encoding. Warm runs used one warmup and 11 timed calls per scenario. For each of five cold reads per variant I synced the guest filesystem, dropped guest caches and started a fresh process. Host caches could still be warm. CPU averages process user plus system time per query.</p>
+<figure>
+    <a href="/articles/img/sqlite-time-series-query-optimization/linux-latency.svg"><img src="/articles/img/sqlite-time-series-query-optimization/linux-latency.svg" width="760" height="385" alt="Linux storage medians for 90 days. Warm fell from 503.5 to 58.1 ms and guest-cold from 847.4 to 250.4 ms." decoding="async"></a>
+</figure>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Storage measurement</th><th scope="col">Range scan</th><th scope="col">Endpoint queries + index</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">90 days, warm median</th><td>503.5 ms</td><td>58.1 ms</td></tr>
+        <tr><th scope="row">Warm maximum</th><td>575.4 ms</td><td>64.5 ms</td></tr>
+        <tr><th scope="row">Warm CPU per query</th><td>494.3 ms</td><td>58.0 ms</td></tr>
+        <tr><th scope="row">Cold median</th><td>847.4 ms</td><td>250.4 ms</td></tr>
+        <tr><th scope="row">Cold CPU per query</th><td>752.8 ms</td><td>193.6 ms</td></tr>
+        <tr><th scope="row">30 days, warm median</th><td>189.3 ms</td><td>67.1 ms</td></tr>
+        <tr><th scope="row">Spring Boot target, 90 days, warm median</th><td>486.7 ms</td><td>77.4 ms</td></tr>
+    </tbody>
+    </table>
+</div>
+<p>Both primary 90-day reads returned 361 points. I hashed the JSON-encoded series including the native latest reading, current disk data and first native poll ID. Both builds produced the same SHA-256 across warm and cold reads.</p>
+<pre data-lang="text"><code>cfc3cfd712d1e1feb4de4bb593950b19da45ebe406684bc4dddf9850e4f2dba5</code></pre>
+<h3>What a writer sees</h3>
+<p>StatLite uses a single SQLite connection. A write submitted during a chart read can spend most of its time waiting for the connection. In 11 paired trials I submitted one write during each read.</p>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Concurrent workload</th><th scope="col">Range scan</th><th scope="col">Endpoint queries + index</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">Median chart read</th><td>469.6 ms</td><td>103.6 ms</td></tr>
+        <tr><th scope="row">Median write including wait</th><td>449.9 ms</td><td>95.1 ms</td></tr>
+        <tr><th scope="row">CPU per pair</th><td>524.7 ms</td><td>110.1 ms</td></tr>
+    </tbody>
+    </table>
+</div>
+<p>Shortening the read gave the writer an earlier turn. This result depends on connection management and says little about the cost of an isolated insert.</p>
+<h3>Through the HTTP service</h3>
+<p>Each run made one warmup and 11 timed localhost requests for a rolling 90-day chart. In the polling case a local exporter supplied fresh data every second. Both builds returned 361 points. With a moving window and live writes, the frozen storage test is the basis for exact equality.</p>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Service measurement</th><th scope="col">Range scan</th><th scope="col">Endpoint queries + index</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">Median request without polling</th><td>512.5 ms</td><td>72.0 ms</td></tr>
+        <tr><th scope="row">Median request with polling</th><td>502.1 ms</td><td>76.0 ms</td></tr>
+        <tr><th scope="row">Idle RSS after 5 seconds</th><td>12.2 MiB</td><td>12.3 MiB</td></tr>
+        <tr><th scope="row">Peak RSS without polling</th><td>24.2 MiB</td><td>26.7 MiB</td></tr>
+        <tr><th scope="row">RSS after 30 seconds idle without polling</th><td>22.4 MiB</td><td>23.3 MiB</td></tr>
+    </tbody>
+    </table>
+</div>
+<p>Idle memory barely changed. Peak service RSS rose by 2.5 MiB. The clearest gains were in latency and CPU time.</p>
+<h2>When applications restart every hour</h2>
+<p>The cost of seeking depends on the distribution of runs. Even a run that ended months ago can cost a probe to discover it has no polls in view. Each additional run in a bucket requires another pair of seeks and contributes up to two more endpoint IDs. The chart can stay the same size while both the work and the list of IDs grow. The reader handles these two problems differently.</p>
+<ol>
+    <li><strong>Too many probes.</strong> The budget is 12,288 seeks, including run enumeration. Before starting an endpoint pair the reader reserves room for two probes. If the pair or next run lookup would exceed the budget, it switches to the chronological metadata scan for the same endpoints. It also scans if stored timestamp bounds or the two endpoints disagree with the computed bucket.</li>
+    <li><strong>Too many endpoints.</strong> If the seek selector or the metadata scan would retain more than 4,096 distinct polls, the reader switches to a chronological read of the full range. It streams derived points into bucket accumulators, keeping native latest separately.</li>
+</ol>
+<p>An empty selection simply returns an empty series.</p>
+<p>The overflow path used to materialize every raw point before aggregating. I forced it with a separate 90-day, single-target fixture on macOS. One gauge every 30 seconds and one restart per hour gave 2,160 runs and 4,320 endpoints.</p>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">Materialized points</th><td>259,200</td><td>360</td></tr>
+        <tr><th scope="row">Sampled peak Go HeapAlloc</th><td>170.2 MiB</td><td>3.7 MiB</td></tr>
+    </tbody>
+    </table>
+</div>
+<figure>
+    <a href="/articles/img/sqlite-time-series-query-optimization/churn-heap.svg"><img src="/articles/img/sqlite-time-series-query-optimization/churn-heap.svg" width="760" height="385" alt="macOS fallback. Intermediate points fell from 259,200 to 360 and sampled peak Go HeapAlloc from 170.2 to 3.7 MiB." decoding="async"></a>
+</figure>
+<p>Both final charts had identical JSON hashes. This fixture began at midnight UTC and stopped one poll short of the ending boundary, filling exactly 360 six-hour buckets. The Linux window started and ended inside buckets, touching 361.</p>
+<p>This was one run per variant with Go heap usage sampled every 10 ms. Sampling can miss peaks and excludes memory outside the Go heap. The timers covered different amounts of aggregation work, so I draw no latency conclusion. Measuring process RSS and waiting writes under restart churn on constrained Linux remains follow-up work.</p>
+<p>Streaming bounds retained chart points. It still reads the history and occupies the connection. Explicit raw-history requests can still consume substantial memory. One separate macOS raw read returned 259,194 points and reached 321 MiB process RSS.</p>
+<h2>Paying for the index</h2>
+<p>Opening the six-month database for migration from schema v3 to v4 took 5.41 seconds, including 4.09 seconds of CPU time. Peak process RSS was 18.5 MiB. The file grew by 81.8 MiB, about 3.6%. Peak sampled extra filesystem usage reached <strong>158.8 MiB</strong>. Budget free space for the build as well as the final index.</p>
+<p>Older binaries reject v4. Keep a pre-upgrade backup for a downgrade. In a failure test, limiting SQLite's available pages forced index creation to fail. The transaction rolled back to v3 and reopening after removing the limit succeeded.</p>
+<p>Inserts and retention deletes now maintain another index. Three trials of 200 single-poll transactions with 14 samples each showed no detectable ingestion regression. Trial medians ranged from 2.73 to 3.06 ms before and 2.57 to 2.83 ms after. Retention took an extra 0.11 to 0.72 seconds of wall time and 0.04 to 0.06 seconds of CPU across three cutoffs. I tested each cutoff once, too little to estimate a typical penalty.</p>
+<h2>How often does the chart need an answer?</h2>
+<p>A dashboard can spend less time in SQLite simply by asking fewer questions. Current status, latest values and events still refresh every 30 seconds. The <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/docs/dashboard.md">dashboard</a> schedules history independently.</p>
+<div class="monitoring-table">
+    <table>
+    <thead>
+        <tr><th scope="col">Range</th><th scope="col">Historical refresh</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">1 hour</th><td>30 seconds</td></tr>
+        <tr><th scope="row">24 hours</th><td>30 seconds</td></tr>
+        <tr><th scope="row">7 days</th><td>60 seconds</td></tr>
+        <tr><th scope="row">30 days</th><td>120 seconds</td></tr>
+        <tr><th scope="row">90 days</th><td>300 seconds</td></tr>
+    </tbody>
+    </table>
+</div>
+<p>Changing the target or range requests fresh history immediately. The <a href="https://github.com/PVRLabs/statlite/blob/v0.11.0/internal/dashboard/static/dashboard.js">client</a> cancels superseded requests and checks request identity and the current selection before rendering. Periodic refresh pauses in hidden tabs and returning triggers a fresh load. The window keeps moving even when no new polls arrive.</p>
+<p>For one continuously visible 90-day view, the nominal schedule drops from 120 historical requests per hour to 12, a 90% reduction. That's arithmetic from the intervals, excluding user actions and initial loads. I didn't measure a browser session for an hour.</p>
+<h2>What to look for in another SQLite application</h2>
+<p>Start with the loop that consumes the rows. If it keeps only the first and last record in each group, ask whether ordered queries with <code>LIMIT 1</code> can do that selection in SQLite. Then check whether the index groups the rows the same way your code does. Try a group with no matches and inspect which predicates appear in the index search. A short result alone tells you little about the work required to produce it.</p>
+<p>Then test the assumptions behind that range. Remove a counter entirely. Restart the application every hour. Give the fast path a budget and check what the fallback allocates when it runs out. Finally, check how often the caller repeats the work. A six-hour chart bucket and a live status indicator rarely need the same refresh schedule.</p>
+<div class="article-cta">
+    <p><strong>Looking for lightweight application monitoring?</strong></p>
+    <p>StatLite provides application metrics, health monitoring, and 90 days of history with just ~15 MiB of idle RAM.</p>
+    <div class="article-actions">
+        <a href="/statlite/demo.html" class="btn btn-secondary">Explore the live dashboard demo &rarr;</a>
+    </div>
+</div>
+</div>
+<section class="article-comments" aria-labelledby="discussion-heading">
+    <h2 id="discussion-heading">Discussion</h2>
+    <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+    <script src="https://giscus.app/client.js"
+            data-repo="PVRLabs/experiments"
+            data-repo-id="R_kgDOT9zNzA"
+            data-category="Article Comments"
+            data-category-id="DIC_kwDOT9zNzM4DL41t"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+</section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script defer src="/article-highlighting.js"></script>
+<script src="/script.js?v=20261129"></script>
+<script src="/screenshot-gallery.js?v=20261005b"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

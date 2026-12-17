@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+<title id="title">Optimizing SQLite time-series queries on a 512 MiB VPS</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Orbitron:wght@700&amp;family=Sora:wght@700&amp;display=swap");
+.brand { font-family: Orbitron, sans-serif; font-weight: 700; }
+.headline { font-family: Sora, sans-serif; font-weight: 700; }
+.support { font-family: Inter, sans-serif; }
+</style>
+<defs><linearGradient id="background" x2="100%" y2="100%"><stop stop-color="#111b21"/><stop offset="1" stop-color="#080c10"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#background)"/>
+<text x="54" y="72" class="brand" font-size="26" fill="#f8fafc"><tspan fill="#2ecc71">PVR</tspan> Labs</text>
+<text x="54" y="136" class="support" font-size="18" font-weight="600" letter-spacing="2" fill="#93a5ad">SQLITE  /  PERFORMANCE</text>
+<text x="50" y="226" class="headline" font-size="62" fill="#f8fafc">Optimizing SQLite</text>
+<text x="50" y="300" class="headline" font-size="62" fill="#4ade80">time-series queries</text>
+<text x="54" y="366" class="support" font-size="28" fill="#cbd5e1">90 days of monitoring data.</text>
+<text x="54" y="408" class="support" font-size="28" fill="#cbd5e1">A 512 MiB Linux VM.</text>
+<path d="M54 463.5h284" stroke="#334155"/>
+<text x="54" y="526" class="support" font-size="44" font-weight="700" fill="#f8fafc">8.7&#215; faster</text>
+<text x="54" y="580" class="support" font-size="24" fill="#94a3b8">Same 361 points · No rollup tables</text>
+<g transform="translate(705 170)"><rect width="440" height="290" rx="10" fill="#101a20" stroke="#29363e"/><text x="30" y="50" class="support" font-size="19" fill="#93a5ad">90-DAY QUERY · WARM MEDIAN</text><text x="30" y="115" class="support" font-size="20" fill="#cbd5e1">Before</text><text x="405" y="115" text-anchor="end" class="support" font-size="22" font-weight="700" fill="#f8fafc">503.5 ms</text><rect x="30" y="130" width="330" height="25" rx="4" fill="#94a3b8"/><text x="30" y="205" class="support" font-size="20" fill="#4ade80">After</text><text x="405" y="205" text-anchor="end" class="support" font-size="22" font-weight="700" fill="#4ade80">58.1 ms</text><rect x="30" y="220" width="38" height="25" rx="4" fill="#4ade80"/></g>
+</svg>
