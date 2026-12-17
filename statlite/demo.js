@@ -239,7 +239,9 @@ function diskOptions() {
 }
 
 function selectedFixture() {
-  return state.fixtures[state.target] || state.fixtures.spring;
+  return state.fixtures[state.target] ??= window.STATLITE_DEMO.fixture(
+    window.STATLITE_DEMO_TARGETS[state.target], state.sessionNow
+  );
 }
 
 function updateURL() {
@@ -254,11 +256,11 @@ function updateURL() {
 
 function renderFixture() {
   const fixture = selectedFixture();
-  const targets = Object.entries(state.fixtures).map(([key, item]) => ({
-    metadata: Object.assign({ demo_key: key }, item.summary.selected_target),
-    status: item.summary.monitor,
-    latest: item.summary.latest
-  }));
+  const targets = Object.entries(window.STATLITE_DEMO_TARGETS).map(([key, config]) => {
+    const target = window.STATLITE_DEMO.targetInfo(config);
+    target.metadata.demo_key = key;
+    return target;
+  });
   const summary = Object.assign({}, fixture.summary, { targets });
   if (state.attentionTarget !== state.target) hideAttention();
   state.attentionTarget = state.target;
@@ -732,23 +734,19 @@ function formatBytes(value) {
 function initializeFromURL() {
   const params = new URLSearchParams(window.location.search);
   const target = params.get("target");
-  if (target && state.fixtures[target]) {
+  if (target && Object.hasOwn(window.STATLITE_DEMO_TARGETS, target)) {
     state.target = target;
   } else if (target) {
-    const match = Object.entries(state.fixtures).find(([, fixture]) => fixture.summary.selected_target.name === target);
+    const match = Object.entries(window.STATLITE_DEMO_TARGETS).find(([, config]) => config.name === target);
     if (match) state.target = match[0];
   }
   const range = params.get("range");
-  if (Object.hasOwn(state.fixtures[state.target].ranges, range)) state.range = range;
+  if (Object.hasOwn(selectedFixture().ranges, range)) state.range = range;
   renderRangeSelection();
 }
 
 function initDashboard() {
   state.sessionNow = new Date();
-  state.fixtures = Object.fromEntries(Object.entries(window.STATLITE_DEMO_TARGETS).map(([key, config]) => [
-    key,
-    window.STATLITE_DEMO.fixture(config, state.sessionNow)
-  ]));
   attachInteractions();
   initializeFromURL();
   buildCharts();

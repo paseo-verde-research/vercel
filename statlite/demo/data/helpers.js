@@ -33,7 +33,7 @@
   // Each successful poll has the same gauges for its target. Only latency can be null.
   function bucketSeries(start, width, host) {
     const points = [];
-    let bucket;
+    let nextBoundary = start;
     let point;
     let samples = 0;
     let weightedLatency = 0;
@@ -60,12 +60,13 @@
     }
 
     return {
+      start,
       add(time, metrics) {
-        if (time < start) return;
-        const aligned = Math.max(start, Math.floor(time / width) * width);
-        if (bucket !== aligned) {
+        if (time >= nextBoundary) {
           flush();
-          bucket = aligned;
+          const aligned = Math.floor(time / width) * width;
+          nextBoundary = aligned + width;
+          const bucket = Math.max(start, aligned);
           point = { timestamp: new Date(bucket).toISOString(), ...metrics };
         } else {
           point.requests += metrics.requests;
@@ -123,7 +124,8 @@
       .filter(([, settings]) => settings.bucket)
       .map(([range, { duration, bucket }]) =>
         [range, bucketSeries(end - duration, bucket, config.host)]));
-    const buckets = Object.values(rollups);
+    // Visit the longest range first so we can skip all shorter ranges together.
+    const buckets = Object.values(rollups).sort((a, b) => a.start - b.start);
     const metrics = {};
     const localTime = new Date(start);
     let load = 0;
@@ -200,7 +202,10 @@
         metrics.host_disk_total_bytes = 80 * GIB;
         metrics.host_disk_usage = metrics.host_disk_used_bytes / metrics.host_disk_total_bytes;
       }
-      for (const bucket of buckets) bucket.add(time, metrics);
+      for (const bucket of buckets) {
+        if (time < bucket.start) break;
+        bucket.add(time, metrics);
+      }
 
       if (age === 0) restart = new Date(time).toISOString();
       if (time >= nativeStart) {
@@ -255,7 +260,17 @@
     return isInRange(summary.latest_restart, range, sessionNow) ? summary.latest_restart : null;
   }
 
+  // The selector and footer only need current health, independent of history.
+  function targetInfo({ name, type, endpoint }) {
+    return {
+      metadata: { name, type, endpoint },
+      status: { consecutive_poll_failures: 0, last_poll_error_summary: "" },
+      latest: { status: "ok", result: { health_status: "UP" } }
+    };
+  }
+
   function fixture(config, now) {
+    const target = targetInfo(config);
     const { nativePoints, rollups, processStart, restart, attention } = timeline(config, now);
     const last = nativePoints.at(-1);
     const ranges = Object.fromEntries(Object.keys(RANGES).map((range) =>
@@ -264,20 +279,19 @@
     const { timestamp, ...metrics } = last;
     const latest = {
       timestamp,
-      status: "ok",
+      status: target.latest.status,
       result: {
         ...metrics,
-        health_status: "UP",
+        ...target.latest.result,
         db_health_status: "UP",
         process_start_time: new Date(processStart).toISOString()
       }
     };
-    const metadata = { name: config.name, type: config.type, endpoint: config.endpoint };
+    const metadata = target.metadata;
     const monitor = {
       last_successful_poll_at: timestamp,
       last_poll_at: timestamp,
-      consecutive_poll_failures: 0,
-      last_poll_error_summary: ""
+      ...target.status
     };
     return {
       summary: {
@@ -301,6 +315,6 @@
     };
   }
 
-  window.STATLITE_DEMO = { eventsInRange, fixture, restartInRange };
+  window.STATLITE_DEMO = { eventsInRange, fixture, restartInRange, targetInfo };
   window.STATLITE_DEMO_TARGETS = {};
 }());
