@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="PVR Labs">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="article:published_time" content="2026-12-14T00:00:00-08:00">
-    <meta property="article:modified_time" content="2026-12-15T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-16T00:00:00-08:00">
     <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -60,7 +60,7 @@
             .experiment-links { flex-direction: column; }
         }
     </style>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?", "datePublished": "2026-12-14T00:00:00-08:00", "dateModified": "2026-12-15T00:00:00-08:00", "description": "Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?", "datePublished": "2026-12-14T00:00:00-08:00", "dateModified": "2026-12-16T00:00:00-08:00", "description": "Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/rust-comparison-512mib-og.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
 </head>
 <body>
 <header id="header">
@@ -97,7 +97,7 @@
 <p>The suite reset the database and started a fresh application for each run. All four stacks ran sequentially in each of two rounds. After readiness, stabilization, idle, light load and warmup, each run sustained 100 requests per second for 185 seconds. All eight runs completed all 18,500 scheduled requests in that window with zero errors, timeouts or unsent requests.</p>
 <h3>Framework and library versions</h3>
 <ul>
-<li><strong><a href="https://github.com/avaje/avaje-jex">Jex</a>:</strong> Avaje Jex 3.6, <a href="https://github.com/PVRLabs/coilbase">CoilBase 0.1.0-preview5</a>, Jdbi 3.55.0, HikariCP 7.0.2 and PostgreSQL JDBC 42.7.8.</li>
+<li><strong><a href="https://github.com/avaje/avaje-jex">Jex</a>:</strong> Avaje Jex 3.6, <a href="/coilbase/">CoilBase</a> 0.1.0-preview5, Jdbi 3.55.0, HikariCP 7.0.2 and PostgreSQL JDBC 42.7.8.</li>
 <li><strong><a href="https://github.com/spring-projects/spring-boot">Spring Boot</a>:</strong> Spring Boot 4.1.1, Spring JDBC 7.0.9, Tomcat 11.0.24, HikariCP 7.0.2 and PostgreSQL JDBC 42.7.13.</li>
 <li><strong><a href="https://go.dev/">Go</a>:</strong> Go 1.27.4 with the standard library's net/http and pgx/pgxpool 5.7.6.</li>
 <li><strong><a href="https://www.rust-lang.org/">Rust</a>:</strong> Rust 1.100.1, Axum 0.8.9, Tokio 1.54.1, SQLx 0.8.6 and Serde 1.0.230.</li>
@@ -129,11 +129,21 @@
 <a href="/java-performance/experiments/img/rust-comparison-512mib.svg"><img src="/java-performance/experiments/img/rust-comparison-512mib.svg" width="1200" height="760" loading="lazy" decoding="async" alt="Grouped bars compare readiness, peak application RSS, sustained p99 latency and minimum guest available memory for all four stacks in both rounds."></a>
 <figcaption>The published benchmark chart shows each run separately. Select the chart to open it at full size.</figcaption>
 </figure>
+<aside class="article-cta" aria-label="Monitoring memory budget">
+<p>Average minimum available memory was about 312 MiB for both Rust and Go and about 104 MiB for Spring Boot. Any monitor on the same VM draws from that headroom. I built <a href="/statlite/">StatLite</a> to chart HTTP request rates, errors, and latency without running a separate Prometheus server and Grafana. It uses about 15 MiB of RAM at idle in my measurements.</p>
+<div class="article-actions">
+    <a href="/statlite/demo.html" class="btn btn-primary">Try the StatLite dashboard demo</a>
+</div>
+</aside>
 <h2>What stood out</h2>
 <p>Rust reached readiness in 0.38 seconds on average, followed by Go at 0.47 seconds, Jex at 4.37 seconds and Spring Boot at 10.25 seconds. Rust's sampled peak application RSS averaged 6.21 MiB, about 61% lower than Go's 15.87 MiB and 97% lower than Spring Boot's 226.93 MiB.</p>
 <p>Rust and Go were closer on the other measures. Rust averaged 7.09 ms p99 versus 7.44 ms for Go. Guest CPU non-idle averaged 31.31% for Rust and 31.78% for Go, a difference of about half a percentage point. The average of the sampled guest memory minima was 312.98 MiB for Rust and 311.22 MiB for Go, despite the nearly 10 MiB gap in application RSS.</p>
 <p>These runs measure resource efficiency and latency at a fixed 100 RPS. Maximum throughput would require a separate test with increasing load.</p>
 <p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/468699a7c7b22fe11d6296c39ada017f83ee84aa/framework-benchmarks/evidence/rust-comparison">Curated evidence</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-rust">Benchmark source</a></p>
+<h2>Related resources</h2>
+<ul>
+<li><a href="/java-performance/experiments/framework-benchmarks-v3.html">Seven-stack benchmark on the same 512 MiB budget</a></li>
+</ul>
 </div>
 </article></main>
 <footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>

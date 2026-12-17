@@ -14,6 +14,7 @@
     <meta property="og:description" content="Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.">
     <meta property="og:site_name" content="PVR Labs">
     <meta property="article:published_time" content="2026-12-04T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-16T00:00:00-08:00">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg">
     <meta property="og:image:type" content="image/svg+xml">
@@ -59,7 +60,7 @@
             .experiment-links { flex-direction: column; }
         }
     </style>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Go and Java on a 512 MiB VM at 100 RPS", "description": "Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.", "datePublished": "2026-12-04T00:00:00-08:00", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Go and Java on a 512 MiB VM at 100 RPS", "description": "Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.", "datePublished": "2026-12-04T00:00:00-08:00", "dateModified": "2026-12-16T00:00:00-08:00", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
 </head>
 <body>
 <header id="header"><nav class="navbar"><div class="container">
@@ -103,10 +104,22 @@
 <img src="/java-performance/experiments/img/go-comparison-512mib.svg" width="1200" height="760" loading="lazy" decoding="async" alt="Grouped bars compare readiness, peak app RSS, sustained p99 and guest memory headroom in both rounds.">
 <figcaption>Both rounds on the same 512 MiB VM. The chart shows each run separately.</figcaption>
 </figure>
+<aside class="article-cta" aria-label="Monitoring memory budget">
+<p>Average minimum available memory was about 310 MiB for Go and 106 MiB for Spring Boot. That gap matters when the monitor shares the VM. I built <a href="/statlite/">StatLite</a> to chart HTTP request rates, errors, and latency without running a separate Prometheus server and Grafana. It uses about 15 MiB of RAM at idle in my measurements.</p>
+<div class="article-actions">
+    <a href="/statlite/demo.html" class="btn btn-primary">Try the StatLite dashboard demo</a>
+</div>
+</aside>
 <h2>What stood out</h2>
 <p>Go reached readiness in 0.47 seconds on average and peaked at 16.04 MiB of app RSS, compared with 4.93–11.12 seconds and 154.00–228.93 MiB for the Java stacks. The latency and CPU differences were smaller. Go averaged 7.49 ms p99 versus 8.87–9.93 ms for Java. The guest spent about one-third of the sustained window outside CPU idle across all four stacks.</p>
+<p>Among the Java stacks, Jex with <a href="/coilbase/">CoilBase</a> had the lowest mean peak application RSS at 154.00 MiB. Quarkus also used CoilBase and peaked at 201.46 MiB on average, so the choice of HTTP stack and the rest of the setup matters even with the same SQL toolkit.</p>
 <p>This fixed-load comparison measures how the application stacks behaved at 100 RPS. It does not measure maximum throughput. The results cover two rounds with Go fourth in both.</p>
-<p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Curated evidence</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go">Benchmark source</a><a href="https://github.com/PVRLabs/coilbase">CoilBase on GitHub</a></p>
+<p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Curated evidence</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go">Benchmark source</a></p>
+<h2>Related resources</h2>
+<ul>
+<li><a href="/java-performance/experiments/rust-comparison-512mib.html">Follow-up comparison with Rust, Go and Java</a></li>
+<li><a href="/java-performance/experiments/framework-benchmarks-v3.html">Seven-stack benchmark at 100 RPS</a></li>
+</ul>
 </div>
 </article></main>
 <footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
