@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Code Reviews with Claude, Gemini and ChatGPT | AI Badger</title>
+<meta name="description" content="Use free AI web chats for independent code reviews. AI Badger prepares Git changes and repository context locally in VS Code or the CLI, without provider API keys.">
+<link rel="canonical" href="https://pvrlabs.xyz/aibadger/free-ai-code-reviews/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pvrlabs.xyz/aibadger/free-ai-code-reviews/">
+<meta property="og:title" content="Free AI Code Reviews with Claude, Gemini and ChatGPT | AI Badger">
+<meta property="og:description" content="Use free AI web chats for independent code reviews. AI Badger prepares Git changes and repository context locally in VS Code or the CLI, without provider API keys.">
+<meta property="og:image" content="https://pvrlabs.xyz/img/aibadger_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI Code Reviews with Claude, Gemini and ChatGPT | AI Badger">
+<meta name="twitter:description" content="Use free AI web chats for independent code reviews. AI Badger prepares Git changes and repository context locally in VS Code or the CLI, without provider API keys.">
+<meta name="twitter:image" content="https://pvrlabs.xyz/img/aibadger_hero.jpg">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://pvrlabs.xyz/aibadger/free-ai-code-reviews/",
+    "name": "Free AI Code Reviews with Claude, Gemini and ChatGPT | AI Badger",
+    "description": "Use free AI web chats for independent code reviews. AI Badger prepares Git changes and repository context locally in VS Code or the CLI, without provider API keys.",
+    "about": {"@type": "SoftwareApplication", "name": "AI Badger", "url": "https://pvrlabs.xyz/aibadger/"}
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aibadger/style.css">
+<link rel="stylesheet" href="/aibadger/free-ai-code-reviews/style.css">
+</head>
+<body>
+<header id="header">
+    <nav class="navbar">
+        <div class="container">
+            <div class="header-left">
+                <a href="/aibadger/" class="product-logo">
+                    AI <span class="highlight">Badger</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/aibadger/" class="nav-link">Home</a></li>
+                <li><a href="/aibadger/install.html" class="nav-link">Install AI Badger</a></li>
+                <li><a href="/aibadger/demo.html" class="nav-link">Demo</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="https://github.com/PVRLabs/aibadger" class="nav-link">GitHub</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+<section class="intro">
+    <h1>Free AI code reviews with AI Badger</h1>
+    <p class="lead">Review your code changes with free AI web chats. Keep your coding allowance for coding.</p>
+    <p>AI Badger turns your Git changes and relevant repository context into a focused review request. Submit it to Claude, Gemini, ChatGPT or another AI chat for an independent review.</p>
+    <p>No provider API keys, no repository integration, and no additional API charges when using available free chat allowances.</p>
+    <div class="actions">
+    <a class="btn btn-install" href="https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger">Install VS Code Extension</a>
+    <a class="btn btn-demo" href="/aibadger/demo.html">Try AI Badger Demo</a>
+    <a href="/aibadger/install.html#cli">Install the CLI</a>
+</div>
+</section>
+<section>
+    <h2>Separate coding from reviewing</h2>
+    <p>Get a second opinion from a different model without assembling diffs and related files by hand. You can try reasoning models across providers and reserve your coding agent’s allowance for the fixes you choose.</p>
+    <p>On Plus, Pro and Business, a reasoning review in ChatGPT can draw on the same allowance as Codex. Choose another provider to keep usage separate.</p>
+    <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">How shared ChatGPT and Codex usage limits work<span aria-hidden="true">&nbsp;↗</span></a>
+    <p>Running out of coding-agent usage? Learn how to <a href="/articles/coding-agent-session-handoff.html">continue a Codex or Claude Code session in another AI chat</a>.</p>
+</section>
+<section>
+    <h2>From VS Code to an independent review</h2>
+    <div class="steps">
+        <div class="choose-card">
+            <p class="choose-kicker">Step 1</p>
+            <h3>Select your changes</h3>
+            <p>Open Source Control in a local VS Code desktop window. Choose changed files, one repository or the entire workspace.</p>
+        </div>
+        <div class="choose-card">
+            <p class="choose-kicker">Step 2</p>
+            <h3>Copy or save the review request</h3>
+            <p>AI Badger prepares the request locally. For workspace changes, use Copy or the download icon beside it to save <code>badger-prompt.txt</code> to Downloads. Each save replaces the previous file.</p>
+        </div>
+        <div class="choose-card">
+            <p class="choose-kicker">Step 3</p>
+            <h3>Submit it to an AI chat</h3>
+            <p>Start a fresh conversation. Paste the request or attach the saved file if the chat limits pasted text. Select a reasoning model when available and send the request.</p>
+        </div>
+    </div>
+    <p>Check each finding against the diff. Pass confirmed issues and relevant tests back to your coding agent.</p>
+    <p>For an AI code review in VS Code that includes repository structure and related source files, install the local CLI and choose <strong>AI Badger: Deep Review</strong>.</p>
+    <p>For a detailed walkthrough of standard reviews, supplemental file context and Deep Review, see <a href="/articles/reviewing-ai-generated-code-vscode-aibadger.html">Reviewing agent-generated code with an independent second model in VS Code</a>.</p>
+</section>
+<section>
+    <h2 id="chat-comparison">Which free AI chats can you use?</h2>
+    <p>AI Badger observations from <time datetime="2026-12-17">December 17, 2026</time>. Model access and usage limits vary by plan, region and request size.</p>
+    <div class="comparison" role="region" aria-labelledby="chat-comparison" tabindex="0">
+        <table aria-labelledby="chat-comparison">
+            <thead>
+                <tr>
+                    <th scope="col">AI web chat</th>
+                    <th scope="col">Review experience</th>
+                    <th scope="col">Recommended input</th>
+                    <th scope="col">What to watch for</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Claude</th>
+                    <td>Several pasted reviews worked in testing.</td>
+                    <td>Paste</td>
+                    <td>Long chats can use more of the allowance.</td>
+                </tr>
+                <tr>
+                    <th scope="row">Gemini</th>
+                    <td>A mid-sized review worked as an attachment.</td>
+                    <td>Attach</td>
+                    <td>The paste box cut off large requests in testing.</td>
+                </tr>
+                <tr>
+                    <th scope="row">Microsoft Copilot</th>
+                    <td>One pasted review worked in consumer chat.</td>
+                    <td>Paste</td>
+                    <td>Microsoft also documents uploads. Free capacity varies.</td>
+                </tr>
+                <tr>
+                    <th scope="row">ChatGPT</th>
+                    <td>OpenAI documents Think on Free. Full review capacity is unverified.</td>
+                    <td>Paste or attach</td>
+                    <td>Uploads have a separate limit.</td>
+                </tr>
+                <tr>
+                    <th scope="row">Grok</th>
+                    <td>Direct pasting worked in testing.</td>
+                    <td>Paste</td>
+                    <td>A substantial review can use much of the free allowance.</td>
+                </tr>
+                <tr>
+                    <th scope="row">AWS Quick</th>
+                    <td>AI Badger tested reviews during the Plus trial.</td>
+                    <td>Attach</td>
+                    <td>Large pastes hit a limit. Ongoing Free capacity is untested.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <a href="https://github.com/PVRLabs/aibadger/blob/main/docs/free-web-chat-ai-reviews.md">Compare context limits, paid upgrades and sources on GitHub<span aria-hidden="true">&nbsp;↗</span></a>
+</section>
+<section>
+    <h2>Get more from free AI chats</h2>
+    <ul>
+        <li>Start each independent review in a fresh chat with reasoning enabled when available. Keep follow-up context in that same conversation.</li>
+        <li>If the input box rejects or truncates text, attach the file. This bypasses the paste restriction. The model’s context limit still applies.</li>
+        <li>Near that limit, select a smaller set of related changes. If you run out of usage, try another provider or wait for the allowance to reset.</li>
+    </ul>
+</section>
+<section>
+    <h2>Your code stays under your control</h2>
+    <p>AI Badger prepares context locally and never sends repository content to AI providers automatically. You choose which files and changes to share and who receives them. Inspect the request before sending it and check your organization’s sharing policies.</p>
+    <a href="https://github.com/PVRLabs/aibadger/blob/main/docs/privacy.md">Read AI Badger’s privacy and safety guide<span aria-hidden="true">&nbsp;↗</span></a>
+</section>
+<section class="intro">
+    <h2>Try your next code review in a free AI chat</h2>
+    <p>Prepare your review context with AI Badger, choose your reviewer, and bring the findings back to your coding workflow.</p>
+    <div class="actions">
+    <a class="btn btn-install" href="https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger">Install VS Code Extension</a>
+    <a class="btn btn-demo" href="/aibadger/demo.html">Try AI Badger Demo</a>
+    <a href="/aibadger/install.html#cli">Install the CLI</a>
+</div>
+    <div class="actions">
+        <a href="https://github.com/PVRLabs/aibadger">AI Badger on GitHub<span aria-hidden="true">&nbsp;↗</span></a>
+        <a href="https://github.com/PVRLabs/aibadger/blob/main/docs/free-web-chat-ai-reviews.md">Detailed free AI web chat guide<span aria-hidden="true">&nbsp;↗</span></a>
+    </div>
+</section>
+</main>
+<footer id="footer">
+    <div class="container">
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
+    </div>
+</footer>
+
+<script src="/script.js?v=20261129"></script>
+<!-- Default Statcounter code for PVR Labs
+https://pvrlabs.xyz/ -->
+<script>
+    var sc_project = 13137699;
+    var sc_invisible = 1;
+    var sc_security = "28f9c550";
+</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript>
+    <div class="statcounter"><a title="Web Analytics"
+                                href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img
+            class="statcounter"
+            src="https://c.statcounter.com/13137699/0/28f9c550/1/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade"></a></div>
+</noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>

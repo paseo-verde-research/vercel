@@ -14,6 +14,7 @@
     <meta property="og:site_name" content="PVR Labs">
     <meta property="og:description" content="Review agent-generated code in VS Code using an independent second model, from complete Git changes to focused, repository-aware follow-up context.">
     <meta property="article:published_time" content="2026-08-14">
+    <meta property="article:modified_time" content="2026-12-17T00:00:00-08:00">
     <meta property="og:image" content="https://pvrlabs.xyz/articles/img/reviewing-ai-generated-code-vscode-aibadger/cover.webp">
     <meta property="og:image:type" content="image/webp">
     <meta property="og:image:width" content="1536">
@@ -51,6 +52,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "datePublished": "2026-08-14",
+      "dateModified": "2026-12-17",
       "image": "https://pvrlabs.xyz/articles/img/reviewing-ai-generated-code-vscode-aibadger/cover.webp"
     }
     </script>
@@ -68,7 +70,7 @@
         <a href="/aibadger/" class="article-product-nav__link article-product-nav__link--product">AI Badger</a>
     </nav>
     <h1>Reviewing agent-generated code with an independent second model in VS Code</h1>
-    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> · August 14, 2026</div>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> · August 14, 2026 · Updated December 17, 2026</div>
     <img class="article-cover" src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/cover.webp" width="1536" height="1024" loading="eager" decoding="async" alt="Review AI Code Before You Commit with AI Badger and VS Code">
 
     <div class="article-body">
@@ -77,24 +79,27 @@
         <p>At that point, my job is different.</p>
         <p>I am not primarily writing the code. I am reviewing what changed.</p>
         <p>That means I spend a lot of time in VS Code's <strong>Source Control</strong> view, looking through diffs, making small edits, and deciding whether a change is actually ready.</p>
-        <p>AI Badger adds a simple workflow on top of that: take the changes already visible in Git, package them into a useful review request, and copy that request into the AI chat of your choice.</p>
-        <p><strong>No provider integration is required. Nothing is uploaded automatically. You decide what gets copied and where you paste it.</strong> <em>(<a href="https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger" target="_blank" rel="noopener noreferrer">View the VS Code extension</a>)</em></p>
+        <p>AI Badger adds a simple workflow on top of that: take the changes already visible in Git, package them into a useful review request, and bring that request to the AI chat of your choice.</p>
+        <p><strong>No provider integration is required. Nothing is uploaded automatically. You decide what to share and where to send it.</strong> <em>(<a href="https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger" target="_blank" rel="noopener noreferrer">View the VS Code extension</a>)</em></p>
 
         <h2>Start with the whole change</h2>
         <p>For agent-generated work, I normally want to review the <strong>entire change</strong>, not individual files.</p>
         <p>If an agent changed eight files, I do not necessarily know in advance which one contains the important bug. Selecting a subset before the review would defeat part of the purpose.</p>
-        <ol><li>Let the coding agent finish the task.</li><li>Open the repository in VS Code.</li><li>Go to <strong>Source Control</strong>.</li><li>Run <strong>AI Badger: Copy All Changes for Review</strong>.</li><li>Paste the result into ChatGPT, Claude, Grok, or another AI chat.</li><li>Compare the findings against the actual diff in VS Code.</li></ol>
+        <ol><li>Let the coding agent finish the task.</li><li>Open the repository in VS Code.</li><li>Go to <strong>Source Control</strong>.</li><li>Run <strong>AI Badger: Copy All Changes for Review</strong> or, in a local VS Code desktop window, <strong>AI Badger: Save All Changes for Review</strong>.</li><li>Paste the request or attach <code>badger-prompt.txt</code> from Downloads to a fresh AI chat.</li><li>Compare the findings against the actual diff in VS Code.</li></ol>
         <figure><img src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/01-copy-all-changes-for-review.webp" loading="lazy" decoding="async" alt="VS Code Source Control with AI Badger Copy All Changes for Review highlighted"><figcaption>Review: Copy All Changes for Review.</figcaption></figure>
         <p>The review request contains the repository's current Git changes, including staged and unstaged modifications, additions, deletions, renames, and untracked changes where applicable.</p>
+        <p>Saving helps when the chat cuts off a long paste. Each save replaces the previous file in Downloads. The model’s context limit still applies.</p>
         <p>For modified text files, AI Badger can also include bounded full-file context when useful. Files that cannot be included in full remain represented by the diff, with explicit status information rather than silently disappearing.</p>
         <p>Binary contents are not copied.</p>
         <p>Most importantly, this workflow runs entirely inside the VS Code extension. <strong>You do not need the Badger CLI for a normal review.</strong></p>
+
+        <p>Want to preserve your coding-agent allowance? See how to <a href="/aibadger/free-ai-code-reviews/">use free AI web chats for independent code reviews</a>.</p>
 
         <h2>Why not just copy the Git diff?</h2>
         <p>You can. For a small change, manually copying a diff into an AI chat may be enough.</p>
         <p>The friction starts when this becomes a regular workflow. You need to make sure the complete change is represented, preserve understandable file paths, provide enough surrounding context, handle larger changes, and give the model clear instructions about what kind of review you want.</p>
         <p>AI Badger turns that into one action from the place where I am already looking at the change.</p>
-        <p>The result is still just text on the clipboard. There is no hidden AI service behind the extension and no API key to configure.</p>
+        <p>Either way, the request is plain text. There is no hidden AI service behind the extension and no API key to configure.</p>
         <p>VS Code remains my review environment. The AI chat remains where I discuss the review.</p>
 
         <h2>Review the findings against the code, not only the diff</h2>
@@ -131,7 +136,7 @@
         <p>Deep Review is optional, but it is where I reach for a stronger reasoning model. By giving the reviewer a way to request additional repository context beyond the initial review package, it can investigate issues that the supplied changes and file context alone may not resolve.</p>
         <p>Deep Review starts from the same Source Control view, but it uses the local AI Badger CLI to prepare a repository-aware review.</p>
         <figure><img src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/03-deep-review-panel.webp" loading="lazy" decoding="async" alt="AI Badger Deep Review panel in VS Code with Source Control visible"><figcaption>Deep Review: optional review guidance and Copy Review Prompt.</figcaption></figure>
-        <p>The guidance is optional. I can add something specific I want the reviewer to focus on, or simply copy the generated review prompt.</p>
+        <p>After adding any guidance, I choose <strong>Copy Review Prompt</strong> to paste the request or <strong>Save to Downloads</strong> to attach it as a file.</p>
         <p>Unlike <strong>Copy All Changes for Review</strong>, Deep Review uses the Badger CLI to inspect the repository and add topology-aware context around the change.</p>
         <p>That means Deep Review requires Badger to be installed locally.</p>
         <pre data-lang="bash"><code>brew install pvrlabs/tap/badger
@@ -142,7 +147,7 @@ badger --version</code></pre>
         <h2>The important part: let the reviewer ask for evidence</h2>
         <p>The main advantage of Deep Review is not simply that it can create a larger initial prompt.</p>
         <p>It is that the review can become <strong>iterative</strong>.</p>
-        <p>The second copy-and-paste step is not always needed. If the reviewer has enough context, it can return its findings immediately. I continue the review in VS Code only when the reviewer asks for additional evidence.</p>
+        <p>A second round is not always needed. If the reviewer has enough context, it can return its findings immediately. I continue the review in VS Code only when the reviewer asks for additional evidence.</p>
         <p>In the example shown here, the initial Deep Review prompt was pasted into the AI chat. Instead of immediately returning final findings, the reviewer asked to inspect one additional file:</p>
         <pre data-lang="request"><code>FILE:internal/defaults/constants.go</code></pre>
         <figure><img src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/04-deep-review-selector-request.webp" loading="lazy" decoding="async" alt="AI reviewer requesting one additional repository file"><figcaption>Deep Review: the AI requests a FILE selector instead of guessing without enough context.</figcaption></figure>
@@ -151,7 +156,7 @@ badger --version</code></pre>
         <figure><img src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/05-deep-review-continue-review.webp" loading="lazy" decoding="async" alt="Deep Review panel with a requested FILE selector ready for Continue Review"><figcaption>Deep Review: paste the selector response and choose Continue Review.</figcaption></figure>
         <p>VS Code passes the request to the local Badger CLI, which retrieves the supplemental repository context. The original diff does not need to be sent again.</p>
         <figure><img src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/06-deep-review-context-copied.webp" loading="lazy" decoding="async" alt="VS Code confirming that additional review context was copied"><figcaption>Deep Review: additional review context is copied for the same AI conversation.</figcaption></figure>
-        <p>I then paste that additional context into the same conversation. The reviewer now has the evidence it asked for and can complete the review.</p>
+        <p>I then paste that additional context into the same conversation. With <strong>Save to Downloads</strong>, I can attach the updated file there instead. The reviewer now has the evidence it asked for and can complete the review.</p>
         <figure><img src="/articles/img/reviewing-ai-generated-code-vscode-aibadger/07-deep-review-final-findings.webp" loading="lazy" decoding="async" alt="Final AI review after receiving the requested supplemental context"><figcaption>Deep Review: the reviewer completes the review after receiving the requested file context.</figcaption></figure>
         <p>In this particular example, the normal review already found a concrete issue. Deep Review then went further: it requested an unchanged file, inspected the additional context, and returned a more complete set of findings.</p>
         <p>That does not mean Deep Review will always find more bugs.</p>
@@ -195,7 +200,7 @@ Go repository-aware when the review requires it</code></pre>
     <div class="badger-pitch">
         <div class="pitch-group">
             <h3>One-click review in VS Code</h3>
-            <p>Copy Git changes or selected files into any AI chat. No CLI required.</p>
+            <p>Copy or save Git-change review requests. Copy selected files from Explorer. No CLI required.</p>
             <div class="article-actions">
                 <a href="https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger" class="btn btn-primary vscode-cta" target="_blank" rel="noopener noreferrer">Install VS Code extension →</a>
                 <a href="/aibadger/vscode-demo.html" class="btn btn-secondary">See the VS Code demo →</a>

@@ -771,12 +771,12 @@ h1, h2, h3, h4 {
     height: 24px;
 }
 
-/* --- GitHub Star CTA --- */
-.star-section {
+/* --- Review and GitHub callouts --- */
+.callout-section {
     padding: 18px 0 14px;
 }
 
-.star-cta {
+.callout {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -787,17 +787,28 @@ h1, h2, h3, h4 {
     background: rgba(46, 204, 113, 0.04);
 }
 
-.star-cta p {
+.callout p {
     color: var(--text-secondary);
     font-size: 0.9rem;
     line-height: 1.45;
 }
 
-.star-cta strong {
+.review-copy {
+    display: grid;
+    gap: 10px;
+    text-align: left;
+}
+
+.review-copy h2 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    text-wrap: balance;
+}
+
+.callout strong {
     color: var(--text-primary);
 }
 
-.star-cta .btn {
+.callout .btn {
     flex: 0 0 auto;
 }
 
@@ -860,7 +871,7 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
     .skills-mention,
     .skills-install-mention,
-    .star-cta {
+    .callout {
         flex-direction: column;
         text-align: center;
     }
