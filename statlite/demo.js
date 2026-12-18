@@ -528,6 +528,11 @@ function renderTargetContext(targets, selected) {
 }
 
 function renderSeries(series) {
+  const bucketIntervals = { "24h": "5 min", "7d": "30 min", "30d": "2h", "90d": "6h" };
+  const interval = bucketIntervals[state.range];
+  setText("requests-tooltip", interval
+    ? "HTTP request count (" + interval + " nominal interval)."
+    : "HTTP request count since previous poll (30s simulated interval).");
   const points = series.points || [];
   const timestamps = points.map((point) => Date.parse(point.timestamp));
   updateChart(state.charts.requests, timestamps, [points.map((point) => point.requests)]);
