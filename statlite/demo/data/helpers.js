@@ -209,7 +209,7 @@
 
       if (age === 0) restart = new Date(time).toISOString();
       if (time >= nativeStart) {
-        nativePoints.push({ timestamp: new Date(time).toISOString(), ...metrics });
+        nativePoints.push({ request_start_ms: time - POLL, error_start_ms: time - POLL, timestamp: new Date(time).toISOString(), ...metrics });
       }
     }
     const attention = inWindowAttention();
@@ -233,9 +233,12 @@
     }
   }
 
-  function series(points, last) {
+  function series(points, last, range) {
+    const bucket = RANGES[range].bucket;
     return {
       points,
+      bucket_ms: bucket,
+      end: last.timestamp,
       current_host_disk: last.host_disk_usage == null ? null : {
         used_bytes: last.host_disk_used_bytes,
         total_bytes: last.host_disk_total_bytes,
@@ -274,9 +277,9 @@
     const { nativePoints, rollups, processStart, restart, attention } = timeline(config, now);
     const last = nativePoints.at(-1);
     const ranges = Object.fromEntries(Object.keys(RANGES).map((range) =>
-      [range, series(rollups[range]?.finish() ?? nativePoints, last)]
+      [range, series(rollups[range]?.finish() ?? nativePoints, last, range)]
     ));
-    const { timestamp, ...metrics } = last;
+    const { timestamp, request_start_ms, error_start_ms, ...metrics } = last;
     const latest = {
       timestamp,
       status: target.latest.status,

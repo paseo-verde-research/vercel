@@ -95,7 +95,7 @@ function buildCharts() {
   state.charts.requests = new Chart(document.getElementById("requests-chart"), {
     type: "line",
     data: { labels: [], datasets: [{ label: "Requests", unit: "requests", data: [], borderColor: palette.requests, backgroundColor: "rgba(96, 165, 250, 0.12)", ...lineStyle, tension: 0.25, spanGaps: false }] },
-    options: chartOptions()
+    options: chartOptions("request_start_ms")
   });
   state.charts.errors = new Chart(document.getElementById("errors-chart"), {
     type: "line",
@@ -104,7 +104,7 @@ function buildCharts() {
       { label: "4xx", unit: "responses", data: [], borderColor: palette.http4xx, ...lineStyle, tension: 0.25, spanGaps: false },
       { label: "5xx", unit: "responses", data: [], borderColor: palette.http5xx, ...lineStyle, tension: 0.25, spanGaps: false }
     ] },
-    options: chartOptions()
+    options: chartOptions("error_start_ms")
   });
   state.charts.latency = new Chart(document.getElementById("latency-chart"), {
     type: "line",
@@ -180,7 +180,7 @@ function localTimeTicks(min, max) {
   return ticks;
 }
 
-function chartOptions() {
+function chartOptions(intervalField) {
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -189,7 +189,7 @@ function chartOptions() {
     plugins: {
       legend: { display: true, labels: { boxWidth: 32, boxHeight: 8, usePointStyle: true, pointStyle: "line", color: palette.text } },
       tooltip: { callbacks: {
-        title: ([item]) => formatDateTime(item?.parsed.x),
+        title: intervalField ? ([item] = []) => intervalTitle(item?.chart?.$series, item?.dataIndex, intervalField) : ([item]) => formatDateTime(item?.parsed.x),
         label: (ctx) => ctx.dataset.label + ": " + formatValue(ctx.parsed.y, ctx.dataset.unit)
       } }
     },
@@ -201,7 +201,7 @@ function chartOptions() {
 }
 
 function latencyOptions() {
-  const options = chartOptions();
+  const options = chartOptions("request_start_ms");
   options.scales = {
     x: timeAxis(),
     y: { beginAtZero: true, title: { display: true, text: "ms", color: palette.ticks }, ticks: { color: palette.ticks }, grid: { color: palette.grid } }
@@ -527,7 +527,44 @@ function renderTargetContext(targets, selected) {
   });
 }
 
+function intervalTitle(series, index, field) {
+  const point = series?.points?.[index];
+  if (typeof point?.timestamp !== "string") return "";
+  const time = Date.parse(point.timestamp);
+  if (!Number.isFinite(time)) return "";
+  const width = series.bucket_ms;
+  const observed = () => "Observed " + formatDateTime(point.timestamp);
+  if (width != null && (!Number.isSafeInteger(width) || width < 0)) return observed();
+  // A clipped first bucket still ends on the original UTC grid.
+  const start = width ? time : point[field];
+  const end = width ? Math.min((Math.floor(time / width) + 1) * width, Date.parse(series.end)) : time;
+  if (!Number.isSafeInteger(start) || Math.abs(start) > 8.64e15 || !(start < end)) return observed();
+
+  const from = new Date(start);
+  const to = new Date(end);
+  const options = { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
+  if (!width || start % 60000 || end % 60000) options.second = "2-digit";
+  if (from.getFullYear() !== to.getFullYear()) options.year = "numeric";
+  let range;
+  if (from.getTimezoneOffset() !== to.getTimezoneOffset()) {
+    try {
+      const formatter = new Intl.DateTimeFormat([], { ...options, timeZoneName: "shortOffset" });
+      range = formatter.format(from) + " – " + formatter.format(to);
+    } catch {
+      // Older engines still include numeric offsets in Date.toString().
+      range = from.toString() + " – " + to.toString();
+    }
+  } else {
+    const formatter = new Intl.DateTimeFormat([], options);
+    range = formatter.formatRange?.(from, to) ?? formatter.format(from) + " – " + formatter.format(to);
+  }
+  return range;
+}
+
 function renderSeries(series) {
+  for (const chart of [state.charts.requests, state.charts.errors, state.charts.latency]) {
+    chart.$series = series;
+  }
   const bucketIntervals = { "24h": "5 min", "7d": "30 min", "30d": "2h", "90d": "6h" };
   const interval = bucketIntervals[state.range];
   setText("requests-tooltip", interval
