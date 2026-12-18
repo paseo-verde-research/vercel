@@ -36,6 +36,7 @@ main li + li { margin-top: 8px; }
 main li::marker { color: var(--primary-green); }
 .intro { text-align: center; }
 .intro p { margin-inline: auto; }
+.cover { display: block; width: 100%; height: auto; margin: 28px auto 0; }
 .lead { font-size: 1.2rem; color: var(--text-primary); }
 .actions { justify-content: center; margin-top: 18px; }
 
