@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust? | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="My local Python web app uses about 20 MB of RAM. I change it daily, so faster edits and reviews matter more to me than saving a few more megabytes.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/python-web-app-20mb-rust.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/python-web-app-20mb-rust.html">
+    <meta property="og:title" content="My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust?">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="My local Python web app uses about 20 MB of RAM. I change it daily, so faster edits and reviews matter more to me than saving a few more megabytes.">
+    <meta property="article:published_time" content="2026-12-18T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-18T00:00:00-08:00">
+    <meta property="article:section" content="Developer Tooling">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/python-web-app-20mb-rust/cover.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="676">
+    <meta property="og:image:alt" content="Python, Rust, and Go logos on wooden blocks, with 20 MB on the Python block.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust?">
+    <meta name="twitter:description" content="My local Python web app uses about 20 MB of RAM. I change it daily, so faster edits and reviews matter more to me than saving a few more megabytes.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/python-web-app-20mb-rust/cover.webp">
+    <meta name="twitter:image:alt" content="Python, Rust, and Go logos on wooden blocks, with 20 MB on the Python block.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust?",
+      "description": "My local Python web app uses about 20 MB of RAM. I change it daily, so faster edits and reviews matter more to me than saving a few more megabytes.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/python-web-app-20mb-rust.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "articleSection": "Developer Tooling",
+      "datePublished": "2026-12-18T00:00:00-08:00",
+      "dateModified": "2026-12-18T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/python-web-app-20mb-rust/cover.webp"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="Article links">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+    </nav>
+    <h1>My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust?</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-18">December 18, 2026</time></div>
+    <img class="article-cover" src="/articles/img/python-web-app-20mb-rust/cover.webp" width="1200" height="676" loading="eager" decoding="async" alt="Python, Rust, and Go logos on wooden blocks, with 20 MB on the Python block.">
+    <div class="article-body">
+<p>I've been using a Python portfolio management tool every day for a few months, and its process uses about 20 MB of RAM. I'm still adding features and changing how it works. For this tool, the time it takes to make a change matters much more than saving a few megabytes or improving throughput.</p>
+<h2>About 20 MB for a real tool</h2>
+<p>The application keeps track of several software projects. It reads Markdown, YAML, and CSV files, integrates with Git, generates reports, renders Markdown, and provides a browser UI for managing the work. I can inspect working-tree diffs, record observations, and commit selected changes. I also used <a href="/articles/leanbar-menu-bar-control-panel.html">LeanBar</a> to show project status in my Mac's menu bar.</p>
+<p>It runs locally with Python 3.11 or later, Bottle, Waitress, Mistune, PyYAML, and plain JavaScript. There is no database, container, Redis instance, or message broker. Waitress listens on <code>127.0.0.1</code> with four request threads. This is an application I rely on, and I continue to change it as my projects and workflows evolve.</p>
+<p>I have a useful reference point running next to it. I dogfood <a href="/statlite/">StatLite</a>, the Go-based monitoring tool I built at PVR Labs, to monitor the portfolio management application itself. At the time I checked, the Python application was using about 20 MB while StatLite was using about 13 MB.</p>
+<p>That's not a Python-versus-Go benchmark. The two processes do different jobs, with one monitoring the other. But seeing a useful Python application run at about 20 MB made me reconsider how much runtime efficiency I needed to trade for a convenient development workflow.</p>
+
+<h2>Internal tools have different economics</h2>
+<p>This application has one user, and requests come from a browser on the same machine. Four request threads are already more concurrency than I realistically need. If a rewrite saved a few milliseconds per page or several megabytes of memory, I wouldn't notice the difference in daily use.</p>
+<p>Rust and Go offer real advantages. Rust could reduce memory use, improve CPU-heavy work, and provide stronger compile-time guarantees. Go offers low runtime overhead and convenient deployment as a single binary. Those properties matter for many workloads, but this tool already runs comfortably on my workstation.</p>
+<p>Python and Git are already installed in my development environment, so setting up a virtual environment and a few packages is effectively a one-time cost. If I needed to distribute the application to many users or deploy it across a fleet, a self-contained binary would be more valuable. For my own machine, that isn't the bottleneck.</p>
+
+<h2>Iteration is the resource that matters</h2>
+<p>The tool is useful today, but its requirements aren't finished. I add reports, adjust observation formats, change Git workflows, and fix things that get in my way. The most useful design choice is one that lets me make those changes without turning each small improvement into a larger project.</p>
+<p>A typical change might involve reading a CSV file, validating some fields, getting information from Git, and turning the results into Markdown. Python keeps that code close to the work being done. Bottle makes it straightforward to add a route, and I can restart the local process and try the change in the browser without a compile step.</p>
+<p>That short loop matters because I repeat it often. When I notice that a weekly report is missing something, I can adjust what the tool captures and update the report while the problem is still fresh. The application doesn't have to handle sustained traffic, but it does have to accommodate a steady stream of small changes.</p>
+<p>I also use coding models heavily for implementation and independent review. For this application, a feature can be a compact patch containing a route, some file processing, a test, and a little JavaScript. That often makes it practical to review the change or give a model enough context without including a large portion of the repository.</p>
+<p>I haven't run a controlled comparison of AI token usage across languages. Static types and compiler feedback can help a model and catch mistakes earlier, potentially saving iterations on more complex changes. For this particular mix of local routes, file processing, Git integration, and reporting, the Python edit, review, and test loop has been cheap in my experience.</p>
+<p>That makes me think about more than requests per second and memory per process. I also care about how much code changes for a feature, how much context a review needs, how many iterations a change takes, and how long it takes to go from an idea to something usable. These are harder to measure, but they are costs I encounter whenever I improve the tool.</p>
+
+<h2>Use the optimization that matches the problem</h2>
+<p>I still reach for Go when I build a small service that needs to be deployed or distributed. Fast startup, low memory use, and a single binary are valuable properties when they address the actual work the software has to do. Rust can also be a strong choice when performance or stronger compile-time guarantees justify it.</p>
+<p>For this personal tool, I already have enough runtime efficiency. The application uses about 20 MB, handles my requests, and leaves room for the rest of my development environment. Its more important requirement is that I can keep adapting it as I use it.</p>
+<p>That makes Python a good trade for this application. Rewriting it might produce a smaller or faster process, but it would do little to improve my experience. The optimization I need is a short path from finding something useful to having it work.</p>
+</div>
+<section class="article-comments" aria-labelledby="discussion-heading">
+    <h2 id="discussion-heading">Discussion</h2>
+    <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+    <script src="https://giscus.app/client.js"
+            data-repo="PVRLabs/experiments"
+            data-repo-id="R_kgDOT9zNzA"
+            data-category="Article Comments"
+            data-category-id="DIC_kwDOT9zNzM4DL41t"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+</section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script defer src="/article-highlighting.js"></script>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

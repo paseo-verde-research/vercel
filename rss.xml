@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust?</title>
+      <link>https://pvrlabs.xyz/articles/python-web-app-20mb-rust.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/python-web-app-20mb-rust.html</guid>
+      <description>My local Python web app uses about 20 MB of RAM. I change it daily, so faster edits and reviews matter more to me than saving a few more megabytes.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/python-web-app-20mb-rust/cover.webp" />
+    </item>
+    <item>
       <title>Optimizing SQLite time-series queries on a 512 MiB VPS</title>
       <link>https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</guid>
