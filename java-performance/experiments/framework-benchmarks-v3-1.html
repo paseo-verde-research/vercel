@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framework Benchmark v3.1: The Impact of Observability and Application Cleanup | PVR Labs</title>
+    <meta name="description" content="Protocol v3 stayed the same. Updated builds with metrics enabled and a smaller Spring Boot deployment changed memory, CPU and p99 on a 512 MiB VM.">
+    <meta name="author" content="Ted Kupolov">
+    <link rel="canonical" href="https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html">
+    <meta property="og:title" content="Framework Benchmark v3.1: The Impact of Observability and Application Cleanup">
+    <meta property="og:description" content="Protocol v3 stayed the same. Updated builds with metrics enabled and a smaller Spring Boot deployment changed memory, CPU and p99 on a 512 MiB VM.">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="article:published_time" content="2026-12-19T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-19T00:00:00-08:00">
+    <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-1/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Spring Boot peak RSS fell 13.6 MiB and guest memory headroom rose 19.6 MiB from v3.0 to v3.1.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Framework Benchmark v3.1: The Impact of Observability and Application Cleanup">
+    <meta name="twitter:description" content="Protocol v3 stayed the same. Updated builds with metrics enabled and a smaller Spring Boot deployment changed memory, CPU and p99 on a 512 MiB VM.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-1/og-preview.png">
+    <meta name="twitter:image:alt" content="Spring Boot peak RSS fell 13.6 MiB and guest memory headroom rose 19.6 MiB from v3.0 to v3.1.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        .article-page h1 { font-size: clamp(1.45rem, 4.4vw, 2.2rem); }
+        .experiment-links { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; margin: 1rem 0 0; }
+        .experiment-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+        .article-body figure a { display: block; min-height: 44px; }
+        .versions-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .9rem; }
+        .versions-table th, .versions-table td { padding: .55rem; border-bottom: 1px solid var(--border-color); text-align: left; }
+        @media (max-width: 480px) {
+            .versions-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+            .versions-table tbody, .versions-table tr, .versions-table th, .versions-table td { display: block; }
+            .versions-table tr { margin-bottom: .75rem; padding: .4rem .8rem; border: 1px solid var(--border-color); border-radius: 6px; }
+            .versions-table th, .versions-table td { padding: .35rem 0; border: 0; }
+            .versions-table td { display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+            .versions-table td::before { content: attr(data-label); color: var(--text-secondary); font-weight: 600; text-align: left; }
+        }
+        @media (max-width: 992px) { .article-page { max-width: 94%; } }
+        @media (max-width: 480px) {
+            .experiment-links { flex-direction: column; }
+        }
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Framework Benchmark v3.1: The Impact of Observability and Application Cleanup", "datePublished": "2026-12-19T00:00:00-08:00", "dateModified": "2026-12-19T00:00:00-08:00", "description": "Protocol v3 stayed the same. Updated builds with metrics enabled and a smaller Spring Boot deployment changed memory, CPU and p99 on a 512 MiB VM.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-1/og-preview.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+</head>
+<body>
+<header id="header">
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/#consulting" class="nav-link active">Consulting</a></li>
+                <li><a href="/#products" class="nav-link">Products</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="/#about" class="nav-link">About</a></li>
+                <li><a href="/#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="Article navigation">
+        <a href="/java-performance/experiments/" class="article-product-nav__link">&larr; Back to Experiments</a>
+        <a href="/java-performance/" class="article-product-nav__link">Java Performance</a>
+    </nav>
+    <h1>Framework Benchmark v3.1: The Impact of Observability and Application Cleanup</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> &middot; <time datetime="2026-12-19">December 19, 2026</time></div>
+    <div class="article-body">
+<p>The <a href="/java-performance/experiments/framework-benchmarks-v3.html">original seven-stack comparison</a> ran the same workload at 100 requests per second on a 512 MiB VM. Feedback after that article pointed out two gaps: the stacks had uneven observability coverage, and the Spring Boot build carried libraries and request handling it did not need. v3.1 is the rerun after improving observability coverage and cleaning up the Spring Boot build. The earlier article remains the record of the v3.0 results.</p>
+
+<h2>Motivation</h2>
+<p><a href="https://github.com/PVRLabs/framework-benchmarks/issues/6">Issue #6</a> suggested practical Spring Boot cleanup: move the quote client to Jackson 3, eliminating a redundant Jackson generation, and drop extra JDBC drivers, declare JSON media types, reuse the quote request, and turn off unused servlet features. Spring Boot had Actuator and Micrometer enabled in v3.0. Jex had readiness and on-demand database health endpoints, but its CoilBase monitoring was disabled. The other stacks did not yet expose the metrics endpoints used in v3.1. <a href="https://github.com/PVRLabs/framework-benchmarks/issues/5">Issue #5</a> tracked making all seven observable before measuring again. Aggressive JVM flags, direct servlet writes, and a custom dispatcher stayed out of this reference.</p>
+
+<h2>What v3.1 means</h2>
+<p>v3.1 runs five Java stacks, Go net/http, and Rust Axum against the same Market Replay Portfolio application. The workload mixes portfolio reads, edits, valuations, latest quotes, and quote history for 1,000 seeded users. Each candidate includes its HTTP server, persistence layer, and database client.</p>
+<p>The two new rounds use the v3 protocol: a Debian 13 guest with one vCPU, 512 MiB, no swap, and PostgreSQL 18.7 on the same VM. Each application has at most four database connections over password-authenticated plaintext TCP loopback. Java uses HotSpot 27 with G1 and a 16 to 80 MiB heap; Go and Rust use default runtime settings. Each run starts a fresh application and database, then sustains 100 RPS for 185 seconds. Both rounds use the same candidate order. No periodic metrics scrape ran during the timed phases.</p>
+<p>The previous pair is preserved as v3.0. The <a href="https://github.com/PVRLabs/framework-benchmarks/tree/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference">published evidence</a> includes the full numerical comparison and per-run measurements.</p>
+
+<h2>What changed</h2>
+<ul>
+<li><strong>Spring Boot</strong> moved from 4.2.0 to 4.2.1. The extracted PostgreSQL build dropped Jackson 2 databind, H2, MariaDB, and Tomcat WebSocket. Runtime libraries fell from 66 JARs to 57, an 18.5% reduction in bytes. JSON routes declare their media types, and unused banner, multipart, and form handling are off. Actuator stays.</li>
+<li><strong>Jex and Quarkus</strong> use PVR Labs’ CoilBase 0.2.1. Compared with v3.0, Jex enables CoilBase request monitoring and periodic database health checks; its existing on-demand health endpoint remains. Monitoring was enabled during preparation, and the subsequent CoilBase 0.2.1 update added process CPU reporting. Quarkus adds a Micrometer endpoint. Jex also shares one Jackson mapper.</li>
+<li><strong>All five Java clients</strong> reuse one quote-poll request. Polling is outside the client-generated portfolio workload, but its resource consumption is included in the measurements.</li>
+<li><strong>Micronaut and Helidon</strong> enabled metrics endpoints for v3.1. Micronaut uses Micrometer; Helidon uses its native exporter.</li>
+<li><strong>Go and Rust</strong> added application metrics endpoints for v3.1. Linux acceptance also checks CPU and memory on those endpoints; that check is validation only.</li>
+</ul>
+<p>Clean builds also kept stale JARs out of the distributions, and every Java bundle resolved the same PostgreSQL JDBC version. Those steps do not change application behavior on their own.</p>
+
+<h3>Framework and runtime versions</h3>
+<p>These are the main versions in each reference. Unchanged versions do not imply identical instrumentation or configuration. The evidence lists the complete measured dependencies for <a href="https://github.com/PVRLabs/framework-benchmarks/blob/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference-20261214/README.md#measured-dependency-versions">v3.0</a> and <a href="https://github.com/PVRLabs/framework-benchmarks/blob/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference/README.md#v31-measured-dependency-versions">v3.1</a>.</p>
+<table class="versions-table">
+<thead><tr><th scope="col">Stack</th><th scope="col">v3.0</th><th scope="col">v3.1</th></tr></thead>
+<tbody>
+<tr><th scope="row">Avaje Jex + CoilBase</th><td data-label="v3.0">Jex 3.7; CoilBase 0.2.0</td><td data-label="v3.1">Jex 3.7; CoilBase 0.2.1</td></tr>
+<tr><th scope="row">Spring Boot</th><td data-label="v3.0">4.2.0</td><td data-label="v3.1">4.2.1</td></tr>
+<tr><th scope="row">Quarkus + CoilBase</th><td data-label="v3.0">Quarkus 4.0.2; CoilBase 0.2.0</td><td data-label="v3.1">Quarkus 4.0.2; CoilBase 0.2.1</td></tr>
+<tr><th scope="row">Micronaut Data JDBC</th><td data-label="v3.0">Micronaut HTTP 5.2.30; Data JDBC 5.2.5</td><td data-label="v3.1">Micronaut HTTP 5.2.30; Data JDBC 5.2.5</td></tr>
+<tr><th scope="row">Helidon Data JDBC</th><td data-label="v3.0">Helidon 27.0.2</td><td data-label="v3.1">Helidon 27.0.2</td></tr>
+<tr><th scope="row">Go net/http</th><td data-label="v3.0">Go 1.27.5</td><td data-label="v3.1">Go 1.27.5</td></tr>
+<tr><th scope="row">Rust + Axum</th><td data-label="v3.0">Rust 1.100.1; Axum 0.8.9</td><td data-label="v3.1">Rust 1.100.1; Axum 0.8.9</td></tr>
+</tbody>
+</table>
+
+<h2>Benchmark results</h2>
+<p>The v3.1 chart shows two-round means for readiness, peak application RSS, sustained p99, and minimum available guest memory. Readiness includes database initialization and the first quote. RSS excludes PostgreSQL; headroom is the lowest available guest memory during the sustained window. Latency includes client scheduling and SSH transport.</p>
+<figure>
+    <a href="/java-performance/experiments/img/framework-benchmarks-v3-1/means.svg"><img src="/java-performance/experiments/img/framework-benchmarks-v3-1/means.svg" width="1200" height="1000" loading="lazy" decoding="async" alt="Two-round mean readiness, peak application RSS, sustained p99, and minimum available guest memory for all seven v3.1 stacks. The linked evidence provides numerical results."></a>
+    <figcaption>v3.1 results, averaged over two rounds. Select the chart to open it at full size.</figcaption>
+</figure>
+<p>Jex had the lowest mean peak RSS among the Java stacks, followed by Helidon, Quarkus, Spring Boot, and Micronaut. Go and Rust averaged under 17 MiB. Across all seven stacks, mean p99 ranged from 6.97 to 9.25 ms. The <a href="https://github.com/PVRLabs/framework-benchmarks/blob/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference/README.md#v31-two-round-means">accessible results table</a> includes CPU and p95 as well as the chart values.</p>
+<h2>Changes from v3.0</h2>
+<p>The next chart shows how the two-round means moved from v3.0 to v3.1. Teal is an increase and brown is a decrease. CPU is guest non-idle time, including PostgreSQL. The <a href="https://github.com/PVRLabs/framework-benchmarks/blob/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference/README.md#changes-from-v30-to-v31">before-and-after table</a> contains all seven stacks.</p>
+<figure>
+    <a href="/java-performance/experiments/img/framework-benchmarks-v3-1/changes.svg"><img src="/java-performance/experiments/img/framework-benchmarks-v3-1/changes.svg" width="1200" height="940" loading="lazy" decoding="async" alt="Four panels show the change from v3.0 to v3.1 in peak application RSS, guest CPU, p99 latency, and minimum available guest memory for seven stacks. The linked evidence provides numerical results."></a>
+    <figcaption>Change from v3.0 to v3.1. Select the chart to open it at full size.</figcaption>
+</figure>
+<p>All 14 runs passed. Each sustained window completed 18,500 requests. The suite recorded 259,000 successful sustained requests and zero errors, timeouts, or unsent requests.</p>
+
+<h2>Spring Boot findings</h2>
+<p>A three-second preparation window missed the improvement. Its short load peak rose from 209.91 to 223.62 MiB. The full 185-second windows went the other way. Sustained median RSS fell 14.1 MiB, from 229.41 to 215.33. Peak RSS fell 5.9%, from 230.49 to 216.92, and both new peaks were below both v3.0 peaks. Minimum guest headroom rose 19.6 MiB, from 99.56 to 119.13. Mean p99 moved from 9.65 to 9.25 ms. Boot 4.2.1, Jackson, and the removed libraries shipped together, so the savings are real for this deployment and still not pinned to one change.</p>
+
+<h2>Observability findings</h2>
+<p>Jex uses CoilBase’s lightweight, StatLite-compatible monitoring, which collects a focused set of HTTP, application health, and process metrics rather than the broader instrumentation typically provided by Micrometer and Prometheus integrations. While all seven implementations expose operational metrics, their instrumentation scope and implementation costs are not identical. This distinction matters when interpreting the resource consumption results.</p>
+<p>Jex stayed close to its earlier result with monitoring enabled. Mean peak RSS rose 0.45 MiB and mean p99 moved from 8.48 to 8.45 ms. The gap between its two v3.1 peaks, 8.74 MiB, is larger than that shift.</p>
+<p>Quarkus, Micronaut, and Helidon used more memory. Mean peak RSS rose 10.4, 6.7, and 21.0 MiB, and mean headroom fell 20.0, 16.0, and 21.9 MiB. Micronaut also had the largest CPU increase, 3.9 percentage points. These builds changed dependencies and instrumentation together, so the gaps are not an isolated cost of metrics. Go and Rust stayed under 17 MiB of peak RSS, with more than 309 MiB available in every run.</p>
+
+<aside class="article-cta" aria-labelledby="monitoring-budget-heading">
+<p><strong id="monitoring-budget-heading">Monitoring on a tight memory budget</strong></p>
+<p>Built for small servers, StatLite supports lightweight direct instrumentation and Prometheus-compatible metrics across multiple application stacks. It uses about 15 MiB of RAM at idle, without requiring a Prometheus server or Grafana.</p>
+<p>StatLite did not run during this benchmark.</p>
+<div class="article-actions">
+    <a href="/statlite/" class="btn btn-primary">Explore StatLite</a>
+    <a href="/statlite/demo.html" class="btn btn-secondary">Live demo</a>
+</div>
+</aside>
+
+<h2>Limitations</h2>
+<p>Application, dependency, and instrumentation changes landed in one step. All seven applications expose metrics, but periodic scraping was left out of the measured workload. Two rounds are enough to see Spring Boot’s memory move, because both new rounds beat both old ones. They are thin evidence for the smaller latency and CPU shifts.</p>
+
+<h2>Conclusion</h2>
+<p>The feedback produced a fairer comparison without a new workload or a new measurement method. Spring Boot used less sustained memory and had about 20 MiB more guest headroom. With monitoring enabled, Jex memory and latency remained close to the previous reference. The other three JVM stacks used more memory. Go and Rust were nearly unchanged on RSS. All 14 runs passed at 100 RPS, with 259,000 successful sustained requests and zero errors.</p>
+<p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks">Framework Benchmarks on GitHub</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference">v3.1 evidence</a><a href="/java-performance/experiments/framework-benchmarks-v3.html">Original v3 article</a></p>
+<h2>Related resources</h2>
+<ul>
+<li><a href="/java-performance/experiments/framework-benchmarks-v3.html">Seven stacks on protocol v3, before this cleanup</a></li>
+</ul>
+</div>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

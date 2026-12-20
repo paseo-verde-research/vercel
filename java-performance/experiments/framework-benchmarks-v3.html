@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="PVR Labs">
     <meta property="article:author" content="Ted Kupolov">
     <meta property="article:published_time" content="2026-12-15T00:00:00-08:00">
-    <meta property="article:modified_time" content="2026-12-16T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-19T00:00:00-08:00">
     <meta property="og:image" content="https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-og.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -60,7 +60,7 @@
             .experiment-links { flex-direction: column; }
         }
     </style>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS", "datePublished": "2026-12-15T00:00:00-08:00", "dateModified": "2026-12-16T00:00:00-08:00", "description": "Seven Java, Go and Rust stacks ran the same PostgreSQL-backed workload at 100 RPS on a 512 MiB VM. Compare readiness, memory, latency and guest CPU.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-og.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS", "datePublished": "2026-12-15T00:00:00-08:00", "dateModified": "2026-12-19T00:00:00-08:00", "description": "Seven Java, Go and Rust stacks ran the same PostgreSQL-backed workload at 100 RPS on a 512 MiB VM. Compare readiness, memory, latency and guest CPU.", "author": {"@type": "Person", "@id": "https://pvrlabs.xyz/#ted-kupolov", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}, "mainEntityOfPage": "https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html", "image": "https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-og.png", "isPartOf": {"@type": "CollectionPage", "name": "Java Performance Experiments", "url": "https://pvrlabs.xyz/java-performance/experiments/"}, "publisher": {"@type": "Organization", "@id": "https://pvrlabs.xyz/#organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}}</script>
 </head>
 <body>
 <header id="header">
@@ -89,6 +89,7 @@
     <h1>Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS</h1>
     <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> &middot; <time datetime="2026-12-15">December 15, 2026</time></div>
     <div class="article-body">
+<p><strong>Update, December 19, 2026.</strong> <a href="/java-performance/experiments/framework-benchmarks-v3-1.html">Framework Benchmark v3.1</a> keeps this protocol and compares observability-enabled builds, including a smaller Spring Boot deployment, with the results below.</p>
 <p>How efficiently can different application stacks run the same database-backed workload on a small VM? The <a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java experiment</a> and the <a href="/java-performance/experiments/rust-comparison-512mib.html">follow-up with Rust</a> showed how much startup and memory could differ at the same request rate. Community feedback prompted broader framework coverage and updated dependencies. The maintained Framework Benchmarks v3 reference now runs five JVM stacks alongside Go and Rust.</p>
 <p>Each candidate runs the complete application, including its HTTP server, persistence layer and database client. The comparison measures readiness, memory, latency and guest CPU at a fixed 100 requests per second (RPS).</p>
 
@@ -180,6 +181,7 @@
 <p class="experiment-links"><a href="https://github.com/PVRLabs/framework-benchmarks">Framework Benchmarks on GitHub</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/9f4e3bf4093df094f54c098285180f90dcf9a00b/framework-benchmarks/evidence/v3-reference">Experiment evidence</a></p>
 <h2>Related resources</h2>
 <ul>
+<li><a href="/java-performance/experiments/framework-benchmarks-v3-1.html">v3.1 follow-up: observability and Spring Boot cleanup</a></li>
 <li><a href="/java-performance/experiments/rust-comparison-512mib.html">Original four-stack comparison under protocol v3</a></li>
 </ul>
 </div>

@@ -79,11 +79,11 @@
   </url>
   <url>
     <loc>https://pvrlabs.xyz/java-performance/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/java-performance/experiments/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/java-performance/experiments/h2-pool-comparison.html</loc>
@@ -305,5 +305,6 @@
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Framework Benchmark v3.1: The Impact of Observability and Application Cleanup</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</guid>
+      <description>Protocol v3 stayed the same. Updated builds with metrics enabled and a smaller Spring Boot deployment changed memory, CPU and p99 on a 512 MiB VM.</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-1/og-preview.png" />
+    </item>
+    <item>
       <title>Lightweight Self-Hosted Monitoring with Beszel and StatLite</title>
       <link>https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html</guid>
