@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lightweight Self-Hosted Monitoring: Beszel + StatLite | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html">
+    <meta property="og:title" content="Lightweight Self-Hosted Monitoring: Beszel + StatLite">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/lightweight-self-hosted-monitoring/cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="One VPS with Beszel tracking CPU, memory and uptime, and StatLite tracking traffic, errors and latency.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/lightweight-self-hosted-monitoring/cover.png">
+    <meta name="twitter:image:alt" content="One VPS with Beszel tracking CPU, memory and uptime, and StatLite tracking traffic, errors and latency.">
+    <meta property="article:published_time" content="2026-12-19T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-19T00:00:00-08:00">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lightweight Self-Hosted Monitoring: Beszel + StatLite">
+    <meta name="twitter:description" content="Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.">
+    <style>
+        .article-page h1 { font-size: clamp(1.65rem, 4.4vw, 2.2rem); }
+        .monitoring-table { overflow-x: auto; margin-bottom: 1.5rem; }
+        .monitoring-table table { width: 100%; border-collapse: collapse; }
+        .monitoring-table :is(th, td) { padding: .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #8886; }
+        .article-body .vps-diagram { max-width: 36rem; margin-inline: auto; }
+        @media (pointer: coarse) {
+            .project-links a { display: inline-block; line-height: 44px; }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Lightweight Self-Hosted Monitoring with Beszel and StatLite",
+      "description": "Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-12-19T00:00:00-08:00",
+      "dateModified": "2026-12-19T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/lightweight-self-hosted-monitoring/cover.png"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="StatLite article links">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+        <a href="/statlite/" class="article-product-nav__link article-product-nav__link--product">StatLite</a>
+    </nav>
+    <h1>Lightweight Self-Hosted Monitoring with Beszel and StatLite</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <div class="article-body">
+<p>Monitoring a small VPS shouldn't require another VPS just to run the monitoring stack.</p>
+<img class="article-cover" src="/articles/img/lightweight-self-hosted-monitoring/cover.svg" width="1200" height="630" fetchpriority="high" alt="One VPS with Beszel tracking CPU, memory and uptime, and StatLite tracking traffic, errors and latency.">
+<p>Whether you're hosting a personal website, several Docker containers, or a collection of web applications, you want to know three things. Does your server have sufficient resources? Are your services reachable? Are your applications actually working well?</p>
+<p><a href="https://github.com/henrygd/beszel">Beszel</a> and <a href="https://github.com/PVRLabs/statlite">StatLite</a> are two lightweight, open-source monitoring tools that address these complementary needs. I develop StatLite. Both are written in Go, use embedded storage, and can run alongside your applications without requiring a dedicated monitoring server.</p>
+<p>Together, they offer a practical setup for infrastructure and application monitoring, particularly on resource-constrained VPS instances.</p>
+
+<h2>Three layers of monitoring</h2>
+<div class="monitoring-table" role="region" aria-label="Three monitoring layers" tabindex="0">
+<table>
+    <thead><tr><th>Layer</th><th>Question</th><th>Tool</th></tr></thead>
+    <tbody>
+        <tr><td>Infrastructure</td><td>Does my server have sufficient resources?</td><td>Beszel</td></tr>
+        <tr><td>Availability</td><td>Are my services reachable?</td><td>Beszel</td></tr>
+        <tr><td>Application</td><td>Are my applications working correctly and efficiently?</td><td>StatLite</td></tr>
+    </tbody>
+</table>
+</div>
+<p>These layers complement each other. A healthy server does not guarantee a healthy application, and a successful HTTP response does not guarantee a good user experience.</p>
+
+<h2>Beszel: monitoring your infrastructure</h2>
+<p>Beszel provides lightweight server monitoring with historical data on the following metrics.</p>
+<ul>
+    <li>CPU and memory utilization</li>
+    <li>Disk usage and I/O</li>
+    <li>Network traffic</li>
+    <li>System load</li>
+    <li>Docker and Podman container resource consumption</li>
+</ul>
+<p>It uses a hub-and-agent architecture. The agent collects metrics from the monitored host, while the hub stores historical data, provides a web dashboard, and manages alerts.</p>
+<p>Both components can run on the same machine. If you manage multiple servers, a single hub can aggregate metrics from agents running across those servers.</p>
+<figure>
+    <a href="/articles/img/lightweight-self-hosted-monitoring/beszel-system.png"><img src="/articles/img/lightweight-self-hosted-monitoring/beszel-system.png" width="694" height="477" loading="lazy" decoding="async" alt="Beszel system view with host CPU and memory usage on the left and per-container Docker charts on the right"></a>
+    <figcaption>Beszel shows host and container CPU and memory usage over the same hour. Source: <a href="https://beszel.dev/image/home-system.png">Beszel project</a>.</figcaption>
+</figure>
+<p><a href="https://github.com/henrygd/beszel/releases/tag/v0.20.0">Beszel 0.20</a> introduced <a href="https://github.com/henrygd/beszel/pull/2266">ICMP, TCP, HTTP and DNS probes</a>. <a href="https://github.com/henrygd/beszel/releases/tag/v0.21.0">Beszel 0.21</a> added TLS certificate expiration checks for HTTPS monitors.</p>
+<p>This extends Beszel beyond infrastructure monitoring and covers basic availability checks, reducing the need for a separate uptime monitoring tool.</p>
+
+<h2>StatLite: monitoring your applications</h2>
+<p>StatLite is a self-hosted application monitoring dashboard designed for resource-constrained environments. It runs as a single Go binary, stores historical metrics in <a href="/articles/sqlite-time-series-query-optimization.html">SQLite</a>, and typically uses <a href="/statlite/">around 15 MiB of RAM when idle</a>.</p>
+<p>Instead of focusing primarily on the resources consumed by an application, StatLite focuses on how the application behaves.</p>
+<ul>
+    <li>HTTP request volume</li>
+    <li>Client and server error rates</li>
+    <li>Average response latency</li>
+    <li>Application and dependency health</li>
+    <li>Application runtime and memory metrics, where available</li>
+</ul>
+<p>StatLite supports popular frameworks across Java, JavaScript, Python, PHP and Rust, including Spring Boot, Express, FastAPI, Django, Laravel and Axum. It can also collect traffic metrics from Caddy and <a href="/articles/traefik-monitoring.html">Traefik</a>.</p>
+<figure>
+    <a href="/img/statlite-dashboard.webp"><img src="/img/statlite-dashboard.webp" width="2926" height="1804" loading="lazy" decoding="async" alt="StatLite dashboard showing Spring Boot health, a recent restart, and charts for requests, HTTP errors, latency, JVM memory and CPU"></a>
+    <figcaption>StatLite shows application health alongside metrics from actual HTTP traffic.</figcaption>
+</figure>
+<p>One particularly useful feature is the <strong>Attention</strong> indicator, which can flag elevated server error rates even when the application's own health endpoint continues to report UP.</p>
+
+<p>For automated notifications, StatLite exposes a monitoring API that can be used with scheduled scripts, including <a href="/articles/telegram-health-alerts-statlite.html">Telegram health alerts</a>.</p>
+
+<h2>When uptime isn't enough</h2>
+<div class="article-note"><p>Your server is up. Your health endpoint is green. But is your application actually working well?</p></div>
+<p>An application can return HTTP 200 from its health endpoint while users experience intermittent errors or slow responses. The following illustrative scenarios assume an uptime check against a health endpoint that remains functional until the application stops, while the host and monitoring tools remain online.</p>
+<div class="monitoring-table" role="region" aria-label="Illustrative troubleshooting scenarios" tabindex="0">
+<table>
+    <thead><tr><th>Scenario</th><th>Basic uptime check</th><th>Beszel infrastructure</th><th>StatLite</th></tr></thead>
+    <tbody>
+        <tr><td>Normal operation</td><td>UP</td><td>Normal</td><td>Normal</td></tr>
+        <tr><td>Intermittent HTTP 500 errors</td><td>UP</td><td>Potentially normal</td><td>Elevated error rate</td></tr>
+        <tr><td>Slow database queries</td><td>UP</td><td>Potentially normal</td><td>Elevated response latency</td></tr>
+        <tr><td>Excessive memory consumption</td><td>UP</td><td>Elevated memory usage</td><td>Runtime memory, if exposed</td></tr>
+        <tr><td>Application stops</td><td>DOWN</td><td>Container exit or failed availability probe, where configured</td><td>Collection fails for a direct application target</td></tr>
+    </tbody>
+</table>
+</div>
+<p>More sophisticated synthetic checks can detect some application failures, but they observe selected requests rather than the behavior of actual application traffic.</p>
+<p>Combining infrastructure and application metrics provides a broader perspective. For example, if Beszel shows increasing memory pressure and StatLite shows increasing response latency, you have a useful starting point for investigating the problem.</p>
+
+<h2>A minimal monitoring setup</h2>
+<p>For small VPS monitoring, the deployment can be straightforward. Run these components on a single machine.</p>
+<ul>
+    <li>Your applications and reverse proxy</li>
+    <li>Beszel hub and agent</li>
+    <li>StatLite</li>
+</ul>
+<figure class="vps-diagram">
+    <a href="/articles/img/lightweight-self-hosted-monitoring/architecture.svg">
+        <img src="/articles/img/lightweight-self-hosted-monitoring/architecture.svg" width="440" height="444" loading="lazy" alt="Users reach the applications through a reverse proxy. On the same VPS, the Beszel agent can probe the proxy and sends host and container metrics to the hub. StatLite polls metrics from the proxy and applications.">
+    </a>
+    <figcaption>Solid arrows follow user requests. Dashed arrows show metrics collection, reporting and an optional Beszel availability probe of the proxy.</figcaption>
+</figure>
+<p>Beszel collects host and container metrics and can perform availability checks. StatLite polls application metrics endpoints and maintains its own local history. If you're running containers, you can <a href="/articles/docker-compose-monitoring.html">add StatLite to your Docker Compose stack</a>.</p>
+<p>Both tools operate independently. No custom integration between them is required, and neither requires an external database service.</p>
+<p>This approach is particularly attractive on small VPS instances with 512 MiB or 1 GiB of RAM, where every additional service competes with applications for resources. Check how much memory you have left under typical load before adding either tool. Actual memory consumption depends on the number of monitored targets, collection settings, historical data and dashboard activity.</p>
+<p>If your infrastructure grows, Beszel can centralize infrastructure monitoring through a shared hub, while StatLite can poll application metrics endpoints across multiple hosts, provided they are securely reachable.</p>
+
+<h2>When you need independent availability monitoring</h2>
+<p>Running monitoring tools alongside your applications is convenient, but if the entire VPS goes offline, the monitoring tools running on it go offline too.</p>
+<p>If you need independent availability monitoring or more advanced endpoint validation, <a href="https://github.com/TwiN/gatus">Gatus</a> is a lightweight, Go-based option supporting configurable HTTP checks, response validation and alerting. Run it on independent infrastructure to detect complete server outages.</p>
+
+<h2>Conclusion</h2>
+<p>Start with the monitoring you actually need. Beszel and StatLite provide complementary visibility into your infrastructure and applications without requiring a dedicated monitoring server. Add independent external availability checks if detecting a complete server outage is important to you.</p>
+
+<h2>Projects and resources</h2>
+<ul class="project-links">
+    <li><a href="https://github.com/henrygd/beszel">Beszel on GitHub</a></li>
+    <li><a href="https://beszel.dev/">Beszel documentation</a></li>
+    <li><a href="https://github.com/PVRLabs/statlite">StatLite on GitHub</a></li>
+    <li><a href="/statlite/demo.html">Explore the interactive StatLite demo</a> without installing anything.</li>
+    <li><a href="https://github.com/TwiN/gatus">Gatus on GitHub</a></li>
+</ul>
+    <section class="article-comments" aria-labelledby="discussion-heading">
+        <h2 id="discussion-heading">Discussion</h2>
+        <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+        <script src="https://giscus.app/client.js"
+                data-repo="PVRLabs/experiments"
+                data-repo-id="R_kgDOT9zNzA"
+                data-category="Article Comments"
+                data-category-id="DIC_kwDOT9zNzM4DL41t"
+                data-mapping="pathname"
+                data-strict="1"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="dark"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </section>
+    </div>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>
