@@ -305,14 +305,14 @@
             <!-- Curated featured experiments. New entries go in More experiments unless this selection is deliberately revised. -->
             <h2 class="lab-index-heading">Featured experiments</h2>
             <div class="lab-index">
-                <article class="lab-entry" data-tags="java rust go memory vps frameworks postgresql jdbc">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="java rust go memory vps frameworks postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/framework-benchmarks-v3.html">Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-12-15">December 15, 2026</time></p>
                     <p>Seven Java, Go and Rust stacks ran the same PostgreSQL-backed workload at 100 RPS on a 512 MiB VM. Compare readiness, memory, latency and guest CPU.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/framework-benchmarks-v3.html">Read the reference experiment</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/9f4e3bf4093df094f54c098285180f90dcf9a00b/framework-benchmarks/evidence/v3-reference">Benchmark evidence</a></p>
                 </article>
-                <article class="lab-entry" data-tags="spring-boot memory persistence">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="spring-boot memory persistence">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Persistence</span>
                         <span>Spring Boot</span>
@@ -348,7 +348,7 @@
                     <p>Two local runs compare Scriptella 1.7.0, handwritten JDBC, Pandas + SQLAlchemy, and native loaders on PostgreSQL and MariaDB.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/scriptella-1-7-csv-import-benchmark.html">Read the experiment</a><a href="https://github.com/scriptella/scriptella-benchmarks">Benchmark source</a></p>
                 </article>
-                <article class="lab-entry" data-tags="javalin spring-boot frameworks vps memory">
+                <article class="lab-entry" data-self-hosting="java databases monitoring benchmarks" data-tags="javalin spring-boot frameworks vps memory">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/javalin-vs-spring-boot-256mb.html">Javalin vs. Spring Boot on 256 MB RAM: A Practical Java Experiment</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-10-13">October 13, 2026</time></p>
@@ -373,29 +373,29 @@
 
             <h2 class="lab-index-heading">More experiments</h2>
             <div class="lab-index">
-                <article class="lab-entry" data-tags="persistence postgresql memory vps"><div class="lab-entry-tags" aria-label="Topics"><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h3><a href="/java-performance/experiments/postgresql-256mb-vps.html">PostgreSQL 19 on a 256 MiB VPS: Validating a Minimal Configuration</a></h3><p class="lab-entry-meta"><time datetime="2026-12-20">December 20, 2026</time></p><p>Four short mixed read/write runs test a minimal PostgreSQL configuration on a 256 MiB VM.</p><p class="lab-entry-links"><a href="/java-performance/experiments/postgresql-256mb-vps.html">Read the follow-up</a></p></article>
-                <article class="lab-entry" data-tags="java rust go memory vps frameworks postgresql jdbc">
+                <article class="lab-entry" data-self-hosting="databases infrastructure benchmarks" data-tags="persistence postgresql memory vps"><div class="lab-entry-tags" aria-label="Topics"><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h3><a href="/java-performance/experiments/postgresql-256mb-vps.html">PostgreSQL 19 on a 256 MiB VPS: Validating a Minimal Configuration</a></h3><p class="lab-entry-meta"><time datetime="2026-12-20">December 20, 2026</time></p><p>Four short mixed read/write runs test a minimal PostgreSQL configuration on a 256 MiB VM.</p><p class="lab-entry-links"><a href="/java-performance/experiments/postgresql-256mb-vps.html">Read the follow-up</a></p></article>
+                <article class="lab-entry" data-self-hosting="java databases monitoring benchmarks" data-tags="java rust go memory vps frameworks postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/framework-benchmarks-v3-1.html">Framework Benchmark v3.1: The Impact of Observability and Application Cleanup</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-12-19">December 19, 2026</time></p>
                     <p>The same protocol v3 workload, after improved observability coverage and Spring Boot cleanup. Spring Boot’s sustained median RSS fell 14.1 MiB. Jex stayed close to its earlier result.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/framework-benchmarks-v3-1.html">Read the follow-up</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference">v3.1 evidence</a></p>
                 </article>
-                <article class="lab-entry" data-tags="java memory vps frameworks postgresql jdbc">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="java memory vps frameworks postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java on a 512 MiB VM at 100 RPS</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-12-04">December 4, 2026</time></p>
                     <p>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/go-comparison-512mib.html">Read the experiment</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Benchmark evidence</a></p>
                 </article>
-                <article class="lab-entry" data-tags="java rust go memory vps frameworks postgresql jdbc">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="java rust go memory vps frameworks postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/rust-comparison-512mib.html">Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-12-14">December 14, 2026</time></p>
                     <p>Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/rust-comparison-512mib.html">Read the experiment</a><a href="https://github.com/PVRLabs/framework-benchmarks/tree/468699a7c7b22fe11d6296c39ada017f83ee84aa/framework-benchmarks/evidence/rust-comparison">Benchmark evidence</a></p>
                 </article>
-                <article class="lab-entry" data-tags="java memory vps frameworks postgresql jdbc">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="java memory vps frameworks postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div>
                     <h3><a href="/java-performance/experiments/helidon-27-512mib.html">Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
@@ -409,17 +409,17 @@
                     <p>Four Java stacks share a 512 MiB Debian VM with PostgreSQL. See how readiness, memory and sustained tail latency compare in Framework Benchmarks v1.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/benchmarking-java-frameworks-512mib.html">Read the article</a><a href="https://github.com/PVRLabs/framework-benchmarks">Benchmark source</a></p>
                 </article>
-                <article class="lab-entry" data-tags="java memory vps frameworks"><div class="lab-entry-tags" aria-label="Topics"><span>Java</span><span>VPS</span><span>Memory</span></div><h3><a href="/java-performance/experiments/openj9-vs-hotspot-256mb.html">OpenJ9 vs. HotSpot on a 256 MiB Debian VM</a></h3><p class="lab-entry-meta"><time datetime="2026-11-17">November 17, 2026</time></p><p>A short exploratory look at startup, resident memory and swap with two Java 25 applications.</p><p class="lab-entry-links"><a href="/java-performance/experiments/openj9-vs-hotspot-256mb.html">Read the experiment</a></p></article>
-                <article class="lab-entry" data-tags="persistence postgresql mariadb memory vps"><div class="lab-entry-tags" aria-label="Topics"><span>MariaDB</span><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h3><a href="/java-performance/experiments/mariadb-postgresql-small-vps.html">MariaDB vs PostgreSQL on Small VPSes: What My Low-Memory Experiments Found</a></h3><p class="lab-entry-meta"><time datetime="2026-11-15">November 15, 2026</time></p><p>Short database-only runs on 256 MiB and 512 MiB VMs compare memory and read workloads, with different fixtures for each database.</p><p class="lab-entry-links"><a href="/java-performance/experiments/mariadb-postgresql-small-vps.html">Read the experiment</a><a href="https://github.com/PVRLabs/experiments/tree/main/mariadb/light-memory-512">MariaDB experiment record</a></p></article>
-                <article class="lab-entry" data-tags="spring-boot memory persistence">
+                <article class="lab-entry" data-self-hosting="java benchmarks" data-tags="java memory vps frameworks"><div class="lab-entry-tags" aria-label="Topics"><span>Java</span><span>VPS</span><span>Memory</span></div><h3><a href="/java-performance/experiments/openj9-vs-hotspot-256mb.html">OpenJ9 vs. HotSpot on a 256 MiB Debian VM</a></h3><p class="lab-entry-meta"><time datetime="2026-11-17">November 17, 2026</time></p><p>A short exploratory look at startup, resident memory and swap with two Java 25 applications.</p><p class="lab-entry-links"><a href="/java-performance/experiments/openj9-vs-hotspot-256mb.html">Read the experiment</a></p></article>
+                <article class="lab-entry" data-self-hosting="databases infrastructure benchmarks" data-tags="persistence postgresql mariadb memory vps"><div class="lab-entry-tags" aria-label="Topics"><span>MariaDB</span><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h3><a href="/java-performance/experiments/mariadb-postgresql-small-vps.html">MariaDB vs PostgreSQL on Small VPSes: What My Low-Memory Experiments Found</a></h3><p class="lab-entry-meta"><time datetime="2026-11-15">November 15, 2026</time></p><p>Short database-only runs on 256 MiB and 512 MiB VMs compare memory and read workloads, with different fixtures for each database.</p><p class="lab-entry-links"><a href="/java-performance/experiments/mariadb-postgresql-small-vps.html">Read the experiment</a><a href="https://github.com/PVRLabs/experiments/tree/main/mariadb/light-memory-512">MariaDB experiment record</a></p></article>
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="spring-boot memory persistence">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Spring Boot</span><span>Memory</span><span>Persistence</span></div>
                     <h3><a href="/java-performance/experiments/jpa-memory-experiment-revisited.html">JPA Memory Experiment Revisited: Hibernate Without Spring Data JPA</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-11-14">November 14, 2026</time></p>
                     <p>Shared lightweight application code, direct Hibernate without Spring Data JPA, and a Spring Boot reference. Two accepted runs per variant and workload on a 512 MiB Linux VM.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/jpa-memory-experiment-revisited.html">Read the experiment</a><a href="https://github.com/PVRLabs/experiments/tree/main/java/jdbi-hibernate-comparison">Experiment record</a></p>
                 </article>
-                <article class="lab-entry" data-tags="persistence postgresql memory vps"><div class="lab-entry-tags" aria-label="Topics"><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h3><a href="/java-performance/experiments/postgresql-low-memory.html">PostgreSQL 18 on a Small VPS: Two Low-Memory Tuning Strategies</a></h3><p class="lab-entry-meta"><time datetime="2026-11-10">November 10, 2026</time></p><p>Two low-memory configurations compared with defaults on a 512 MiB VM, using four active clients.</p><p class="lab-entry-links"><a href="/java-performance/experiments/postgresql-low-memory.html">Read the experiment</a><a href="https://github.com/PVRLabs/experiments/tree/main/postgres/light-memory-p95">Experiment record</a></p></article>
-                <article class="lab-entry" data-tags="persistence memory vps jdbc h2">
+                <article class="lab-entry" data-self-hosting="databases infrastructure benchmarks" data-tags="persistence postgresql memory vps"><div class="lab-entry-tags" aria-label="Topics"><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h3><a href="/java-performance/experiments/postgresql-low-memory.html">PostgreSQL 18 on a Small VPS: Two Low-Memory Tuning Strategies</a></h3><p class="lab-entry-meta"><time datetime="2026-11-10">November 10, 2026</time></p><p>Two low-memory configurations compared with defaults on a 512 MiB VM, using four active clients.</p><p class="lab-entry-links"><a href="/java-performance/experiments/postgresql-low-memory.html">Read the experiment</a><a href="https://github.com/PVRLabs/experiments/tree/main/postgres/light-memory-p95">Experiment record</a></p></article>
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="persistence memory vps jdbc h2">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Persistence</span><span>Memory</span><span>H2</span><span>JDBC</span></div>
                     <h3><a href="/java-performance/experiments/h2-pool-comparison.html">H2's Built-in Connection Pool vs HikariCP: Is There a Memory Cost?</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-11-06">November 6, 2026</time></p>
@@ -433,14 +433,14 @@
                     <p>Same service on a 512 MiB VM: 212 MiB as a JAR, 187 MiB on optimized HotSpot 27, 107 MiB as Oracle Native Image on JDK 25.</p>
                     <p class="lab-entry-links"><a href="/articles/spring-boot-hotspot-native-image.html">Read the article</a><a href="https://github.com/PVRLabs/experiments/tree/main/spring/boot-jdk27">Experiment record</a></p>
                 </article>
-                <article class="lab-entry" data-tags="persistence postgresql jdbc">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="persistence postgresql jdbc">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Persistence</span><span>PostgreSQL</span><span>JDBC</span><span>Scriptella</span></div>
                     <h3><a href="/java-performance/experiments/postgresql-batch-rewrite.html">Rewriting batched inserts made PostgreSQL CSV import 1.7× faster</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-10-21">October 21, 2026</time></p>
                     <p>Turning on pgJDBC batch rewriting cut the Scriptella median from 15.995 to 9.409 seconds. Handwritten JDBC went from 11.333 to 7.290. Three runs, batch size 1000.</p>
                     <p class="lab-entry-links"><a href="/java-performance/experiments/postgresql-batch-rewrite.html">Read the experiment</a><a href="https://github.com/scriptella/scriptella-benchmarks/tree/main/docs/results/2026-10-21-pg-rewrite" target="_blank" rel="noopener noreferrer">Benchmark report</a></p>
                 </article>
-                <article class="lab-entry" data-tags="javalin persistence memory vps">
+                <article class="lab-entry" data-self-hosting="java databases benchmarks" data-tags="javalin persistence memory vps">
                     <div class="lab-entry-tags" aria-label="Topics"><span>Persistence</span><span>Memory</span><span>VPS</span></div>
                     <h3><a href="/java-performance/experiments/mybatis-jooq-jdbi-512mb.html">Jdbi, MyBatis and jOOQ with Javalin on a 512 MiB VM</a></h3>
                     <p class="lab-entry-meta"><time datetime="2026-10-19">October 19, 2026</time></p>
@@ -455,7 +455,7 @@
                     <p class="lab-entry-links"><a href="/java-performance/experiments/mybatis-jooq-jdbi-256mb.html">Read the experiment</a><a href="https://github.com/PVRLabs/experiments/tree/main/javalin/sql-persistence-256mb">Experiment record</a></p>
                 </article>
 
-                <article class="lab-entry" data-tags="spring-boot packaging vps">
+                <article class="lab-entry" data-self-hosting="java infrastructure benchmarks" data-tags="spring-boot packaging vps">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Spring Boot</span>
                         <span>Packaging</span>
@@ -498,7 +498,7 @@
                         <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/spring-boot-low-memory" target="_blank" rel="noopener noreferrer">Experiment record</a>
                     </p>
                 </article>
-                <article class="lab-entry" data-tags="micronaut jvm statlite">
+                <article class="lab-entry" data-self-hosting="java monitoring" data-tags="micronaut jvm statlite">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Pyronaut</span>
                         <span>Micronaut</span>
@@ -512,7 +512,7 @@
                         <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/pyronaut-statlite" target="_blank" rel="noopener noreferrer">Experiment record</a>
                     </p>
                 </article>
-                <article class="lab-entry" data-tags="spring-boot packaging">
+                <article class="lab-entry" data-self-hosting="java infrastructure benchmarks" data-tags="spring-boot packaging">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Spring Boot</span>
                         <span>Packaging</span>
@@ -525,7 +525,7 @@
                         <a href="https://github.com/PVRLabs/experiments/tree/main/spring-boot/gradle-application-vs-spring-boot" target="_blank" rel="noopener noreferrer">Experiment record</a>
                     </p>
                 </article>
-                <article class="lab-entry" data-tags="spring-boot packaging">
+                <article class="lab-entry" data-self-hosting="java infrastructure benchmarks" data-tags="spring-boot packaging">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Spring Boot</span>
                         <span>Packaging</span>
@@ -553,7 +553,7 @@
                         <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/spring-vs-quarkus-768" target="_blank" rel="noopener noreferrer">Experiment record</a>
                     </p>
                 </article>
-                <article class="lab-entry" data-tags="spring-boot memory frameworks">
+                <article class="lab-entry" data-self-hosting="java benchmarks" data-tags="spring-boot memory frameworks">
                     <div class="lab-entry-tags" aria-label="Topics">
                         <span>Frameworks</span>
                         <span>Spring Boot</span>

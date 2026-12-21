@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>Efficient Self-Hosting: Small VPSs, Lightweight Apps &amp; Infrastructure | PVR Labs</title>
+    <meta name="description" content="Practical guides and reproducible benchmarks for running applications, databases, and monitoring on small VPSs. Reduce memory usage, infrastructure complexity, and hosting costs.">
+    <link rel="canonical" href="https://pvrlabs.xyz/self-hosting/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pvrlabs.xyz/self-hosting/">
+    <meta property="og:title" content="Efficient Self-Hosting: Small VPSs, Lightweight Apps &amp; Infrastructure | PVR Labs">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Practical guides and reproducible benchmarks for running applications, databases, and monitoring on small VPSs. Reduce memory usage, infrastructure complexity, and hosting costs.">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Efficient Self-Hosting: Small VPSs, Lightweight Apps &amp; Infrastructure | PVR Labs">
+    <meta name="twitter:description" content="Practical guides and reproducible benchmarks for running applications, databases, and monitoring on small VPSs. Reduce memory usage, infrastructure complexity, and hosting costs.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <!-- self-hosting-structured-data:start -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Efficient Self-Hosting","url":"https://pvrlabs.xyz/self-hosting/","isPartOf":{"@type":"WebSite","name":"PVR Labs","url":"https://pvrlabs.xyz/"},"mainEntity":{"@type":"ItemList","numberOfItems":46,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://pvrlabs.xyz/articles/minimal-application-metrics.html","name":"Minimal Application Metrics: Less Overhead, Simpler Integrations"},{"@type":"ListItem","position":2,"url":"https://pvrlabs.xyz/java-performance/experiments/postgresql-256mb-vps.html","name":"PostgreSQL 19 on a 256 MiB VPS: Validating a Minimal Configuration"},{"@type":"ListItem","position":3,"url":"https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html","name":"Lightweight Self-Hosted Monitoring with Beszel and StatLite"},{"@type":"ListItem","position":4,"url":"https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html","name":"Framework Benchmark v3.1: The Impact of Observability and Application Cleanup"},{"@type":"ListItem","position":5,"url":"https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html","name":"Optimizing SQLite time-series queries on a 512 MiB VPS"},{"@type":"ListItem","position":6,"url":"https://pvrlabs.xyz/articles/docker-compose-monitoring.html","name":"Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes"},{"@type":"ListItem","position":7,"url":"https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html","name":"Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS"},{"@type":"ListItem","position":8,"url":"https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html","name":"Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?"},{"@type":"ListItem","position":9,"url":"https://pvrlabs.xyz/articles/traefik-monitoring.html","name":"How to Monitor Traefik Services Without Prometheus and Grafana"},{"@type":"ListItem","position":10,"url":"https://pvrlabs.xyz/articles/design-for-scale-deploy-colocated.html","name":"Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS"},{"@type":"ListItem","position":11,"url":"https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html","name":"Go and Java on a 512 MiB VM at 100 RPS"},{"@type":"ListItem","position":12,"url":"https://pvrlabs.xyz/java-performance/experiments/helidon-27-512mib.html","name":"Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99"},{"@type":"ListItem","position":13,"url":"https://pvrlabs.xyz/articles/lightweight-application-monitoring-statlite.html","name":"Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies"},{"@type":"ListItem","position":14,"url":"https://pvrlabs.xyz/articles/java-container-memory-footprint.html","name":"Java Container Memory Footprint: Running More Applications on the Same Hardware"},{"@type":"ListItem","position":15,"url":"https://pvrlabs.xyz/articles/prometheus-grafana-explained.html","name":"What Prometheus and Grafana Actually Do for Your Web App"},{"@type":"ListItem","position":16,"url":"https://pvrlabs.xyz/articles/spring-boot-actuator-metrics-vs-prometheus.html","name":"Spring Boot Actuator Metrics vs. Prometheus: Which Endpoint Should You Use?"},{"@type":"ListItem","position":17,"url":"https://pvrlabs.xyz/java-performance/experiments/openj9-vs-hotspot-256mb.html","name":"OpenJ9 vs. HotSpot on a 256 MiB Debian VM"},{"@type":"ListItem","position":18,"url":"https://pvrlabs.xyz/articles/coilbase-petclinic-rewrite.html","name":"I Rewrote Spring PetClinic Without Spring Boot. It Used 59% Less RAM"},{"@type":"ListItem","position":19,"url":"https://pvrlabs.xyz/java-performance/experiments/mariadb-postgresql-small-vps.html","name":"MariaDB vs PostgreSQL on Small VPSes: What My Low-Memory Experiments Found"},{"@type":"ListItem","position":20,"url":"https://pvrlabs.xyz/java-performance/experiments/jpa-memory-experiment-revisited.html","name":"JPA Memory Experiment Revisited: Hibernate Without Spring Data JPA"},{"@type":"ListItem","position":21,"url":"https://pvrlabs.xyz/java-performance/experiments/postgresql-low-memory.html","name":"PostgreSQL 18 on a Small VPS: Two Low-Memory Tuning Strategies"},{"@type":"ListItem","position":22,"url":"https://pvrlabs.xyz/articles/five-java-stacks-512mb-vps.html","name":"Five Java Stacks on a 512 MiB VPS: Same Business Logic, Different Footprints"},{"@type":"ListItem","position":23,"url":"https://pvrlabs.xyz/java-performance/experiments/h2-pool-comparison.html","name":"H2's Built-in Connection Pool vs HikariCP: Is There a Memory Cost?"},{"@type":"ListItem","position":24,"url":"https://pvrlabs.xyz/articles/spring-boot-vs-javalin-jdbi.html","name":"Beyond Optimized Spring Boot: Javalin, Jdbi and a Smaller Java Application"},{"@type":"ListItem","position":25,"url":"https://pvrlabs.xyz/articles/spring-boot-hotspot-native-image.html","name":"How Lightweight Can Spring Boot Become? HotSpot 27 and Native Image"},{"@type":"ListItem","position":26,"url":"https://pvrlabs.xyz/articles/spring-boot-jdk27-optimizations.html","name":"How Far Can You Optimize Spring Boot Without Overengineering It?"},{"@type":"ListItem","position":27,"url":"https://pvrlabs.xyz/articles/telegram-health-alerts-statlite.html","name":"Telegram health alerts for small VPS apps, without a monitoring stack"},{"@type":"ListItem","position":28,"url":"https://pvrlabs.xyz/articles/monitoring-applications-behind-caddy.html","name":"Monitoring applications behind Caddy with StatLite"},{"@type":"ListItem","position":29,"url":"https://pvrlabs.xyz/java-performance/experiments/postgresql-batch-rewrite.html","name":"Rewriting batched inserts made PostgreSQL CSV import 1.7\u00d7 faster"},{"@type":"ListItem","position":30,"url":"https://pvrlabs.xyz/java-performance/experiments/mybatis-jooq-jdbi-512mb.html","name":"Jdbi, MyBatis and jOOQ with Javalin on a 512 MiB VM"},{"@type":"ListItem","position":31,"url":"https://pvrlabs.xyz/java-performance/experiments/javalin-vs-spring-boot-256mb.html","name":"Javalin vs. Spring Boot on 256 MB RAM: A Practical Java Experiment"},{"@type":"ListItem","position":32,"url":"https://pvrlabs.xyz/articles/spring-boot-jdbc-pool-reclaim.html","name":"Reducing PostgreSQL Memory Use by Shrinking Idle Connection Pools"},{"@type":"ListItem","position":33,"url":"https://pvrlabs.xyz/java-performance/experiments/pyronaut-statlite.html","name":"Can StatLite monitor a Pyronaut Python app?"},{"@type":"ListItem","position":34,"url":"https://pvrlabs.xyz/articles/spring-boot-quarkus-micronaut-jdbc.html","name":"Spring Boot, Quarkus, and Micronaut: JDBC on a 1 GiB VM"},{"@type":"ListItem","position":35,"url":"https://pvrlabs.xyz/articles/api-slow-cpu-contention.html","name":"My API Is Up, but Slow. Is It My Code or the Server?"},{"@type":"ListItem","position":36,"url":"https://pvrlabs.xyz/java-performance/experiments/spring-boot-jpa-vs-jdbc.html","name":"Spring Boot JPA vs JDBC"},{"@type":"ListItem","position":37,"url":"https://pvrlabs.xyz/articles/monitoring-fastapi-app-small-vps.html","name":"Monitoring a FastAPI App on a Small VPS"},{"@type":"ListItem","position":38,"url":"https://pvrlabs.xyz/articles/lightweight-express-monitoring.html","name":"Lightweight Express.js Monitoring Without Prometheus and Grafana"},{"@type":"ListItem","position":39,"url":"https://pvrlabs.xyz/java-performance/experiments/spring-boot-jib-layout.html","name":"Spring Boot extracted layout vs Jib exploded layout"},{"@type":"ListItem","position":40,"url":"https://pvrlabs.xyz/java-performance/experiments/spring-boot-vs-quarkus-1gib.html","name":"Spring Boot vs Quarkus at 1 GiB with swap disabled"},{"@type":"ListItem","position":41,"url":"https://pvrlabs.xyz/java-performance/experiments/gradle-application-vs-spring-boot.html","name":"Fat JAR vs extracted layout vs Gradle distribution"},{"@type":"ListItem","position":42,"url":"https://pvrlabs.xyz/articles/spring-boot-extracted-layout.html","name":"Spring Boot Fat JAR vs Extracted Layout: Does It Actually Matter?"},{"@type":"ListItem","position":43,"url":"https://pvrlabs.xyz/articles/spring-boot-vs-quarkus-512mb.html","name":"Spring Boot vs Quarkus on a 512 MB VPS"},{"@type":"ListItem","position":44,"url":"https://pvrlabs.xyz/articles/spring-boot-256mb-jdk25.html","name":"Spring Boot on a 256 MB VPS: What Changed with JDK 25 Compact Object Headers"},{"@type":"ListItem","position":45,"url":"https://pvrlabs.xyz/articles/spring-boot-512mb-vps.html","name":"Spring Boot on a 512 MB VPS: How Lightweight Monitoring Still Fits"},{"@type":"ListItem","position":46,"url":"https://pvrlabs.xyz/articles/lightweight-spring-boot-monitoring.html","name":"Lightweight Spring Boot Monitoring Without Prometheus and Grafana"}]}}</script>
+    <!-- self-hosting-structured-data:end -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/index.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+<header id="header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/#products" class="nav-link">Products</a></li>
+                <li><a href="/java-performance/experiments/" class="nav-link">Experiments</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="/self-hosting/" class="nav-link active" aria-current="page">Self-Hosting</a></li>
+                <li><a href="/#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+        </div>
+    </nav>
+</header>
+<main>
+    <section class="articles-hero">
+        <div class="container">
+            <h1>Efficient Self-Hosting</h1>
+            <p>Practical guides and reproducible benchmarks for running applications, databases, and infrastructure efficiently on small servers.</p>
+            <p class="secondary-line"><a href="/articles/">Browse all articles</a> | <a href="/java-performance/experiments/">Browse performance experiments</a></p>
+        </div>
+    </section>
+    <nav class="article-filters" aria-label="Filter articles by topic">
+    <!-- self-hosting-filters:start -->
+        <button type="button" class="article-filter active" data-filter="all" aria-pressed="true">All <span data-article-count>(46)</span></button>
+        <button type="button" class="article-filter" data-filter="java" aria-pressed="false">Java <span data-article-count>(32)</span></button>
+        <button type="button" class="article-filter" data-filter="databases" aria-pressed="false">Databases <span data-article-count>(20)</span></button>
+        <button type="button" class="article-filter" data-filter="monitoring" aria-pressed="false">Monitoring <span data-article-count>(19)</span></button>
+        <button type="button" class="article-filter" data-filter="infrastructure" aria-pressed="false">Infrastructure <span data-article-count>(17)</span></button>
+        <button type="button" class="article-filter" data-filter="benchmarks" aria-pressed="false">Benchmarks <span data-article-count>(32)</span></button>
+    <!-- self-hosting-filters:end -->
+    </nav>
+    <section class="articles-list" aria-label="Self-hosting articles">
+        <div class="container">
+    <!-- self-hosting-entries:start -->
+            <article class="article-entry" data-tags="statlite vps monitoring self-hosting benchmarks">
+                <div class="article-tags" aria-label="Article topics"><span>StatLite</span><span>Monitoring</span><span>Rust</span></div>
+                <h2><a href="/articles/minimal-application-metrics.html">Minimal Application Metrics: Less Overhead, Simpler Integrations</a></h2>
+                <div class="article-meta"><time datetime="2026-12-20">December 20, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Explore how minimal application metrics reduce instrumentation overhead, payload sizes and integration complexity, with benchmark results from Rust and examples across other ecosystems.</p>
+            </article>
+
+            <article class="article-entry" data-tags="persistence postgresql memory vps self-hosting databases infrastructure benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h2><a href="/java-performance/experiments/postgresql-256mb-vps.html">PostgreSQL 19 on a 256 MiB VPS: Validating a Minimal Configuration</a></h2><div class="article-meta"><time datetime="2026-12-20">December 20, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Four short mixed read/write runs test a minimal PostgreSQL configuration on a 256 MiB VM.</p></article>
+
+            <article class="article-entry" data-tags="statlite vps monitoring self-hosting infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>StatLite</span><span>VPS</span><span>Monitoring</span></div>
+                <h2><a href="/articles/self-hosted-monitoring-beszel-statlite.html">Lightweight Self-Hosted Monitoring with Beszel and StatLite</a></h2>
+                <div class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java rust go memory vps frameworks postgresql jdbc self-hosting databases monitoring benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div><h2><a href="/java-performance/experiments/framework-benchmarks-v3-1.html">Framework Benchmark v3.1: The Impact of Observability and Application Cleanup</a></h2><div class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>The same protocol v3 workload, after improved observability coverage and Spring Boot cleanup. Spring Boot’s sustained median RSS fell 14.1 MiB. Jex stayed close to its earlier result.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/f679325acf02f9dd614a0efdb58803bcc346531b/framework-benchmarks/evidence/v3-reference">v3.1 evidence</a></p></article>
+
+            <article class="article-entry" data-tags="statlite vps self-hosting databases benchmarks">
+                <div class="article-tags" aria-label="Article topics"><span>SQLite</span><span>Go</span><span>StatLite</span><span>VPS</span></div>
+                <h2><a href="/articles/sqlite-time-series-query-optimization.html">Optimizing SQLite time-series queries on a 512 MiB VPS</a></h2>
+                <div class="article-meta"><time datetime="2026-12-16">December 16, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.</p>
+            </article>
+
+            <article class="article-entry" data-tags="statlite vps self-hosting monitoring infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>StatLite</span><span>Docker Compose</span></div>
+                <h2><a href="/articles/docker-compose-monitoring.html">Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes</a></h2>
+                <div class="article-meta"><time datetime="2026-12-16">December 16, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Add lightweight application monitoring to your existing Docker Compose stack with StatLite, SQLite, and built-in dashboards. No Prometheus or Grafana required.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java rust go memory vps frameworks postgresql jdbc self-hosting databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div><h2><a href="/java-performance/experiments/framework-benchmarks-v3.html">Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS</a></h2><div class="article-meta"><time datetime="2026-12-15">December 15, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Seven Java, Go and Rust stacks ran the same PostgreSQL-backed workload at 100 RPS on a 512 MiB VM. Compare readiness, memory, latency and guest CPU.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/9f4e3bf4093df094f54c098285180f90dcf9a00b/framework-benchmarks/evidence/v3-reference">Benchmark evidence</a></p></article>
+
+            <article class="article-entry" data-tags="java rust go memory vps frameworks postgresql jdbc self-hosting databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div><h2><a href="/java-performance/experiments/rust-comparison-512mib.html">Rust, Go and Java on a 512 MiB VM: How Low Can Memory Usage Go?</a></h2><div class="article-meta"><time datetime="2026-12-14">December 14, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Rust averaged 6.21 MiB of peak application RSS at 100 requests per second in a two-round comparison with Go, Jex and Spring Boot.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/468699a7c7b22fe11d6296c39ada017f83ee84aa/framework-benchmarks/evidence/rust-comparison">Benchmark evidence</a></p></article>
+
+            <article class="article-entry" data-tags="statlite vps self-hosting monitoring infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>StatLite</span><span>Traefik</span><span>VPS</span></div>
+                <h2><a href="/articles/traefik-monitoring.html">How to Monitor Traefik Services Without Prometheus and Grafana</a></h2>
+                <div class="article-meta"><time datetime="2026-12-11">December 11, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Monitor Traefik services without a Prometheus server or Grafana. Track HTTP requests, errors and latency with StatLite, SQLite and no backend instrumentation.</p>
+            </article>
+
+            <article class="article-entry" data-tags="vps self-hosting infrastructure databases">
+                <div class="article-tags" aria-label="Article topics"><span>VPS</span><span>PostgreSQL</span></div>
+                <h2><a href="/articles/design-for-scale-deploy-colocated.html">Design for scale, deploy colocated: lessons from running an early-stage SaaS on a 1 GB VPS</a></h2>
+                <div class="article-meta"><time datetime="2026-12-07">December 7, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Designing an application for scalability doesn't require deploying distributed infrastructure from day one. Lessons from running an early-stage SaaS with PostgreSQL and lightweight monitoring on a single 1 GB VPS.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java memory vps frameworks postgresql jdbc self-hosting databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div><h2><a href="/java-performance/experiments/go-comparison-512mib.html">Go and Java on a 512 MiB VM at 100 RPS</a></h2><div class="article-meta"><time datetime="2026-12-04">December 4, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-go/framework-benchmarks/evidence/go-comparison">Benchmark evidence</a></p></article>
+
+            <article class="article-entry" data-tags="java memory vps frameworks postgresql jdbc self-hosting databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>VPS</span><span>PostgreSQL</span><span>Memory</span></div><h2><a href="/java-performance/experiments/helidon-27-512mib.html">Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99</a></h2><div class="article-meta"><time datetime="2026-12-02">December 2, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Two rounds compare Helidon Data JDBC with four Java stacks at 100 requests per second on a 512 MiB Debian VM.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/framework-benchmarks/tree/experiment-helidon/framework-benchmarks/evidence/helidon-comparison">Benchmark evidence</a></p></article>
+
+            <article class="article-entry" data-tags="statlite monitoring vps java spring-boot self-hosting infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>StatLite</span><span>Monitoring</span><span>VPS</span></div>
+                <h2><a href="/articles/lightweight-application-monitoring-statlite.html">Lightweight Application Monitoring with StatLite 0.9.0: Java, Python, Node.js and Reverse Proxies</a></h2>
+                <div class="article-meta"><time datetime="2026-11-30">November 30, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Monitor Spring Boot, Django, Flask, Fastify, Traefik and other apps with StatLite, one Go binary with SQLite history and a built-in dashboard.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java self-hosting infrastructure benchmarks">
+                <div class="article-tags" aria-label="Article topics"><span>Java</span><span>Kubernetes</span></div>
+                <h2><a href="/articles/java-container-memory-footprint.html">Java Container Memory Footprint: Running More Applications on the Same Hardware</a></h2>
+                <div class="article-meta"><time datetime="2026-11-25">November 25, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Measured Java memory footprints show how frameworks, persistence libraries and connection pools affect application density and infrastructure resource requirements.</p>
+            </article>
+
+            <article class="article-entry" data-tags="statlite monitoring vps self-hosting infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>StatLite</span><span>Monitoring</span><span>VPS</span></div>
+                <h2><a href="/articles/prometheus-grafana-explained.html">What Prometheus and Grafana Actually Do for Your Web App</a></h2>
+                <div class="article-meta"><time datetime="2026-11-21">November 21, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>How application metrics move from Express, FastAPI, Django, and Spring Boot through Prometheus and Grafana, and when a simpler monitoring setup makes sense.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java spring-boot statlite monitoring self-hosting">
+                <div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>StatLite</span><span>Monitoring</span></div>
+                <h2><a href="/articles/spring-boot-actuator-metrics-vs-prometheus.html">Spring Boot Actuator Metrics vs. Prometheus: Which Endpoint Should You Use?</a></h2>
+                <div class="article-meta"><time datetime="2026-11-19">November 19, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Use Spring Boot Actuator’s JSON endpoint to inspect a meter and its Prometheus endpoint for ongoing collection. Includes setup and troubleshooting for both.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java memory vps frameworks self-hosting benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Java</span><span>VPS</span><span>Memory</span></div><h2><a href="/java-performance/experiments/openj9-vs-hotspot-256mb.html">OpenJ9 vs. HotSpot on a 256 MiB Debian VM</a></h2><div class="article-meta"><time datetime="2026-11-17">November 17, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A short exploratory look at startup, resident memory and swap with two Java 25 applications.</p></article>
+
+            <article class="article-entry" data-tags="java spring-boot vps self-hosting databases benchmarks">
+<div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>VPS</span></div>
+<h2><a href="/articles/coilbase-petclinic-rewrite.html">I Rewrote Spring PetClinic Without Spring Boot. It Used 59% Less RAM</a></h2><div class="article-meta"><time datetime="2026-11-16">November 16, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A Spring PetClinic rewrite with 59% lower measured application RSS: explicit SQL, familiar architecture, and more work around forms.</p></article>
+
+            <article class="article-entry" data-tags="persistence postgresql mariadb memory vps self-hosting databases infrastructure benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>MariaDB</span><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h2><a href="/java-performance/experiments/mariadb-postgresql-small-vps.html">MariaDB vs PostgreSQL on Small VPSes: What My Low-Memory Experiments Found</a></h2><div class="article-meta"><time datetime="2026-11-15">November 15, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Short database-only runs on 256 MiB and 512 MiB VMs compare memory and read workloads, with different fixtures for each database.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/mariadb/light-memory-512">MariaDB experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="spring-boot memory persistence self-hosting java databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Spring Boot</span><span>Memory</span><span>Persistence</span></div><h2><a href="/java-performance/experiments/jpa-memory-experiment-revisited.html">JPA Memory Experiment Revisited: Hibernate Without Spring Data JPA</a></h2><div class="article-meta"><time datetime="2026-11-14">November 14, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Shared lightweight application code, direct Hibernate without Spring Data JPA, and a Spring Boot reference. Two accepted runs per variant and workload on a 512 MiB Linux VM.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/java/jdbi-hibernate-comparison">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="persistence postgresql memory vps self-hosting databases infrastructure benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>PostgreSQL</span><span>Memory</span><span>VPS</span></div><h2><a href="/java-performance/experiments/postgresql-low-memory.html">PostgreSQL 18 on a Small VPS: Two Low-Memory Tuning Strategies</a></h2><div class="article-meta"><time datetime="2026-11-10">November 10, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Two low-memory configurations compared with defaults on a 512 MiB VM, using four active clients.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/postgres/light-memory-p95">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java spring-boot graalvm vps self-hosting benchmarks">
+<div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>GraalVM</span><span>VPS</span></div>
+<h2><a href="/articles/five-java-stacks-512mb-vps.html">Five Java Stacks on a 512 MiB VPS: Same Business Logic, Different Footprints</a></h2>
+<div class="article-meta"><time datetime="2026-11-09">November 9, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+<p>Shared services across Javalin, Jex and Micronaut, with Spring JDBC and Micronaut Data references: two HotSpot and native runs per stack on a 512 MiB VM.</p></article>
+
+            <article class="article-entry" data-tags="persistence memory vps jdbc h2 self-hosting java databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Persistence</span><span>Memory</span><span>H2</span><span>JDBC</span></div><h2><a href="/java-performance/experiments/h2-pool-comparison.html">H2's Built-in Connection Pool vs HikariCP: Is There a Memory Cost?</a></h2><div class="article-meta"><time datetime="2026-11-06">November 6, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Four Linux runs compare memory and request latency with embedded H2. HikariCP used about 2 MiB more at idle and comparable memory under moderate load.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/java/h2-pool-comparison">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java spring-boot graalvm vps self-hosting databases benchmarks">
+                <div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>GraalVM</span><span>VPS</span></div>
+                <h2><a href="/articles/spring-boot-vs-javalin-jdbi.html">Beyond Optimized Spring Boot: Javalin, Jdbi and a Smaller Java Application</a></h2>
+                <div class="article-meta"><time datetime="2026-11-02">November 2, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>A database-backed service on a 512 MiB VM: comparing optimized Spring Boot with Javalin and Jdbi on HotSpot 27 and Oracle Native Image 25.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java spring-boot graalvm vps self-hosting benchmarks frameworks memory packaging">
+                <div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>GraalVM</span><span>VPS</span></div>
+                <h2><a href="/articles/spring-boot-hotspot-native-image.html">How Lightweight Can Spring Boot Become? HotSpot 27 and Native Image</a></h2>
+                <div class="article-meta"><time datetime="2026-10-28">October 28, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>On a 512 MiB VM, the same Spring Boot service used 212 MiB as a JAR, 187 MiB on optimized HotSpot 27, and 107 MiB as Oracle Native Image on JDK 25. Startup went from 11.91 s to 3.79 s to 0.183 s.</p>
+            <p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/spring/boot-jdk27">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java spring-boot vps statlite monitoring self-hosting benchmarks">
+                <div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>VPS</span></div>
+                <h2><a href="/articles/spring-boot-jdk27-optimizations.html">How Far Can You Optimize Spring Boot Without Overengineering It?</a></h2>
+                <div class="article-meta"><time datetime="2026-10-27">October 27, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>On a 512 MiB VM, a combined deployment change cut startup by 68% and app RSS by 25 MiB. MyBatis and embedded H2 follow-ups explore the costs of going further.</p>
+            </article>
+
+            <article class="article-entry" data-tags="vps statlite monitoring self-hosting infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>VPS</span><span>StatLite</span><span>Monitoring</span></div>
+                <h2><a href="/articles/telegram-health-alerts-statlite.html">Telegram health alerts for small VPS apps, without a monitoring stack</a></h2>
+                <div class="article-meta"><time datetime="2026-10-26">October 26, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>A scheduled shell check turns StatLite application health into Telegram alerts and recovery messages. Remembered state avoids repeated alerts and false recoveries when health data is missing.</p>
+            </article>
+
+            <article class="article-entry" data-tags="statlite monitoring caddy self-hosting infrastructure">
+                <div class="article-tags" aria-label="Article topics"><span>Caddy</span><span>Monitoring</span><span>StatLite</span></div>
+                <h2><a href="/articles/monitoring-applications-behind-caddy.html">Monitoring applications behind Caddy with StatLite</a></h2>
+                <div class="article-meta"><time datetime="2026-10-23">October 23, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Use Caddy's per-host metrics to follow HTTP requests, errors and response latency across applications without changing their code.</p>
+            </article>
+
+            <article class="article-entry" data-tags="persistence postgresql jdbc self-hosting java databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Persistence</span><span>PostgreSQL</span><span>JDBC</span><span>Scriptella</span></div><h2><a href="/java-performance/experiments/postgresql-batch-rewrite.html">Rewriting batched inserts made PostgreSQL CSV import 1.7× faster</a></h2><div class="article-meta"><time datetime="2026-10-21">October 21, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Turning on pgJDBC batch rewriting cut the Scriptella median from 15.995 to 9.409 seconds. Handwritten JDBC went from 11.333 to 7.290. Three runs, batch size 1000.</p><p class="article-evidence"><a href="https://github.com/scriptella/scriptella-benchmarks/tree/main/docs/results/2026-10-21-pg-rewrite" target="_blank" rel="noopener noreferrer">Benchmark report</a></p></article>
+
+            <article class="article-entry" data-tags="javalin persistence memory vps self-hosting java databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Persistence</span><span>Memory</span><span>VPS</span></div><h2><a href="/java-performance/experiments/mybatis-jooq-jdbi-512mb.html">Jdbi, MyBatis and jOOQ with Javalin on a 512 MiB VM</a></h2><div class="article-meta"><time datetime="2026-10-19">October 19, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Two runs per library with H2, 512 MiB RAM, and no swap. MyBatis used the least median workload RSS; Jdbi was competitive on latency. Includes repository code and a separate monitored MyBatis repeat.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/javalin/sql-persistence-512mb">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="javalin spring-boot frameworks vps memory self-hosting java databases monitoring benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>VPS</span><span>Memory</span></div><h2><a href="/java-performance/experiments/javalin-vs-spring-boot-256mb.html">Javalin vs. Spring Boot on 256 MB RAM: A Practical Java Experiment</a></h2><div class="article-meta"><time datetime="2026-10-13">October 13, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>Equivalent JDBC APIs with H2 and monitoring on a 256 MiB Alpine VM. Both completed the workload; Javalin started faster, used less resident memory, and left more RAM available.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/javalin/vps-256mb">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java spring-boot jdbc postgresql self-hosting databases benchmarks memory persistence">
+                <div class="article-tags" aria-label="Article topics"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span></div>
+                <h2><a href="/articles/spring-boot-jdbc-pool-reclaim.html">Reducing PostgreSQL Memory Use by Shrinking Idle Connection Pools</a></h2>
+                <div class="article-meta"><time datetime="2026-10-09">October 9, 2026</time> · Updated <time datetime="2026-10-17">October 17, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Two pools released 18 idle connections. PostgreSQL cgroup memory was approximately 29 MiB lower. Recorded timelines show retirement and the latency cost of reopening.</p>
+            <p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/java/jdbc-pool-reclaim" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="micronaut jvm statlite self-hosting java monitoring"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Pyronaut</span><span>Micronaut</span><span>StatLite</span></div><h2><a href="/java-performance/experiments/pyronaut-statlite.html">Can StatLite monitor a Pyronaut Python app?</a></h2><div class="article-meta"><time datetime="2026-10-06">October 6, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A Pyronaut app with Micronaut management and Micrometer Prometheus enabled worked with StatLite's existing Micronaut target, with no StatLite code changes.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/statlite/pyronaut-statlite" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java vps statlite spring-boot monitoring quarkus micronaut self-hosting databases benchmarks memory frameworks">
+                <div class="article-tags" aria-label="Article topics"><span>VPS</span><span>StatLite</span><span>Spring Boot</span><span>Quarkus</span><span>Micronaut</span></div>
+                <h2><a href="/articles/spring-boot-quarkus-micronaut-jdbc.html">Spring Boot, Quarkus, and Micronaut: JDBC on a 1 GiB VM</a></h2>
+                <div class="article-meta"><time datetime="2026-10-05">October 5, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Equivalent JDBC applications on Java 25, with measured startup, resident memory, and CPU. Quarkus and Micronaut converge near the end of this small-VM run.</p>
+            <p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/statlite/spring-quarkus-micronaut-jdbc" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java statlite spring-boot monitoring self-hosting infrastructure">
+                <div class="article-tags" aria-label="Article topics">
+                    <span>StatLite</span>
+                    <span>Monitoring</span>
+                    <span>Spring Boot</span>
+                </div>
+                <h2><a href="/articles/api-slow-cpu-contention.html">My API Is Up, but Slow. Is It My Code or the Server?</a></h2>
+                <div class="article-meta"><time datetime="2026-09-28">September 28, 2026</time> · Updated <time datetime="2026-10-12">October 12, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>A hypothetical slow API on a small VPS shows how application and host metrics can point to CPU contention from another process.</p>
+            </article>
+
+            <article class="article-entry" data-tags="spring-boot memory persistence self-hosting java databases benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Persistence</span><span>Spring Boot</span><span>Memory</span></div><h2><a href="/java-performance/experiments/spring-boot-jpa-vs-jdbc.html">Spring Boot JPA vs JDBC</a></h2><div class="article-meta"><time datetime="2026-09-26">September 26, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A small stars app used about 90 MiB less RSS with JDBC than with JPA and Hibernate, and reached its dashboard about four seconds sooner.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/spring-boot/jpa-vs-jdbc-stars" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="vps statlite monitoring fastapi self-hosting">
+                <div class="article-tags" aria-label="Article topics"><span>VPS</span>
+                    <span>StatLite</span>
+                    <span>Monitoring</span>
+                    <span>FastAPI</span>
+                </div>
+                <h2><a href="/articles/monitoring-fastapi-app-small-vps.html">Monitoring a FastAPI App on a Small VPS</a></h2>
+                <div class="article-meta"><time datetime="2026-09-22">September 22, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Monitor a FastAPI app on a small VPS with prometheus-fastapi-instrumentator and StatLite. Track requests, HTTP errors, and average latency in SQLite.</p>
+            </article>
+
+            <article class="article-entry" data-tags="vps statlite monitoring express self-hosting">
+                <div class="article-tags" aria-label="Article topics"><span>VPS</span>
+                    <span>StatLite</span>
+                    <span>Monitoring</span>
+                    <span>Express</span>
+                </div>
+                <h2><a href="/articles/lightweight-express-monitoring.html">Lightweight Express.js Monitoring Without Prometheus and Grafana</a></h2>
+                <div class="article-meta"><time datetime="2026-09-21">September 21, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Monitor Express traffic, errors, latency, and optional Node.js process metrics with express-prom-bundle and StatLite, without running Prometheus or Grafana.</p>
+            </article>
+
+            <article class="article-entry" data-tags="spring-boot packaging self-hosting java infrastructure benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Spring Boot</span><span>Packaging</span></div><h2><a href="/java-performance/experiments/spring-boot-jib-layout.html">Spring Boot extracted layout vs Jib exploded layout</a></h2><div class="article-meta"><time datetime="2026-09-21">September 21, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A short comparison of Spring Boot's extracted layout and a Jib-style exploded application layout on a constrained VM.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/spring-boot/jib-application-vs-spring-boot" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="spring-boot memory frameworks self-hosting java benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Frameworks</span><span>Spring Boot</span><span>Memory</span></div><h2><a href="/java-performance/experiments/spring-boot-vs-quarkus-1gib.html">Spring Boot vs Quarkus at 1 GiB with swap disabled</a></h2><div class="article-meta"><time datetime="2026-09-21">September 21, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A no-swap follow-up comparing RSS, process swap, workload health, and monitoring continuity with approximately 1 GiB of RAM.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/statlite/spring-vs-quarkus-768/results/follow-up-1g" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="spring-boot packaging self-hosting java infrastructure benchmarks"><div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>Spring Boot</span><span>Packaging</span></div><h2><a href="/java-performance/experiments/gradle-application-vs-spring-boot.html">Fat JAR vs extracted layout vs Gradle distribution</a></h2><div class="article-meta"><time datetime="2026-09-17">September 17, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>A quick comparison of fat JAR, extracted layout, and Gradle application distribution startup and first-request latency.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/spring-boot/gradle-application-vs-spring-boot" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="spring-boot packaging vps self-hosting java infrastructure benchmarks"><div class="article-tags" aria-label="Article topics"><span>Spring Boot</span><span>Packaging</span><span>VPS</span></div><h2><a href="/articles/spring-boot-extracted-layout.html">Spring Boot Fat JAR vs Extracted Layout: Does It Actually Matter?</a></h2><div class="article-meta"><time datetime="2026-09-11">September 11, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div><p>The official extracted layout cut median Spring startup 23.3% and first-request latency 34.1% in six paired runs. Settled RSS and swap did not show a material winner.</p><p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/spring-boot/extracted-layout" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java vps statlite spring-boot self-hosting benchmarks frameworks">
+                <div class="article-tags" aria-label="Article topics">
+                    <span>VPS</span>
+                    <span>StatLite</span>
+                    <span>Spring Boot</span>
+                </div>
+                <h2><a href="/articles/spring-boot-vs-quarkus-512mb.html">Spring Boot vs Quarkus on a 512 MB VPS</a></h2>
+                <div class="article-meta"><time datetime="2026-09-02">September 2, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>The same Star Pulse workload, JDK 25, and 80 MiB heap. Quarkus started larger, then had the smaller resident set, while RSS hid swap and the box later ran out of headroom.</p>
+            <p class="article-evidence"><a href="/java-performance/experiments/spring-boot-vs-quarkus-768.html">768 MiB follow-up</a> &middot; <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/spring-vs-quarkus" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java vps statlite spring-boot self-hosting benchmarks">
+                <div class="article-tags" aria-label="Article topics">
+                    <span>VPS</span>
+                    <span>StatLite</span>
+                    <span>Spring Boot</span>
+                </div>
+                <h2><a href="/articles/spring-boot-256mb-jdk25.html">Spring Boot on a 256 MB VPS: What Changed with JDK 25 Compact Object Headers</a></h2>
+                <div class="article-meta"><time datetime="2026-08-25">August 25, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>A JDK 25 Alpine follow-up completed the hour on a nominal 256 MiB VPS, but high swap use and a long scheduling delay kept the result firmly in stretch-test territory.</p>
+            <p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/statlite/spring-boot-low-memory" target="_blank" rel="noopener noreferrer">Experiment record</a></p></article>
+
+            <article class="article-entry" data-tags="java vps statlite spring-boot self-hosting monitoring infrastructure benchmarks">
+                <div class="article-tags" aria-label="Article topics">
+                    <span>VPS</span>
+                    <span>StatLite</span>
+                    <span>Spring Boot</span>
+                </div>
+                <h2><a href="/articles/spring-boot-512mb-vps.html">Spring Boot on a 512 MB VPS: How Lightweight Monitoring Still Fits</a></h2>
+                <div class="article-meta"><time datetime="2026-08-20">August 20, 2026</time> · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>A Spring Boot 3.5 app with JPA, Tomcat, and Actuator ran on 512 MB plus a small swapfile. The monitor stayed around 12 MiB.</p>
+            </article>
+
+            <article class="article-entry" data-tags="java vps statlite monitoring spring-boot self-hosting">
+                <div class="article-tags" aria-label="Article topics"><span>VPS</span>
+                    <span>StatLite</span>
+                    <span>Monitoring</span>
+                    <span>Spring Boot</span>
+                </div>
+                <h2><a href="/articles/lightweight-spring-boot-monitoring.html">Lightweight Spring Boot Monitoring Without Prometheus and Grafana</a></h2>
+                <div class="article-meta"><time datetime="2026-07-19">July 19, 2026</time> · Updated September 29, 2026 · <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>Turn Spring Boot Actuator data into a focused dashboard for a few applications on a VPS, without operating a full Prometheus and Grafana stack.</p>
+            </article>
+    <!-- self-hosting-entries:end -->
+        </div>
+    </section>
+</main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span></p></div></footer>
+<script src="/script.js?v=20261129"></script>
+</body>
+</html>

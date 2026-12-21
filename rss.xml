@@ -23,6 +23,15 @@
       <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/postgresql-256mb-vps/og-preview.png" />
     </item>
     <item>
+      <title>Lightweight Self-Hosted Monitoring: Beszel + StatLite</title>
+      <link>https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html</guid>
+      <description>Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/lightweight-self-hosted-monitoring/cover.png" />
+    </item>
+    <item>
       <title>Framework Benchmark v3.1: The Impact of Observability and Application Cleanup</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</guid>
@@ -30,15 +39,6 @@
       <pubDate>Sat, 19 Dec 2026 00:00:00 -0800</pubDate>
       <category>Experiment</category>
       <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/framework-benchmarks-v3-1/og-preview.png" />
-    </item>
-    <item>
-      <title>Lightweight Self-Hosted Monitoring with Beszel and StatLite</title>
-      <link>https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html</link>
-      <guid isPermaLink="true">https://pvrlabs.xyz/articles/self-hosted-monitoring-beszel-statlite.html</guid>
-      <description>Monitor your servers and applications with Beszel and StatLite. A lightweight self-hosted monitoring stack for small VPS instances without dedicated infrastructure.</description>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 -0800</pubDate>
-      <category>Article</category>
-      <media:thumbnail url="https://pvrlabs.xyz/articles/img/lightweight-self-hosted-monitoring/cover.png" />
     </item>
     <item>
       <title>My Python Web App Uses About 20 MB of RAM. Why Would I Rewrite It in Rust?</title>
@@ -50,15 +50,6 @@
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/python-web-app-20mb-rust/cover.webp" />
     </item>
     <item>
-      <title>Optimizing SQLite time-series queries on a 512 MiB VPS</title>
-      <link>https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</link>
-      <guid isPermaLink="true">https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</guid>
-      <description>Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.</description>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 -0800</pubDate>
-      <category>Article</category>
-      <media:thumbnail url="https://pvrlabs.xyz/articles/img/sqlite-time-series-query-optimization/og-preview.png" />
-    </item>
-    <item>
       <title>Add Lightweight Monitoring to Your Docker Compose Stack in Five Minutes</title>
       <link>https://pvrlabs.xyz/articles/docker-compose-monitoring.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/docker-compose-monitoring.html</guid>
@@ -66,6 +57,15 @@
       <pubDate>Wed, 16 Dec 2026 00:00:00 -0800</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/docker-compose-monitoring/og-preview.png" />
+    </item>
+    <item>
+      <title>Optimizing SQLite time-series queries on a 512 MiB VPS</title>
+      <link>https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/sqlite-time-series-query-optimization.html</guid>
+      <description>Ordered endpoint queries and a composite index cut warm 90-day SQLite query latency from 503.5 ms to 58.1 ms on a 512 MiB VM without rollup tables.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/sqlite-time-series-query-optimization/og-preview.png" />
     </item>
     <item>
       <title>Seven Backend Stacks on a 512 MiB VM: Java, Go and Rust at 100 RPS</title>
@@ -113,15 +113,6 @@
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/design-for-scale-deploy-colocated/og-preview.jpg" />
     </item>
     <item>
-      <title>Go and Java on a 512 MiB VM at 100 RPS</title>
-      <link>https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</link>
-      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</guid>
-      <description>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</description>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 -0800</pubDate>
-      <category>Experiment</category>
-      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg" />
-    </item>
-    <item>
       <title>Your Application Metrics Are Business Intelligence. Who Gets to Use Them?</title>
       <link>https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/application-metrics-data-ownership.html</guid>
@@ -129,6 +120,15 @@
       <pubDate>Fri, 04 Dec 2026 00:00:00 -0800</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/application-metrics-data-ownership/og-preview.png" />
+    </item>
+    <item>
+      <title>Go and Java on a 512 MiB VM at 100 RPS</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/go-comparison-512mib.html</guid>
+      <description>Go net/http reached readiness in 0.47 seconds and used 16 MiB of application RSS in a two-round comparison with Jex, Quarkus and Spring Boot.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/go-comparison-512mib.svg" />
     </item>
     <item>
       <title>Helidon 27 on a 512 MiB VM: 168 MiB RSS and 8.4 ms p99</title>
@@ -203,10 +203,10 @@
       <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/openj9-vs-hotspot-256mb-og.jpg" />
     </item>
     <item>
-      <title>Spring PetClinic, Rewritten Without Spring Boot or Hibernate</title>
+      <title>Spring PetClinic Without Spring Boot: 59% Less RAM</title>
       <link>https://pvrlabs.xyz/articles/coilbase-petclinic-rewrite.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/coilbase-petclinic-rewrite.html</guid>
-      <description>Rewritten with CoilBase + Jex + Jdbi: 59% less application RSS and 85% smaller deployment in this experiment. Results measure the combined application-stack change.</description>
+      <description>A Spring PetClinic rewrite using CoilBase, Jex and Jdbi. Compare measured application RSS, deployment size and development experience with Spring Boot.</description>
       <pubDate>Mon, 16 Nov 2026 00:00:00 -0800</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/coilbase-petclinic/og-preview.png" />
@@ -239,10 +239,10 @@
       <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/postgresql-low-memory-og.jpg" />
     </item>
     <item>
-      <title>Five Java Stacks on a 512 MiB VPS: Same Business Logic, Different Footprints</title>
+      <title>Java Framework Memory Comparison on a 512 MiB VPS</title>
       <link>https://pvrlabs.xyz/articles/five-java-stacks-512mb-vps.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/five-java-stacks-512mb-vps.html</guid>
-      <description>Shared services across Javalin, Jex and Micronaut, with Spring JDBC and Micronaut Data references: two HotSpot and native runs per stack on a 512 MiB VM.</description>
+      <description>Compare five Java stacks on a 512 MiB VPS, including Spring Boot and lightweight alternatives, with HotSpot and Native Image measurements.</description>
       <pubDate>Mon, 09 Nov 2026 00:00:00 -0800</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/five-java-stacks-512mb-vps/og-preview.png" />
@@ -434,6 +434,7 @@
       <description>A short comparison of two filesystem layouts for the same Spring Boot application.</description>
       <pubDate>Mon, 21 Sep 2026 00:00:00 -0700</pubDate>
       <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/img/pvrlabs-java-performance-og.jpg" />
     </item>
     <item>
       <title>Spring Boot vs Quarkus at 1 GiB with Swap Disabled</title>
@@ -460,6 +461,7 @@
       <description>A quick exploratory comparison of three Spring Boot packaging and launch layouts.</description>
       <pubDate>Thu, 17 Sep 2026 00:00:00 -0700</pubDate>
       <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/img/pvrlabs-java-performance-og.jpg" />
     </item>
     <item>
       <title>Spring Boot Fat JAR vs Extracted Layout</title>
@@ -523,6 +525,42 @@
       <pubDate>Fri, 14 Aug 2026 00:00:00 -0700</pubDate>
       <category>Article</category>
       <media:thumbnail url="https://pvrlabs.xyz/articles/img/reviewing-ai-generated-code-vscode-aibadger/cover.webp" />
+    </item>
+    <item>
+      <title>I Taught Maven to Be an Introvert</title>
+      <link>https://pvrlabs.xyz/articles/introverted-maven.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/introverted-maven.html</guid>
+      <description>A small Bash wrapper cut successful Maven output by more than 99.7% while preserving useful diagnostics for coding agents.</description>
+      <pubDate>Thu, 30 Jul 2026 15:45:00 -0700</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/mvnlite_cover.webp" />
+    </item>
+    <item>
+      <title>Local-First AI Coding for Proprietary Repositories</title>
+      <link>https://pvrlabs.xyz/articles/air-gapped-ai-coding.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/air-gapped-ai-coding.html</guid>
+      <description>Keep proprietary repositories local while using AI chats through a controlled, reviewable workflow.</description>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 -0700</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/air-gapped-coding.webp" />
+    </item>
+    <item>
+      <title>Lightweight Spring Boot Monitoring Without Prometheus and Grafana</title>
+      <link>https://pvrlabs.xyz/articles/lightweight-spring-boot-monitoring.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/lightweight-spring-boot-monitoring.html</guid>
+      <description>Monitor Spring Boot applications on a small VPS using Actuator and StatLite, without operating a full Prometheus and Grafana stack.</description>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 -0700</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/statlite-monitoring-og.jpg" />
+    </item>
+    <item>
+      <title>Reduce Claude Code Context with Local Repository Mapping</title>
+      <link>https://pvrlabs.xyz/articles/claude-code-token-savings.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/claude-code-token-savings.html</guid>
+      <description>Local repository mapping prepares focused Claude Code review context, reducing repeated file reads and tool overhead without bypassing provider quotas.</description>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 -0700</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/claude-code-token-savings-og.jpg" />
     </item>
   </channel>
 </rss>
