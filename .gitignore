@@ -6,3 +6,5 @@ node_modules/
 
 .agent-logs/
 .badger/settings.json
+tests/__pycache__/
+tools/__pycache__/
