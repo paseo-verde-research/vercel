@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Application Metrics: Less Overhead, Simpler Integrations | PVR Labs</title>
+    <meta name="author" content="Ted Kupolov">
+    <meta name="description" content="Explore how minimal application metrics reduce instrumentation overhead, payload sizes and integration complexity, with benchmark results from Rust and examples across other ecosystems.">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/minimal-application-metrics.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/minimal-application-metrics.html">
+    <meta property="og:title" content="Minimal Application Metrics: Less Overhead, Simpler Integrations">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Explore how minimal application metrics reduce instrumentation overhead, payload sizes and integration complexity, with benchmark results from Rust and examples across other ecosystems.">
+    <meta property="article:published_time" content="2026-12-20T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00-08:00">
+    <meta property="article:section" content="Engineering / Experiments">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/minimal-application-metrics/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Essential application metrics and measured Rust instrumentation payload sizes.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Minimal Application Metrics: Less Overhead, Simpler Integrations">
+    <meta name="twitter:description" content="Explore how minimal application metrics reduce instrumentation overhead, payload sizes and integration complexity, with benchmark results from Rust and examples across other ecosystems.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/minimal-application-metrics/og-preview.png">
+    <meta name="twitter:image:alt" content="Essential application metrics and measured Rust instrumentation payload sizes.">
+    <style>
+        .article-body { overflow-wrap: anywhere; }
+        .article-body pre { white-space: pre; }
+        .monitoring-table { overflow-x: auto; margin-bottom: 1.5rem; }
+        .monitoring-table table { font-variant-numeric: tabular-nums; }
+        .monitoring-table tr > :not(:first-child) { text-align: right; }
+        .monitoring-table td { white-space: nowrap; }
+        .monitoring-table th { min-width: 6rem; }
+        .article-page h1 { font-size: clamp(1.65rem, 4.4vw, 2.2rem); }
+        .article-body figure a { display: block; min-height: 44px; cursor: zoom-in; }
+        .monitoring-table table { width: 100%; border-collapse: collapse; }
+        .monitoring-table th, .monitoring-table td {
+            padding: 0.65rem clamp(0.35rem, 1.5vw, 0.85rem);
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+        .monitoring-table th[scope="row"] { font-weight: 600; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Minimal Application Metrics: Less Overhead, Simpler Integrations",
+      "description": "Explore how minimal application metrics reduce instrumentation overhead, payload sizes and integration complexity, with benchmark results from Rust and examples across other ecosystems.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/minimal-application-metrics.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "articleSection": "Engineering / Experiments",
+      "datePublished": "2026-12-20T00:00:00-08:00",
+      "dateModified": "2026-12-20T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/minimal-application-metrics/og-preview.png"
+    }
+    </script>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+    <nav class="article-product-nav" aria-label="StatLite article links">
+        <a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a>
+        <a href="/statlite/" class="article-product-nav__link article-product-nav__link--product">StatLite</a>
+    </nav>
+    <h1>Minimal Application Metrics: Less Overhead, Simpler Integrations</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy" target="_blank" rel="noopener noreferrer">Ted Kupolov</a> &middot; <time datetime="2026-12-20">December 20, 2026</time></div>
+    <div class="article-body" data-lightbox-scope>
+<p>How much instrumentation does a small application need? Start with the questions you need to answer when something goes wrong:</p>
+<ul><li>Is the application healthy?</li><li>How much traffic is it receiving?</li><li>Are HTTP errors increasing?</li><li>Is average response latency increasing?</li><li>Is resource consumption increasing?</li></ul>
+<p>Detailed histograms, route dimensions and hundreds of time series can be valuable. They also require collection, transfer and storage. On a small VPS, the right starting point may be a smaller set of signals that answers those operational questions, with richer instrumentation added where its diagnostic value justifies the cost.</p>
+<figure><img src="/articles/img/minimal-application-metrics/cover.svg" width="1200" height="600" alt="Essential operational signals cover health, traffic, errors, average latency and resource usage. Richer instrumentation can add route and status dimensions, latency distributions and custom metric series." decoding="async"><figcaption>Different instrumentation scopes answer different operational questions.</figcaption></figure>
+<p>This is an engineering trade-off, not a target number of metrics. PVR Labs built <a href="https://github.com/PVRLabs/statlite">StatLite</a> as a lightweight self-hosted monitoring tool around a bounded set of application signals. Its <a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md">Metrics V1 specification</a> provides one way to expose those signals. The <a href="/articles/self-hosted-monitoring-beszel-statlite.html">self-hosted monitoring guide</a> puts application and server visibility in the context of a small deployment.</p>
+<h2>Open standards and minimal metrics are complementary</h2>
+<p>StatLite supports existing instrumentation and open formats across many of its supported frameworks. Prometheus defines a common metric model and exposition formats, but framework integrations do not all use the same metric names, labels or meanings. <a href="https://opentelemetry.io/docs/specs/semconv/">OpenTelemetry semantic conventions</a> provide shared names and meanings for many signals, though individual instrumentation and versions can still differ.</p>
+<p>Metrics V1 is an additional option for a framework without suitable existing instrumentation, a custom application with a small set of operational needs, or a resource-constrained deployment where a predictable contract helps. It exposes a JSON snapshot with status and optional aggregate HTTP and process signals. By defining a small, consistent set of metric names, units and semantics, Metrics V1 simplifies integration with new frameworks without requiring a framework-specific metrics mapping in the collector. Applications already exposing suitable metrics do not need to switch. For a practical look at existing framework endpoints, see <a href="/articles/spring-boot-actuator-metrics-vs-prometheus.html">Spring Boot Actuator metrics and Prometheus</a>.</p>
+<h2>Measuring the benefits: Axum and Actix Web</h2>
+<p>The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/rust/axum.md">Axum</a> and <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/rust/actix-web.md">Actix Web</a> guides compare an uninstrumented application, specific Prometheus HTTP exporters and Metrics V1 recipes. The table compares the HTTP-only exporter builds with Metrics V1 HTTP plus Linux process instrumentation. Each value is the median of three runs.</p>
+<figure data-gallery><a class="screenshot-link" href="/articles/img/minimal-application-metrics/rust-comparison.png" aria-label="Open the Rust instrumentation comparison at full size"><img src="/articles/img/minimal-application-metrics/rust-comparison.svg" width="1500" height="930" alt="Absolute executable size, idle RSS and payload size for the tested Axum and Actix Web Prometheus exporters and Metrics V1 builds. The table below lists each value." decoding="async"></a><figcaption>Three-run medians for the tested builds. The exporters provide route/status dimensions and latency histograms that Metrics V1 does not.</figcaption></figure>
+<div class="monitoring-table"><table><thead><tr><th scope="col">Measurement</th><th scope="col">Axum: exporter to V1</th><th scope="col">Actix Web: exporter to V1</th></tr></thead><tbody>
+<tr><th scope="row">Executable size</th><td>2.26 to 1.80 MiB<br>20% lower</td><td>5.24 to 2.89 MiB<br>45% lower</td></tr>
+<tr><th scope="row">Idle RSS</th><td>4,036 to 3,676 KiB<br>9% lower</td><td>4,908 to 3,756 KiB<br>23% lower</td></tr>
+<tr><th scope="row">Metrics payload</th><td>1,649 to 338 bytes<br>80% lower</td><td>1,722 to 342 bytes<br>80% lower</td></tr>
+</tbody></table></div>
+<p>The tests used default, unstripped Rust 1.93.0 release builds on an x86-64 Linux VM with one vCPU and 512 MiB configured RAM. Each run warmed 100 requests, idled for one second, then sent 2,000 successful loopback requests in ten batches using four client threads. Separate trials scraped roughly every 100 ms. Payloads are final scrapes after one route/status combination was warmed.</p>
+<p>The tested <code>axum-prometheus</code> 0.10.1 and <code>actix-web-prom</code> 0.10.0 exporters provide route/status dimensions and latency histograms; their process instrumentation was disabled. The V1 builds instead report aggregate HTTP signals and process CPU and RSS. Payload size can change with route count and exporter configuration. Short CPU and wall-time measurements in the guides are too variable for a confident ranking. These results reflect the tested implementations and their different features, not an inherent advantage of JSON over Prometheus exposition.</p>
+<p>A separate <a href="/java-performance/experiments/framework-benchmarks-v3-1.html">framework observability follow-up</a> examines a broader workload where instrumentation and application changes were combined.</p>
+<h2>Lightweight integrations beyond Rust</h2>
+<p>Other guides compare minimal instrumentation with otherwise uninstrumented applications, not with Prometheus exporters:</p>
+<ul><li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/tanstack-start.md">TanStack Start</a>: metrics responses were 376 to 378 bytes; the deployed build grew by 1,641 bytes excluding source maps. The recipe adds no runtime dependencies.</li>
+<li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/vue-nuxt.md">Vue/Nuxt</a>: the payload was about 370 bytes and additional deployed files totaled about 2.3 KB excluding source maps. The recipe adds no runtime dependencies.</li>
+<li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/go/gin.md">Go/Gin</a>: the guide reports less than 1 MiB additional process RSS and 28 KiB added to the executable.</li></ul>
+<p>The JavaScript measurements used three trials per production build on a single-vCPU, 512 MiB Linux VM without swap. The Go measurements used Go 1.27.4 and Gin 1.12.0 on a single-vCPU, 512 MiB Linux VM, with three paired mixed-traffic trials. These are observations of the example integrations, not guarantees for other applications. Request coverage also depends on where the framework invokes the instrumentation.</p>
+<h2>Efficiency throughout the monitoring pipeline</h2>
+<p>There are three separate places to limit work:</p>
+<ul><li><strong>Minimal instrumentation.</strong> Maintain and expose the aggregate signals an application needs. A fixed set of counters avoids adding metric state for each route, though request handling and runtime state can still have costs.</li>
+<li><strong>Selective collection.</strong> Read relevant signals from an existing endpoint without retaining every exposed metric and label. The producer may still generate the full response, which must be transferred and parsed.</li>
+<li><strong>Bounded storage.</strong> Normalize a predictable set of application signals and retain history according to the configured policy. Target count, polling frequency and retention still affect total storage.</li></ul>
+<p>These choices can reduce work at different stages: instrumentation in the application, bytes sent over the network, parsing and storage in the collector, and work on historical queries. The Rust payload and footprint figures above measure specific producer builds; they do not measure all these downstream effects.</p>
+<p>StatLite applies selective collection and its normalized storage model to both supported Prometheus integrations and Metrics V1. Switching an already supported Prometheus endpoint to V1 does not necessarily reduce the SQLite data retained. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/low-resource-monitoring.md">resource guidance</a> explains deployment considerations. The separate <a href="/articles/sqlite-time-series-query-optimization.html">SQLite time-series optimization article</a> examines historical query work shared across integrations, not a V1-specific gain.</p>
+<h2>Where minimal metrics are not enough</h2>
+<p>An average can show a trend while hiding a small group of very slow requests. Metrics V1 has no latency percentiles or detailed distributions, arbitrary custom metric definitions, or per-route and per-label breakdowns. Aggregate errors can tell you that failures increased, but not which endpoint or tenant caused them.</p>
+<p>Use richer instrumentation when you need tail-latency objectives, route-level diagnosis, business-specific counters or detailed breakdowns across services. A histogram and carefully chosen labels can answer questions that aggregate counters cannot. For multi-worker applications, counters are process-local unless the application aggregates them; otherwise monitor workers as separate targets where supported. Check each integration's deployment limits.</p>
+<p>Useful operational visibility does not always require comprehensive instrumentation. The right scope depends on the questions you must answer and the resources you can spend answering them.</p>
+<div class="article-cta"><p><strong>Explore StatLite</strong></p><p>See the <a href="https://github.com/PVRLabs/statlite">GitHub repository</a>, <a href="/statlite/demo.html">live demo</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md">Metrics V1 specification</a> and the integration guides linked above.</p></div>
+<dialog class="screenshot-lightbox" aria-label="Expanded image" data-screenshot-lightbox>
+    <button type="button" class="screenshot-lightbox__close" aria-label="Close expanded image" data-lightbox-close>&times;</button>
+    <figure class="screenshot-lightbox__content">
+        <img class="screenshot-lightbox__image" data-lightbox-image alt="">
+        <figcaption class="screenshot-lightbox__caption" data-lightbox-caption></figcaption>
+    </figure>
+</dialog>
+</div>
+<section class="article-comments" aria-labelledby="discussion-heading">
+    <h2 id="discussion-heading">Discussion</h2>
+    <p>Questions, feedback, or suggestions? Join the discussion using your GitHub account.</p>
+    <script src="https://giscus.app/client.js"
+            data-repo="PVRLabs/experiments"
+            data-repo-id="R_kgDOT9zNzA"
+            data-category="Article Comments"
+            data-category-id="DIC_kwDOT9zNzM4DL41t"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="dark"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+</section>
+</article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script defer src="/article-highlighting.js"></script>
+<script src="/script.js?v=20261129"></script>
+<script src="/screenshot-gallery.js?v=20261005b"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>
