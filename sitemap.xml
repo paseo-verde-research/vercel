@@ -284,7 +284,7 @@
     <loc>https://pvrlabs.xyz/java-performance/experiments/scriptella-1-7-csv-import-benchmark.html</loc>
     <lastmod>2026-11-03</lastmod>
   </url>
-  <url><loc>https://pvrlabs.xyz/java-performance/experiments/postgresql-low-memory.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://pvrlabs.xyz/java-performance/experiments/postgresql-low-memory.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/mariadb-postgresql-small-vps.html</loc><lastmod>2026-11-15</lastmod></url>
 <url><loc>https://pvrlabs.xyz/articles/coilbase-petclinic-rewrite.html</loc><lastmod>2026-11-16</lastmod></url>
   <url>
@@ -307,4 +307,5 @@
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pvrlabs.xyz/java-performance/experiments/postgresql-256mb-vps.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

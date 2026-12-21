@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>PostgreSQL 19 on a 256 MiB VPS: Validating a Minimal Configuration</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/postgresql-256mb-vps.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/postgresql-256mb-vps.html</guid>
+      <description>A mixed read/write test of a minimal PostgreSQL 19 configuration on a 256 MiB VM, with four clients and two runs per configuration.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/postgresql-256mb-vps/og-preview.png" />
+    </item>
+    <item>
       <title>Framework Benchmark v3.1: The Impact of Observability and Application Cleanup</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</guid>
