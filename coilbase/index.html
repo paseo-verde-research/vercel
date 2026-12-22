@@ -48,9 +48,19 @@
     <style>
         .coilbase-header a { display: inline-flex; align-items: center; min-height: 44px; }
         .coilbase-hero { min-height: auto; padding: calc(var(--header-height) + clamp(1rem, 2vw, 1.5rem)) 0 clamp(1rem, 2vw, 1.5rem); }
-        .coilbase-hero .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .6rem; }
-        .coilbase-hero h2 { color: var(--text-primary); font-size: clamp(1.25rem, 3vw, 1.85rem); }
+        .coilbase-hero .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 3.7vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: .6rem;
+        }
         .coilbase-hero .hero-subtitle { margin-bottom: 1.25rem; }
+        @media (min-width: 993px) {
+            .coilbase-hero .container { gap: clamp(1rem, 2vw, 2rem); }
+            .coilbase-hero .hero-content { flex: 1 1 0; max-width: none; }
+        }
         .coilbase-hero img, .research-grid img { display: block; width: 100%; height: auto; }
         .coilbase-hero .product-visual, .research-grid .product-visual { margin: 0; }
         .coilbase-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
@@ -111,12 +121,11 @@
 <header id="header" class="coilbase-header">
     <nav class="navbar" aria-label="Main navigation">
         <div class="container">
-            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <a href="/coilbase/" class="logo" aria-current="page"><span class="product-wordmark-part--accent">Coil</span><span class="product-wordmark-part--light">Base</span></a>
             <ul class="nav-menu" id="primary-navigation">
                 <li><a href="/" class="nav-link">Home</a></li>
-                <li><a href="/articles/" class="nav-link">Articles</a></li>
-                <li><a href="/self-hosting/" class="nav-link">Self-Hosting</a></li>
-                <li><a href="/java-performance/experiments/" class="nav-link">Experiments</a></li>
+                <li><a href="/coilbase/spotlight.html" class="nav-link">Feature Spotlight</a></li>
+                <li><a href="/coilbase/#getting-started" class="nav-link">Get started</a></li>
                 <li><a href="https://github.com/PVRLabs/coilbase" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
             <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
@@ -131,8 +140,7 @@
     <section class="hero-section coilbase-hero" aria-labelledby="coilbase-title">
         <div class="container">
             <div class="hero-content">
-                <h1 id="coilbase-title" class="hero-title"><span class="product-wordmark-part--accent">Coil</span><span class="product-wordmark-part--light">Base</span></h1>
-                <h2>Lightweight Java applications with explicit SQL</h2>
+                <h1 id="coilbase-title" class="hero-title">Lightweight Java applications with explicit SQL</h1>
                 <p class="hero-subtitle">CoilBase is an open-source, lightweight alternative to Spring Boot from PVR Labs. It combines explicit SQL with Jdbi, constructor-based wiring, and familiar repositories and services in a resource-efficient foundation. Its visible dependencies and SQL are easy for human developers and AI coding agents to follow.</p>
                 <div class="coilbase-actions">
                     <a href="#getting-started" class="btn btn-primary">Get started</a>
