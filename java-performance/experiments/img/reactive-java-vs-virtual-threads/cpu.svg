@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Whole-guest busy CPU</title><desc id="desc">Two-run averages. Numerical results are provided in the article.</desc><rect width="900" height="360" rx="12" fill="#101612"/><text x="30" y="42" fill="#f2f5f2" font-family="Arial" font-size="24" font-weight="bold">Whole-guest busy CPU</text><text x="30" y="68" fill="#aebbb2" font-family="Arial" font-size="15">Percent of one vCPU - mean of two runs; lower is less</text>
+<text x="30" y="122" fill="#e1eae2" font-family="Arial" font-size="17">Jex + CoilBase</text>
+<rect x="220" y="105" width="380.4" height="19" rx="3" fill="#42cf88" opacity="1"/><text x="610.4" y="120" fill="#f2f5f2" font-family="Arial" font-size="16">31.7</text>
+<text x="30" y="180" fill="#e1eae2" font-family="Arial" font-size="17">Vert.x</text>
+<rect x="220" y="163" width="411.6" height="19" rx="3" fill="#60a5fa" opacity="1"/><text x="641.6" y="178" fill="#f2f5f2" font-family="Arial" font-size="16">34.3</text>
+<text x="30" y="238" fill="#e1eae2" font-family="Arial" font-size="17">Helidon</text>
+<rect x="220" y="221" width="350.4" height="19" rx="3" fill="#e7b45b" opacity="1"/><text x="580.4" y="236" fill="#f2f5f2" font-family="Arial" font-size="16">29.2</text>
+<text x="30" y="296" fill="#e1eae2" font-family="Arial" font-size="17">Spring Boot</text>
+<rect x="220" y="279" width="415.2" height="19" rx="3" fill="#f18d87" opacity="1"/><text x="645.2" y="294" fill="#f2f5f2" font-family="Arial" font-size="16">34.6</text>
+</svg>

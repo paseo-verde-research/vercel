@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Reactive Java vs. Virtual Threads on a 512 MiB VPS</title>
+      <link>https://pvrlabs.xyz/java-performance/experiments/reactive-java-vs-virtual-threads.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/reactive-java-vs-virtual-threads.html</guid>
+      <description>Compare Vert.x, Jex, Helidon and Spring Boot on a 512 MiB Linux VM with PostgreSQL. Real application benchmarks covering memory, CPU and latency at 100 requests/s.</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/java-performance/experiments/img/reactive-java-vs-virtual-threads/og-preview.png" />
+    </item>
+    <item>
       <title>Minimal Application Metrics: Less Overhead, Simpler Integrations</title>
       <link>https://pvrlabs.xyz/articles/minimal-application-metrics.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/articles/minimal-application-metrics.html</guid>

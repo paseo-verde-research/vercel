@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title desc"><title id="title">Application peak RSS</title><desc id="desc">Two-run averages. Numerical results are provided in the article.</desc><rect width="900" height="440" rx="12" fill="#101612"/><text x="30" y="42" fill="#f2f5f2" font-family="Arial" font-size="24" font-weight="bold">Application peak RSS</text><text x="30" y="68" fill="#aebbb2" font-family="Arial" font-size="15">MiB - mean of two runs; lower is less</text>
+<text x="30" y="122" fill="#e1eae2" font-family="Arial" font-size="17">Jex + CoilBase</text>
+<rect x="220" y="105" width="255.4" height="19" rx="3" fill="#42cf88" opacity="0.53"/><text x="485.4" y="120" fill="#f2f5f2" font-family="Arial" font-size="16">133.0</text>
+<rect x="220" y="130" width="303.6" height="19" rx="3" fill="#42cf88" opacity="1"/><text x="533.6" y="145" fill="#f2f5f2" font-family="Arial" font-size="16">158.1</text>
+<text x="30" y="200" fill="#e1eae2" font-family="Arial" font-size="17">Vert.x</text>
+<rect x="220" y="183" width="232.5" height="19" rx="3" fill="#60a5fa" opacity="0.53"/><text x="462.5" y="198" fill="#f2f5f2" font-family="Arial" font-size="16">121.1</text>
+<rect x="220" y="208" width="312.2" height="19" rx="3" fill="#60a5fa" opacity="1"/><text x="542.2" y="223" fill="#f2f5f2" font-family="Arial" font-size="16">162.6</text>
+<text x="30" y="278" fill="#e1eae2" font-family="Arial" font-size="17">Helidon</text>
+<rect x="220" y="261" width="319.7" height="19" rx="3" fill="#e7b45b" opacity="0.53"/><text x="549.7" y="276" fill="#f2f5f2" font-family="Arial" font-size="16">166.5</text>
+<rect x="220" y="286" width="347.1" height="19" rx="3" fill="#e7b45b" opacity="1"/><text x="577.1" y="301" fill="#f2f5f2" font-family="Arial" font-size="16">180.8</text>
+<text x="30" y="356" fill="#e1eae2" font-family="Arial" font-size="17">Spring Boot</text>
+<rect x="220" y="339" width="375.6" height="19" rx="3" fill="#f18d87" opacity="0.53"/><text x="605.6" y="354" fill="#f2f5f2" font-family="Arial" font-size="16">195.6</text>
+<rect x="220" y="364" width="439.7" height="19" rx="3" fill="#f18d87" opacity="1"/><text x="669.7" y="379" fill="#f2f5f2" font-family="Arial" font-size="16">229.0</text>
+<text x="220" y="420" fill="#aebbb2" font-family="Arial" font-size="15">Lighter bar: idle    |    Solid bar: sustained</text>
+</svg>

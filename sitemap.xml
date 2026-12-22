@@ -315,5 +315,6 @@
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/rust-comparison-512mib.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/framework-benchmarks-v3-1.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pvrlabs.xyz/java-performance/experiments/reactive-java-vs-virtual-threads.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://pvrlabs.xyz/java-performance/experiments/postgresql-256mb-vps.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

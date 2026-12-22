@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Sustained p99 latency</title><desc id="desc">Two-run averages. Numerical results are provided in the article.</desc><rect width="900" height="360" rx="12" fill="#101612"/><text x="30" y="42" fill="#f2f5f2" font-family="Arial" font-size="24" font-weight="bold">Sustained p99 latency</text><text x="30" y="68" fill="#aebbb2" font-family="Arial" font-size="15">Milliseconds, mean of per-run p99 values - mean of two runs; lower is less</text>
+<text x="30" y="122" fill="#e1eae2" font-family="Arial" font-size="17">Jex + CoilBase</text>
+<rect x="220" y="105" width="367.4" height="19" rx="3" fill="#42cf88" opacity="1"/><text x="597.4" y="120" fill="#f2f5f2" font-family="Arial" font-size="16">8.42</text>
+<text x="30" y="180" fill="#e1eae2" font-family="Arial" font-size="17">Vert.x</text>
+<rect x="220" y="163" width="380.5" height="19" rx="3" fill="#60a5fa" opacity="1"/><text x="610.5" y="178" fill="#f2f5f2" font-family="Arial" font-size="16">8.72</text>
+<text x="30" y="238" fill="#e1eae2" font-family="Arial" font-size="17">Helidon</text>
+<rect x="220" y="221" width="336.4" height="19" rx="3" fill="#e7b45b" opacity="1"/><text x="566.4" y="236" fill="#f2f5f2" font-family="Arial" font-size="16">7.71</text>
+<text x="30" y="296" fill="#e1eae2" font-family="Arial" font-size="17">Spring Boot</text>
+<rect x="220" y="279" width="406.3" height="19" rx="3" fill="#f18d87" opacity="1"/><text x="636.3" y="294" fill="#f2f5f2" font-family="Arial" font-size="16">9.31</text>
+</svg>

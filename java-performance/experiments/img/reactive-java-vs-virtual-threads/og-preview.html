@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reactive Java vs. Virtual Threads - preview</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; width: 1200px; height: 630px; padding: 45px 70px; background: #0b100d; color: #f2f5f2; font-family: Arial, sans-serif; }
+.logo { font-size: 22px; font-weight: bold; }
+.logo b { color: #42cf88; }
+.series { margin-top: 14px; color: #aebbb2; font-size: 15px; letter-spacing: 2px; }
+h1 { font-size: 57px; line-height: 1.07; margin: 50px 0 38px; }
+h1 span { color: #42cf88; }
+.results { display: flex; gap: 110px; }
+.result { min-width: 270px; }
+.result-label { color: #c6d1c8; font-size: 22px; }
+.result-value { margin-top: 6px; color: #f2f5f2; font-size: 52px; font-weight: bold; }
+.result:first-child .result-value { color: #60a5fa; }
+.result:last-child .result-value { color: #42cf88; }
+.caption { margin-top: 24px; color: #c6d1c8; font-size: 20px; }
+footer { position: absolute; bottom: 42px; color: #aebbb2; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="logo"><b>PVR</b> Labs</div>
+<div class="series">JAVA PERFORMANCE EXPERIMENTS</div>
+<h1>Reactive Java vs.<br><span>Virtual Threads</span></h1>
+<div class="results">
+<div class="result"><div class="result-label">Vert.x</div><div class="result-value">163 MiB</div></div>
+<div class="result"><div class="result-label">Jex + CoilBase</div><div class="result-value">158 MiB</div></div>
+</div>
+<div class="caption">Mean peak application RSS under sustained load</div>
+<footer>512 MiB VM &nbsp; | &nbsp; PostgreSQL &nbsp; | &nbsp; 100 requests/s</footer>
+</body>
+</html>
