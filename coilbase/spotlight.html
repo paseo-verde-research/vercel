@@ -137,6 +137,42 @@
     <p class="spotlight-subtitle">New capabilities, practical examples, and integration recipes.</p>
 
     <div class="article-body">
+        <article class="spotlight-entry" aria-labelledby="application-diagnostics">
+            <div class="spotlight-heading">
+                <h2 id="application-diagnostics">Tailor diagnostics to each application</h2>
+                <a class="spotlight-permalink" href="#application-diagnostics" aria-label="Copy link to Tailor diagnostics to each application" title="Copy link to this entry">
+                    <svg width="14" height="14" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.4.0" target="_blank" rel="noopener noreferrer">CoilBase 0.4.0</a></p>
+            <p>Choose which built-in snapshots to expose and add your own with an application-owned registry. Each application keeps its contributors separate, even when several run in the same JVM.</p>
+            <pre data-lang="java"><code>enableDiagnostics().memoryEnabled(false);
+diagnosticRegistry().register("jobs", worker::snapshot);</code></pre>
+            <p>The Job Service example registers a worker snapshot so you can check whether a batch is progressing. Contributors can be registered after startup and are collected only when requested.</p>
+            <p>Diagnostics are experimental and opt-in. Protect the index and every diagnostics endpoint with application access controls.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/0.4.0/docs/runtime-diagnostics.md">Runtime diagnostics guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/0.4.0/examples/job-service#troubleshoot-a-batch">Job Service walkthrough</a>
+                <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.4.0">Migration notes</a>
+            </p>
+        </article>
+
+        <article class="spotlight-entry" aria-labelledby="pool-diagnostics">
+            <div class="spotlight-heading">
+                <h2 id="pool-diagnostics">See connection pool pressure on demand</h2>
+                <a class="spotlight-permalink" href="#pool-diagnostics" aria-label="Copy link to See connection pool pressure on demand" title="Copy link to this entry">
+                    <svg width="14" height="14" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.3.0" target="_blank" rel="noopener noreferrer">CoilBase 0.3.0</a></p>
+            <p>Inspect the primary HikariCP pool alongside cached database health. Active, idle and waiting connection counts can help explain why jobs stall even when the database is healthy.</p>
+            <p>The opt-in diagnostics endpoint reads the existing pool on demand. The application supplies HikariCP and controls access to the endpoint.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/0.4.0/docs/runtime-diagnostics.md#primary-database-pool">Pool diagnostics guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/0.4.0/examples/job-service#check-connection-pressure">Job Service example</a>
+            </p>
+        </article>
+
         <article class="spotlight-entry" aria-labelledby="runtime-diagnostics">
             <div class="spotlight-heading">
                 <h2 id="runtime-diagnostics">Inspect running Java applications with runtime diagnostics</h2>
@@ -147,8 +183,8 @@
             <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.2.0" target="_blank" rel="noopener noreferrer">CoilBase 0.2.0</a></p>
             <p>CoilBase lets applications expose on-demand, plain-text snapshots of their runtime state. Alongside built-in JVM, memory, and thread information, applications can report their own state from job queues, caches, background workers, or other components.</p>
             <p>Developers and AI coding agents can use those snapshots to troubleshoot a running application and verify that operations are progressing.</p>
-            <p>For example, a background job service can register a snapshot supplier that reports pending, completed, and failed jobs.</p>
-            <pre data-lang="java"><code>diagnostics.register("jobs", worker::snapshot);</code></pre>
+            <p>For example, a background job service can register a snapshot supplier that reports pending, completed, and failed jobs. This example uses the updated 0.4.0 API.</p>
+            <pre data-lang="java"><code>diagnosticRegistry().register("jobs", worker::snapshot);</code></pre>
             <p>The runnable Job Service example shows how two snapshots can distinguish a paused queue from one processing jobs. A falling pending count confirms that the worker is making progress.</p>
             <p>Runtime diagnostics are available through the CoilBase Jex integration, collect data only on demand, and work independently of external monitoring.</p>
             <p>Diagnostics are experimental and opt-in. Protect the diagnostic endpoints with application access controls before enabling them.</p>
