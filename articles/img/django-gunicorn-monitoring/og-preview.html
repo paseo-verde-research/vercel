@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=1200">
+<title>Django and Gunicorn monitoring: social preview</title>
+<style>
+/* Latin subsets and licenses are in the shared fonts directory. */
+@font-face { font-family: Inter; src: url("../../../assets/fonts/inter-latin.woff2") format("woff2"); font-style: normal; font-weight: 400 700; }
+@font-face { font-family: Sora; src: url("../../../assets/fonts/sora-latin.woff2") format("woff2"); font-style: normal; font-weight: 600 700; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0b1210; color: #edf4ef; font-family: Inter, sans-serif; }
+main { position: relative; width: 1200px; height: 630px; padding: 54px 56px; }
+.brand { display: flex; align-items: center; gap: 15px; height: 40px; color: #a8beb0; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+.wordmark { width: 160px; height: 40px; background: linear-gradient(90deg, #2ecc71 49%, #e0e0e0 49%); mask: url("../../../img/pvrlabs_alpha_bg.png") center / contain no-repeat; }
+h1 { font-family: Sora, sans-serif; font-weight: 600; margin: 28px 0 0; font-size: 50px; line-height: 1.12; letter-spacing: -1.5px; }
+.finding { font-family: Sora, sans-serif; margin-top: 29px; color: #53e58e; font-size: 103px; line-height: 1; font-weight: 700; letter-spacing: -4px; }
+.label { margin-top: 8px; color: #e0eae3; font-size: 24px; }
+.context { margin-top: 31px; color: #afc2b4; font-size: 23px; font-weight: 700; }
+.tagline { position: absolute; left: 56px; bottom: 51px; color: #edf4ef; font-size: 24px; font-weight: 700; }
+.dashboard { position: absolute; left: 735px; top: 65px; width: 420px; padding: 11px; border: 1px solid #31483a; border-radius: 12px; background: #080e0b; }
+.crop { position: relative; overflow: hidden; width: 398px; }
+.crop img { position: absolute; width: 840px; max-width: none; height: auto; }
+.dashboard-header { height: 37px; margin-bottom: 10px; }
+.dashboard-header img { left: 0; top: 0; }
+.requests, .latency { height: 169px; }
+.requests img { left: -17px; top: -138px; }
+.latency { margin-top: 8px; }
+.latency img { left: -17px; top: -315px; }
+.dashboard-note { margin: 13px 2px 3px; color: #91a99a; font-size: 15px; letter-spacing: .5px; }
+</style>
+</head>
+<body><main>
+<div class="brand"><span class="wordmark" role="img" aria-label="PVR Labs"></span></div>
+<h1>Django + Gunicorn<br>on a 512 MiB VPS</h1>
+<div class="finding">+18 MiB</div>
+<div class="label">Complete monitoring overhead</div>
+<div class="context">2 workers / 20 RPS / 1 vCPU</div>
+<div class="tagline">No Prometheus server. No Grafana.</div>
+<div class="dashboard" aria-label="StatLite dashboard showing requests and average latency during the experiment">
+  <div class="crop dashboard-header"><img src="recovery.png" alt=""></div>
+  <div class="crop requests"><img src="recovery.png" alt=""></div>
+  <div class="crop latency"><img src="recovery.png" alt=""></div>
+  <div class="dashboard-note">RECORDED DASHBOARD</div>
+</div>
+</main></body>
+</html>

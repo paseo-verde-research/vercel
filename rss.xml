@@ -5,6 +5,15 @@
     <link>https://pvrlabs.xyz/</link>
     <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
     <item>
+      <title>Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana</title>
+      <link>https://pvrlabs.xyz/articles/django-gunicorn-monitoring.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/articles/django-gunicorn-monitoring.html</guid>
+      <description>Monitor Django and Gunicorn on a 512 MiB VPS without a Prometheus server or Grafana. A reproducible experiment measures 18 MiB of monitoring overhead.</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Article</category>
+      <media:thumbnail url="https://pvrlabs.xyz/articles/img/django-gunicorn-monitoring/og-preview.png" />
+    </item>
+    <item>
       <title>Reactive Java vs. Virtual Threads on a 512 MiB VPS</title>
       <link>https://pvrlabs.xyz/java-performance/experiments/reactive-java-vs-virtual-threads.html</link>
       <guid isPermaLink="true">https://pvrlabs.xyz/java-performance/experiments/reactive-java-vs-virtual-threads.html</guid>

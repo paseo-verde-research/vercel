@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana | PVR Labs</title>
+    <meta name="description" content="Monitor Django and Gunicorn on a 512 MiB VPS without a Prometheus server or Grafana. A reproducible experiment measures 18 MiB of monitoring overhead.">
+    <meta name="author" content="Ted Kupolov">
+    <link rel="canonical" href="https://pvrlabs.xyz/articles/django-gunicorn-monitoring.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/articles/django-gunicorn-monitoring.html">
+    <meta property="og:title" content="Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Monitor Django and Gunicorn on a 512 MiB VPS without a Prometheus server or Grafana. A reproducible experiment measures 18 MiB of monitoring overhead.">
+    <meta property="article:published_time" content="2026-12-21T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-21T00:00:00-08:00">
+    <meta property="og:image" content="https://pvrlabs.xyz/articles/img/django-gunicorn-monitoring/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Django and Gunicorn monitoring on a 512 MiB VPS, with 18 MiB of additional process memory and a StatLite dashboard showing request traffic and latency recovery.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana">
+    <meta name="twitter:description" content="Monitor Django and Gunicorn on a 512 MiB VPS without a Prometheus server or Grafana. A reproducible experiment measures 18 MiB of monitoring overhead.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/articles/img/django-gunicorn-monitoring/og-preview.png">
+    <meta name="twitter:image:alt" content="Django and Gunicorn monitoring on a 512 MiB VPS, with 18 MiB of additional process memory and a StatLite dashboard showing request traffic and latency recovery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana",
+      "description": "Monitor Django and Gunicorn on a 512 MiB VPS without a Prometheus server or Grafana. A reproducible experiment measures 18 MiB of monitoring overhead.",
+      "mainEntityOfPage": "https://pvrlabs.xyz/articles/django-gunicorn-monitoring.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://pvrlabs.xyz/#ted-kupolov",
+        "name": "Ted Kupolov",
+        "url": "https://github.com/ejboy"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://pvrlabs.xyz/#organization",
+        "name": "PVR Labs",
+        "url": "https://pvrlabs.xyz/"
+      },
+      "datePublished": "2026-12-21T00:00:00-08:00",
+      "dateModified": "2026-12-21T00:00:00-08:00",
+      "image": "https://pvrlabs.xyz/articles/img/django-gunicorn-monitoring/og-preview.png"
+    }
+    </script>
+<style>
+.dashboard-crop { display: block; overflow: hidden; width: 100%; }
+.dashboard-crop--recovery { aspect-ratio: 1500 / 870; }
+.dashboard-crop--down { aspect-ratio: 1500 / 975; }
+.dashboard-crop img { display: block; width: 100%; }
+.table-scroll { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+.table-scroll table { border-collapse: collapse; min-width: 620px; width: 100%; }
+.table-scroll th, .table-scroll td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #444; text-align: left; }
+</style>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+<a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+<ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/articles/" class="nav-link active">Articles</a></li><li><a href="/self-hosting/" class="nav-link">Self-Hosting</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li></ul>
+<button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page"><nav class="article-product-nav" aria-label="Article links"><a href="/articles/" class="article-product-nav__link">&larr; Back to Articles</a><a href="/statlite/" class="article-product-nav__link article-product-nav__link--product">StatLite</a></nav>
+<h1>Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana</h1><div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> &middot; December 21, 2026</div>
+<div class="article-body">
+<p>How much memory does application monitoring add to a small Django deployment? I ran Django with two Gunicorn workers on a Linux VM configured with 512 MiB of RAM, one vCPU and no swap. The application sustained 20 requests per second, including SQLite queries.</p>
+<p>Adding Django instrumentation and a historical dashboard increased combined median process memory by 17.64 MiB. The setup uses django-prometheus and StatLite, an open-source application monitoring tool I built at PVR Labs. It needs neither a Prometheus server nor Grafana. I also tested slowdowns, HTTP errors, worker replacement and deployment shutdown.</p>
+<figure><a class="dashboard-crop dashboard-crop--recovery" href="/articles/img/django-gunicorn-monitoring/recovery.png"><img src="/articles/img/django-gunicorn-monitoring/recovery.png" alt="StatLite dashboard with steady request traffic and a rise and recovery in average latency while collection is UP"></a><figcaption>Request traffic remains steady while average latency rises during the deliberate slowdown and then recovers. The metrics endpoint was reachable when this image was captured.</figcaption></figure>
+<h2>How much memory does monitoring add?</h2>
+<p>I compared Django and Gunicorn alone (baseline), with django-prometheus and a separate metrics listener (instrumented), and with StatLite polling the instrumented application.</p>
+<div class="table-scroll"><table><thead><tr><th>Metric</th><th>Baseline</th><th>Instrumented</th><th>With StatLite</th></tr></thead><tbody>
+<tr><td>Idle application PSS</td><td>64.26 MiB</td><td>67.77 MiB</td><td>68.56 MiB</td></tr>
+<tr><td>Peak application PSS</td><td>68.67 MiB</td><td>72.43 MiB</td><td>73.28 MiB</td></tr>
+<tr><td>Combined median PSS</td><td>68.62 MiB</td><td>72.33 MiB</td><td>86.26 MiB</td></tr>
+<tr><td>Average combined CPU</td><td>2.66%</td><td>2.96%</td><td>3.02%</td></tr>
+<tr><td>Throughput</td><td>20.00 RPS</td><td>20.00 RPS</td><td>20.00 RPS</td></tr>
+<tr><td>Client p99 latency</td><td>6.56 ms</td><td>6.24 ms</td><td>6.32 ms</td></tr>
+<tr><td>VM-wide median memory</td><td>168.08 MiB</td><td>171.16 MiB</td><td>175.92 MiB</td></tr>
+<tr><td>Unexpected HTTP errors</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>Instrumentation added 3.71 MiB of combined median PSS; StatLite added another 13.93 MiB. StatLite itself used 13.10 MiB; the remaining increase was associated with the application. PSS distributes shared memory proportionally among the processes using it, avoiding the double counting that comes from summing RSS.</p>
+<p>All 14,400 measured requests succeeded, with no OOM kills or swap activity. The highest sampled VM-wide memory use was 176.51 MiB. CPU and latency differences were small and inconsistent across repetitions; these runs do not establish a performance improvement or a significant latency impact. See the <a href="https://github.com/PVRLabs/experiments/blob/main/statlite/django-gunicorn-monitoring/evidence/summary.md">complete results</a>.</p>
+<h2>Monitoring Django with multiple Gunicorn workers</h2>
+<p>Gunicorn workers have separate Python state and metrics. A process-local registry alone does not necessarily represent the deployment. Here one master runs two gthread workers with two threads each. They share multiprocess metric files; one listener in the master exposes an aggregated registry to one StatLite target.</p>
+<pre data-lang="text"><code>Application traffic
+        |
+ Gunicorn :8000
+   /        \
+Worker 1  Worker 2
+   \        /
+ Multiprocess metric files
+        |
+ Shared metrics registry
+        |
+ Metrics HTTP :8001
+        |
+     StatLite
+        |
+      SQLite</code></pre>
+<p>The integration uses the Prometheus Python client and exposition format, but no Prometheus server.</p>
+<h2>Step 1: Add Django instrumentation</h2>
+<pre data-lang="bash"><code>pip install django-prometheus</code></pre>
+<p>Add <code>django_prometheus</code> to <code>INSTALLED_APPS</code>. Place its before middleware first and its after middleware last:</p>
+<pre data-lang="python"><code>MIDDLEWARE = [
+    "django_prometheus.middleware.PrometheusBeforeMiddleware",
+    # Existing Django middleware
+    "django_prometheus.middleware.PrometheusAfterMiddleware",
+]</code></pre>
+<p>The separate listener does not need the django-prometheus URL in Django's URL configuration. Scrapes bypass the application request path, keeping them out of its HTTP measurements.</p>
+<h2>Step 2: Configure Gunicorn</h2>
+<p>Use a Gunicorn configuration such as <code>gunicorn.conf.py</code>:</p>
+<pre data-lang="python"><code>from prometheus_client import CollectorRegistry, multiprocess, start_http_server
+
+bind = "127.0.0.1:8000"
+workers = 2
+threads = 2
+worker_class = "gthread"
+
+
+def when_ready(server):
+    registry = CollectorRegistry()
+    multiprocess.MultiProcessCollector(registry)
+    start_http_server(8001, addr="127.0.0.1", registry=registry)
+
+
+def child_exit(server, worker):
+    multiprocess.mark_process_dead(worker.pid)</code></pre>
+<p>This listener assumes one Gunicorn master. Deployment strategies that overlap masters can cause a port conflict on the metrics listener.</p>
+<p>Set the directory before importing the Prometheus client or starting Gunicorn. For a manual deployment:</p>
+<pre data-lang="bash"><code>export PROMETHEUS_MULTIPROC_DIR="$(mktemp -d)"
+gunicorn --config gunicorn.conf.py myproject.wsgi:application</code></pre>
+<p>Dedicate this directory to one deployment. Retain it when individual workers are replaced, start a new deployment lifecycle with a fresh directory, and clean up the old one after its deployment has fully stopped. <code>mark_process_dead</code> does not remove all historical counter and histogram files. The <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md">Django integration guide</a> covers other deployment options.</p>
+<h2>Step 3: Configure StatLite</h2>
+<p>Install StatLite using the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/install.md">installation guide</a>, then save this configuration as <code>statlite.yaml</code>:</p>
+<pre data-lang="yaml"><code>server:
+  listen: 127.0.0.1:9090
+storage:
+  sqlite_path: history.sqlite
+polling:
+  interval: 30s
+targets:
+  - name: django
+    type: django
+    url: http://127.0.0.1:8001/metrics
+    django_metrics_mode: separate</code></pre>
+<pre data-lang="bash"><code>statlite --config statlite.yaml</code></pre>
+<p>StatLite periodically reads the endpoint, derives HTTP activity from counters and stores history in SQLite. No controller or view changes are needed for a typical existing Django app. Keep the metrics endpoint private; this example binds it to loopback. Restrict dashboard access too.</p>
+<h2>Detecting application slowdowns</h2>
+<p>In a separate demonstration, normal traffic was followed by a phase in which one quarter of requests deliberately slept for 150 ms, then by recovery. The median of the application-side interval-average latencies was 0.331 ms in the normal phase, 37.938 ms during slowdown and 0.342 ms during recovery. These are not client-side p99 values.</p>
+<p>Request traffic remained steady through the latency increase and recovery. Request volume alone would not have shown the slowdown.</p>
+<p>The chart shows detection, not the cause. Slow database queries, external calls or other delays could produce a similar pattern. StatLite does not provide tracing or query profiling.</p>
+<h2>Monitoring HTTP errors</h2>
+<p>The error phase generated 120 HTTP 500 responses and 12 HTTP 404 responses; StatLite recorded all of them. The dashboard aggregates request activity, HTTP errors and average response latency across both workers.</p>
+<p>Request traffic remained steady during the error spike as well. Looking at request volume alone would have missed the errors.</p>
+<figure><a class="dashboard-crop dashboard-crop--down" href="/articles/img/django-gunicorn-monitoring/down.png"><img src="/articles/img/django-gunicorn-monitoring/down.png" loading="lazy" alt="StatLite dashboard retaining steady traffic, HTTP error and latency history after shutdown, with five failed collections"></a><figcaption>After shutdown, the dashboard retains the earlier traffic, error and latency history and shows five consecutive collection failures.</figcaption></figure>
+<h2>What happens when a Gunicorn worker is replaced?</h2>
+<p>I terminated worker 1486 while leaving the master and worker 1487 running. Gunicorn replaced it with worker 1600. Shared exporter counters rose from 6,005 to 7,204 completed responses without resetting, and StatLite continued collecting throughout the replacement.</p>
+<p>One client request lost its connection. The other 1,199 requests completed, matching the exporter counters. Continuous collection therefore did not guarantee uninterrupted application availability. Keeping the multiprocess directory preserves aggregate counter history when a worker is replaced.</p>
+<p>A full deployment restart has different counter semantics. A visible reset establishes a fresh baseline, but a reset can escape detection if counters regrow beyond their previous values between scrapes. The <a href="https://github.com/PVRLabs/experiments/blob/main/statlite/django-gunicorn-monitoring/evidence/demo.md">demonstration timeline</a> contains the observations.</p>
+<h2>Detecting collection failures</h2>
+<p>At the end I stopped the deployment and its metrics listener. StatLite detected consecutive collection failures: the recorded API snapshot contained four; the later screenshot shows five.</p>
+
+<p>A successful scrape means the metrics endpoint is reachable. It does not independently establish application health, worker availability or external HTTP reachability. After the last successful scrape, the application completed another 162 responses before shutdown. They appeared in exporter evidence but not StatLite's historical deltas. Periodic collection is not a complete request log.</p>
+<h2>Experiment methodology</h2>
+<p>The controlled local Lima VM ran Debian 13.8 on native x86-64 with one vCPU, 512 MiB configured RAM and no swap. It represents a small VPS without cloud provider variability. Python was 3.13.5, Django 5.2.8, Gunicorn 23.0.0, django-prometheus 2.4.1 and prometheus_client 0.23.1. The measured StatLite build was <a href="https://github.com/PVRLabs/statlite/commit/a5be461c7bb53c9c653f461828ecf9a90eec6fce">v0.11.2-dev at commit a5be461</a>.</p>
+<p>The load generator ran outside the VM. Four ordinary requests were sent for each SQLite-backed request. Each benchmark run had 30 seconds idle, 30 seconds warm-up and 120 seconds measured traffic. Configurations ran in A-B-C-C-B-A order. Benchmark polling was every 30 seconds; the separate demonstration used 10 seconds to capture more points in a short history. The workload establishes feasibility at 20 RPS, not maximum throughput. See the <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/django-gunicorn-monitoring">reproduction instructions and evidence</a>.</p>
+<h2>What this setup does not provide</h2>
+<p>The multiprocess integration does not expose process CPU, Python heap or individual worker restart identity through StatLite. The resource measurements above came from Linux procfs. Average latency cannot replace percentiles, tracing or profiling.</p>
+<p>Multiprocess files can accumulate as workers are replaced. In this experiment their logical size grew from 256 to 384 KiB after one replacement; that observation does not establish a long-term growth rate.</p>
+<h2>Conclusion</h2>
+<p>The two-worker application sustained 20 requests per second on the 512 MiB VM. Instrumentation and StatLite increased combined median process memory from 68.62 to 86.26 MiB. For approximately 18 MiB, the setup provided historical HTTP activity, error counts, average latency and collection status across both workers.</p>
+<p>For small Django deployments needing basic application monitoring, this is an alternative to operating a separate Prometheus and Grafana stack. Explore <a href="https://github.com/PVRLabs/statlite">StatLite</a>, the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/django.md">Django integration guide</a>, and the <a href="https://github.com/PVRLabs/experiments/tree/main/statlite/django-gunicorn-monitoring">public experiment</a>. For a related setup, see <a href="/articles/monitoring-fastapi-app-small-vps.html">monitoring a FastAPI app on a small VPS</a>.</p>
+</div></article></main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p></div></footer>
+<script defer src="/article-highlighting.js"></script><script src="/script.js?v=20261129"></script>
+</body></html>
