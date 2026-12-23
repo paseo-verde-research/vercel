@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A0A0A">
-    <title>StatLite | Lightweight Application Monitoring for Spring Boot and Beyond</title>
-    <meta name="description" content="Monitor Spring Boot Actuator, JavaScript/TypeScript, Python, Rust, and PHP with a self-hosted dashboard and local SQLite history.">
+    <title>StatLite | Lightweight Monitoring for Spring Boot, Node.js &amp; More</title>
+    <meta name="description" content="Lightweight, self-hosted application monitoring for Spring Boot, Node.js, Python, PHP, and Rust. One Go binary, local SQLite storage, about 15 MiB idle.">
     <link rel="canonical" href="https://pvrlabs.xyz/statlite/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pvrlabs.xyz/statlite/">
-    <meta property="og:title" content="StatLite | Lightweight Application Monitoring for Spring Boot and Beyond">
+    <meta property="og:title" content="StatLite | Lightweight Monitoring for Spring Boot, Node.js &amp; More">
     <meta property="og:site_name" content="StatLite">
-    <meta property="og:description" content="Monitor Spring Boot Actuator, JavaScript/TypeScript, Python, Rust, and PHP with a self-hosted dashboard and local SQLite history.">
+    <meta property="og:description" content="Lightweight, self-hosted application monitoring for Spring Boot, Node.js, Python, PHP, and Rust. One Go binary, local SQLite storage, about 15 MiB idle.">
     <meta property="og:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="StatLite | Lightweight Application Monitoring for Spring Boot and Beyond">
-    <meta name="twitter:description" content="Monitor Spring Boot Actuator, JavaScript/TypeScript, Python, Rust, and PHP with a self-hosted dashboard and local SQLite history.">
+    <meta name="twitter:title" content="StatLite | Lightweight Monitoring for Spring Boot, Node.js &amp; More">
+    <meta name="twitter:description" content="Lightweight, self-hosted application monitoring for Spring Boot, Node.js, Python, PHP, and Rust. One Go binary, local SQLite storage, about 15 MiB idle.">
     <meta name="twitter:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
 
     <script type="application/ld+json">
@@ -31,7 +31,7 @@
         "url": "https://pvrlabs.xyz/"
       },
       "applicationCategory": "DeveloperApplication",
-      "description": "Monitor Spring Boot Actuator, JavaScript/TypeScript, Python, Rust, and PHP with a self-hosted dashboard and local SQLite history.",
+      "description": "Lightweight, self-hosted application monitoring for Spring Boot, Node.js, Python, PHP, and Rust. One Go binary, local SQLite storage, about 15 MiB idle.",
       "url": "https://pvrlabs.xyz/statlite/",
       "license": "https://opensource.org/licenses/MIT"
     }
@@ -71,8 +71,8 @@
     <section class="hero-section">
         <div class="container hero-grid">
             <div class="hero-copy">
-                <h1>Lightweight application monitoring for Spring Boot and beyond</h1>
-                <p class="hero-description">Monitor Spring Boot Actuator, JavaScript/TypeScript, Python, Rust, and PHP with a self-hosted dashboard and local SQLite history.</p>
+                <h1>Lightweight application monitoring for small servers</h1>
+                <p class="hero-description">Monitor Spring Boot, Node.js, Python, PHP, and Rust applications with a self-hosted dashboard and local SQLite history.</p>
                 <p class="proof-line">One Go binary. About 15 MiB idle. No Prometheus server or Grafana required.</p>
                 <div class="hero-actions">
                     <a href="#install" class="button button-primary">Install StatLite</a>
@@ -113,7 +113,7 @@
             <div class="why-bar">
                 <div class="why-title"><span class="icon-q">?</span><h3>Why it exists</h3></div>
                 <div class="why-divider" aria-hidden="true">|</div>
-                <div class="why-content">Actuator exposes useful operational data, but raw JSON endpoints are not a practical everyday dashboard.</div>
+                <div class="why-content">Your application can expose useful metrics, but a raw metrics endpoint is not a practical everyday dashboard.</div>
             </div>
         </div>
     </section>
@@ -160,7 +160,7 @@
     <section class="section integrations-section">
         <div class="container integration-grid">
             <div class="integration-copy">
-                <h2>Built for Spring Boot, usable beyond it</h2>
+                <h2>Monitor Spring Boot and other applications</h2>
                 <p>Point StatLite at your <a href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/spring.md" target="_blank" rel="noopener">Spring Boot Actuator</a> endpoint to track health, request volume, latency, CPU, memory, and restarts. StatLite keeps the history in local SQLite and serves its own dashboard.</p>
                 <div class="code-card"><div class="code-label">statlite.yml</div><pre><code>targets:
   - name: "my-app"
