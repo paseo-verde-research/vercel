@@ -52,7 +52,7 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <link rel="stylesheet" href="/articles/article.css?v=20261222">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script type="application/ld+json">
     {
@@ -139,7 +139,7 @@
 <h2>Where minimal metrics are not enough</h2>
 <p>An average can show a trend while hiding a small group of very slow requests. Metrics V1 has no latency percentiles or detailed distributions, arbitrary custom metric definitions, or per-route and per-label breakdowns. Aggregate errors can tell you that failures increased, but not which endpoint or tenant caused them.</p>
 <p>Use richer instrumentation when you need tail-latency objectives, route-level diagnosis, business-specific counters or detailed breakdowns across services. A histogram and carefully chosen labels can answer questions that aggregate counters cannot. In multi-worker applications, counters are process-local unless the application aggregates them. Without aggregation, monitor workers as separate targets where supported. Check each integration's deployment limits.</p>
-<div class="article-cta"><p><strong>Explore StatLite</strong></p><p>See the <a href="https://github.com/PVRLabs/statlite">GitHub repository</a>, <a href="/statlite/demo.html">live demo</a>, <a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md">Metrics V1 specification</a> and the integration guides linked above.</p></div>
+<aside class="article-cta" aria-label="Explore StatLite"><p><strong>Explore StatLite</strong></p><div class="article-actions article-actions--wrap"><a href="https://github.com/PVRLabs/statlite" class="btn btn-primary">GitHub</a><a href="/statlite/demo.html" class="btn btn-secondary">Live Demo</a><a href="https://github.com/PVRLabs/statlite/blob/main/docs/statlite-metrics-v1.md" class="btn btn-secondary">Metrics V1 Spec</a></div></aside>
 <dialog class="screenshot-lightbox" aria-label="Expanded image" data-screenshot-lightbox>
     <button type="button" class="screenshot-lightbox__close" aria-label="Close expanded image" data-lightbox-close>&times;</button>
     <figure class="screenshot-lightbox__content">

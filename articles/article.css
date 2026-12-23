@@ -575,13 +575,13 @@
         padding: 20px;
     }
 
-    .article-actions {
+    .article-actions:where(:not(.article-actions--wrap)) {
         flex-direction: column;
-    }
 
-    .article-actions .btn {
-        width: 100%;
-        justify-content: center;
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
     }
 }
 
