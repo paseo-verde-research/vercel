@@ -1,0 +1,201 @@
+@font-face {
+    font-family: Sora;
+    src: url("/assets/fonts/sora-latin.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+.performance-page {
+    --coilbase-bar: #65dfa4;
+    --spring-bar: #91a9cc;
+}
+
+.performance-page a:focus-visible,
+.performance-page button:focus-visible {
+    outline: 2px solid var(--primary-green);
+    outline-offset: 3px;
+}
+
+.performance-page .coilbase-header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.performance {
+    max-width: 65rem;
+    padding-top: calc(var(--header-height) + clamp(1.75rem, 6vw, 4.5rem));
+    padding-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+.performance section + section {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--border-color);
+}
+
+.performance h1,
+.performance h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.performance h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    letter-spacing: -.035em;
+}
+
+.performance h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin-bottom: .75rem;
+}
+
+.performance p {
+    max-width: 72ch;
+    margin-bottom: .75rem;
+}
+
+.performance .benchmark-subtitle {
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    margin-top: .5rem;
+    margin-bottom: 1rem;
+}
+
+.benchmark-version,
+.benchmark-note,
+.benchmark-table caption {
+    color: var(--text-secondary);
+    font-size: .875rem;
+}
+
+.benchmark-version span { margin-inline: .35rem; }
+.benchmark-version time { white-space: nowrap; }
+
+.benchmark-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: .65rem;
+    margin-top: 1.35rem;
+    list-style: none;
+}
+
+.benchmark-highlights li {
+    padding: clamp(.75rem, 2vw, 1.15rem);
+    background: var(--bg-medium);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    line-height: 1.4;
+}
+
+.benchmark-highlights strong {
+    display: block;
+    font: 600 clamp(1.4rem, 3vw, 2rem)/1.25 var(--font-heading);
+    color: var(--coilbase-bar);
+    margin-bottom: .25rem;
+}
+
+.benchmark-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    list-style: none;
+    margin: 1.25rem 0 .4rem;
+    font-size: .875rem;
+}
+
+.benchmark-legend li::before {
+    content: "";
+    display: inline-block;
+    width: .85em;
+    height: .85em;
+    margin-right: .45em;
+    border-radius: 2px;
+}
+
+.coilbase-key::before { background: var(--coilbase-bar); }
+.spring-key::before { background: var(--spring-bar); }
+.coilbase-bar { fill: var(--coilbase-bar); }
+.spring-bar { fill: var(--spring-bar); }
+
+.benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(.78rem, 2vw, .95rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+}
+
+.benchmark-table caption {
+    text-align: left;
+    padding: .5rem 0;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+    padding: .65rem clamp(.25rem, 1.2vw, .75rem);
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.benchmark-table thead, .benchmark-table tbody tr:nth-child(even) {
+    background: var(--bg-medium);
+}
+
+.benchmark-table tbody th { font-weight: 500; }
+
+.benchmark-plot { width: 42%; }
+
+.benchmark-plot svg {
+    display: block;
+    width: 100%;
+    height: 1.5rem;
+    border-left: 1px solid var(--text-secondary);
+}
+
+.benchmark-axis div {
+    display: flex;
+    justify-content: space-between;
+    gap: .25rem;
+    color: var(--text-secondary);
+}
+
+.benchmark-axis span { white-space: nowrap; }
+
+.benchmark-list {
+    max-width: 74ch;
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.benchmark-list li + li { margin-top: .5rem; }
+
+.performance a {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}
+
+@media (max-width: 768px) {
+    .performance-page .nav-menu:not(.active) { visibility: hidden; }
+}
+
+@media (max-width: 480px) {
+    .benchmark-plot { width: 29%; }
+}
+
+@media (pointer: coarse) {
+    .performance a,
+    .performance-page #footer a {
+        display: inline-flex;
+        align-items: center;
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

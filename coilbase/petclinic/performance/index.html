@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>CoilBase PetClinic Performance vs Spring Boot</title>
+    <meta name="description" content="Compare startup time, memory usage, deployment size, and request latency of CoilBase and Spring Boot PetClinic applications using Java 25 and PostgreSQL.">
+    <link rel="canonical" href="https://pvrlabs.xyz/coilbase/petclinic/performance/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:url" content="https://pvrlabs.xyz/coilbase/petclinic/performance/">
+    <meta property="og:title" content="CoilBase PetClinic Performance vs Spring Boot">
+    <meta property="og:description" content="Compare startup time, memory usage, deployment size, and request latency of CoilBase and Spring Boot PetClinic applications using Java 25 and PostgreSQL.">
+    <meta property="og:image" content="https://pvrlabs.xyz/coilbase/petclinic/performance/cover.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="676">
+    <meta property="og:image:alt" content="PetClinic benchmark chart comparing eight median request latencies, startup time, application memory, and deployment size for CoilBase 0.5.0 and Spring Boot 4.2.1.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CoilBase PetClinic Performance vs Spring Boot">
+    <meta name="twitter:description" content="Compare startup time, memory usage, deployment size, and request latency of CoilBase and Spring Boot PetClinic applications using Java 25 and PostgreSQL.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/coilbase/petclinic/performance/cover.webp">
+    <meta name="twitter:image:alt" content="PetClinic benchmark chart comparing eight median request latencies, startup time, application memory, and deployment size for CoilBase 0.5.0 and Spring Boot 4.2.1.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/coilbase/petclinic/performance/performance.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body class="performance-page">
+<header id="header" class="coilbase-header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="/coilbase/" class="logo"><span class="product-wordmark-part--accent">Coil</span><span class="product-wordmark-part--light">Base</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/coilbase/spotlight.html" class="nav-link">Feature Spotlight</a></li>
+                <li><a href="/coilbase/petclinic/performance/" class="nav-link" aria-current="page">PetClinic Performance</a></li>
+                <li><a href="https://github.com/PVRLabs/coilbase" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+<main class="container performance" id="main">
+    <section class="benchmark-hero" aria-labelledby="performance-title">
+        <h1 id="performance-title">CoilBase PetClinic Performance</h1>
+        <p class="benchmark-subtitle">Spring Boot vs Lightweight Java</p>
+        <p>The PetClinic port shows how a conventional Java web application can use explicit SQL and dependency wiring with CoilBase, an open-source framework from PVR Labs. This benchmark compares the port with Spring PetClinic on PostgreSQL.</p>
+<!-- hero-results:start -->
+<p class="benchmark-version">CoilBase 0.5.0 vs Spring Boot 4.2.1 <span aria-hidden="true">/</span> <time datetime="2026-12-27">December 27, 2026</time></p>
+<ul class="benchmark-highlights">
+    <li><strong>6.3x</strong> faster database-backed startup</li>
+    <li><strong>58%</strong> less application memory</li>
+    <li><strong>85%</strong> smaller deployment</li>
+    <li><strong>8 of 8</strong> measured endpoints with lower median latency</li>
+</ul>
+<!-- hero-results:end -->
+    </section>
+
+    <section aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Startup, memory and deployment</h2>
+        <p>Readiness and quiet resident set size (RSS) are medians across four launches. Deployment size counts the application and library JARs, including Spring's extracted layout.</p>
+        <ul class="benchmark-legend" aria-label="Chart legend">
+            <li class="coilbase-key">CoilBase</li>
+            <li class="spring-key">Spring Boot</li>
+        </ul>
+        <p class="benchmark-note">Bars share a zero baseline within each metric and use separate scales.</p>
+<!-- summary-results:start -->
+<table class="benchmark-table">
+    <caption>Measured values</caption>
+    <thead><tr><th scope="col">Measurement</th><th scope="col">CoilBase</th><th scope="col">Spring Boot</th><td class="benchmark-axis" aria-hidden="true"></td></tr></thead>
+    <tbody>
+        <tr>
+            <th scope="row">Database-backed readiness</th>
+            <td>2.28 s</td>
+            <td>14.38 s</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 16 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="2.28" height="9" />
+                    <rect class="spring-bar" y="14" width="14.38" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Quiet application RSS</th>
+            <td>125.62 MiB</td>
+            <td>298.84 MiB</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 320 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="125.62" height="9" />
+                    <rect class="spring-bar" y="14" width="298.84" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Deployment size</th>
+            <td>9.39 MiB</td>
+            <td>63.71 MiB</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 70 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="9.39" height="9" />
+                    <rect class="spring-bar" y="14" width="63.71" height="9" />
+                </svg>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<!-- summary-results:end -->
+    </section>
+
+    <section aria-labelledby="latency-title">
+        <h2 id="latency-title">Request latency</h2>
+<!-- latency-results:start -->
+<p>Spring Boot's median latency was 1.9x to 6.6x as high across the eight measured endpoints. Each launch contributes its median for each endpoint.</p>
+<table class="benchmark-table">
+    <caption>Median latency by endpoint</caption>
+    <thead><tr><th scope="col">Measurement</th><th scope="col">CoilBase</th><th scope="col">Spring Boot</th><td class="benchmark-axis" aria-hidden="true"><div><span>0</span><span>50 ms</span></div></td></tr></thead>
+    <tbody>
+        <tr>
+            <th scope="row">Welcome page</th>
+            <td>1.94 ms</td>
+            <td>7.66 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="1.94" height="9" />
+                    <rect class="spring-bar" y="14" width="7.66" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Owner search form</th>
+            <td>1.96 ms</td>
+            <td>9.33 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="1.96" height="9" />
+                    <rect class="spring-bar" y="14" width="9.33" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Owner search</th>
+            <td>12.26 ms</td>
+            <td>34.54 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="12.26" height="9" />
+                    <rect class="spring-bar" y="14" width="34.54" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Owner details</th>
+            <td>6.91 ms</td>
+            <td>22.71 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="6.91" height="9" />
+                    <rect class="spring-bar" y="14" width="22.71" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Owner edit form</th>
+            <td>6.72 ms</td>
+            <td>21.55 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="6.72" height="9" />
+                    <rect class="spring-bar" y="14" width="21.55" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">New pet form</th>
+            <td>7.98 ms</td>
+            <td>42.81 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="7.98" height="9" />
+                    <rect class="spring-bar" y="14" width="42.81" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Vet HTML</th>
+            <td>2.05 ms</td>
+            <td>13.63 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="2.05" height="9" />
+                    <rect class="spring-bar" y="14" width="13.63" height="9" />
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Vet JSON</th>
+            <td>2.92 ms</td>
+            <td>5.55 ms</td>
+            <td class="benchmark-plot" aria-hidden="true">
+                <svg viewBox="0 0 50 24" preserveAspectRatio="none">
+                    <rect class="coilbase-bar" width="2.92" height="9" />
+                    <rect class="spring-bar" y="14" width="5.55" height="9" />
+                </svg>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<!-- latency-results:end -->
+    </section>
+
+    <section aria-labelledby="architecture-title">
+        <h2 id="architecture-title">How the port is built</h2>
+        <ul class="benchmark-list">
+            <li><strong>HTTP routing.</strong> Avaje Jex registers routes and handlers explicitly where Spring PetClinic uses Spring MVC controllers.</li>
+            <li><strong>Persistence.</strong> Repositories use Jdbi and explicit SQL to bind parameters and map rows. Spring PetClinic uses JPA and Hibernate.</li>
+            <li><strong>HTML rendering.</strong> JTE renders the port's server-side views. Spring PetClinic uses Thymeleaf.</li>
+            <li><strong>Dependency wiring.</strong> The entry point constructs repositories, services, and handlers and passes dependencies through constructors.</li>
+            <li><strong>Related data and caching.</strong> The port batches relationship reads such as vet specialties. Caffeine caches the full vet list and paginated vet results.</li>
+        </ul>
+        <p>Both applications ran as conventional Java on HotSpot without native compilation. The <a href="https://github.com/ejboy/coilbase-petclinic/blob/main/docs/migration.md">migration notes</a> explain the implementation choices.</p>
+    </section>
+
+    <section aria-labelledby="method-title">
+        <h2 id="method-title">Methodology and limitations</h2>
+        <ul class="benchmark-list">
+            <li><strong>Environment.</strong> Both ran in a Lima VM with Ubuntu 24.04.4 LTS on x86-64, Linux 6.8.0-134-generic, one vCPU, 1 GiB RAM, and no swap. Both used Temurin Java 25.0.4.1+1, Serial GC, and a 64-256 MiB heap.</li>
+            <li><strong>Database.</strong> PostgreSQL 18.7 ran in the same VM. Both applications used a read-only role and separate databases with matching schema and data fixtures, <code>C.UTF-8</code> collation, 128 MiB shared buffers, 4 MiB work memory, and a 100-connection limit.</li>
+            <li><strong>Protocol.</strong> Four launches per application used rotating launch order. Readiness required the first complete database-backed response for owner 1 containing Franklin. Each launch then ran one warmup cycle and 20 measured cycles, reading eight endpoints sequentially per cycle, followed by a 10-second quiet period. Quiet application RSS is the median of one-second process samples during that period, excluding PostgreSQL.</li>
+            <li><strong>Correctness.</strong> Both packaged builds passed shared H2 and PostgreSQL HTTP contracts, including committed writes and persistence after restart. The contract writes ran in dedicated databases outside the timed runs.</li>
+        </ul>
+        <p>These are whole-application measurements. SQL queries, caching, templates, response sizes, and dependencies all contribute to the results. The serial read workload does not isolate framework overhead or measure concurrent throughput.</p>
+    </section>
+
+    <section aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <p>The <a href="/articles/coilbase-petclinic-rewrite.html">original PetClinic experiment</a> documents the rewrite and the November measurements. The December comparison above uses a newer build and a different measurement protocol.</p>
+        <ul class="benchmark-list">
+            <li><a href="https://github.com/ejboy/coilbase-petclinic/blob/main/benchmark/snapshots/0.5.0/2026-12-27-327e020/release-comparison/README.md">December 27 release benchmark</a></li>
+            <li><a href="https://github.com/ejboy/coilbase-petclinic/blob/main/benchmark/snapshots/0.5.0/2026-12-27-327e020/release-comparison/results.json">Raw measurements and per-launch results</a></li>
+            <li><a href="https://github.com/ejboy/coilbase-petclinic/blob/main/benchmark/snapshots/0.5.0/2026-12-27-327e020/inputs.md">Builds, VM configuration, and correctness records</a></li>
+            <li><a href="https://github.com/ejboy/coilbase-petclinic/blob/main/benchmark/RELEASES.md#postgresql-release-run">Reproduction instructions</a></li>
+            <li><a href="https://github.com/ejboy/coilbase-petclinic/blob/main/benchmark/snapshots/README.md">Historical benchmark snapshots</a></li>
+            <li><a href="https://github.com/ejboy/coilbase-petclinic">CoilBase PetClinic repository</a></li>
+            <li><a href="https://github.com/PVRLabs/coilbase">CoilBase repository</a></li>
+        </ul>
+    </section>
+</main>
+<footer id="footer">
+    <div class="container">
+        <p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p>
+    </div>
+</footer>
+<script defer src="/script.js?v=20261129"></script>
+<!-- Default Statcounter code for PVR Labs
+https://pvrlabs.xyz/ -->
+<script>
+    var sc_project = 13137699;
+    var sc_invisible = 1;
+    var sc_security = "28f9c550";
+</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript>
+    <div class="statcounter"><a title="Web Analytics"
+                                href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img
+            class="statcounter"
+            src="https://c.statcounter.com/13137699/0/28f9c550/1/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade"></a></div>
+</noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>
