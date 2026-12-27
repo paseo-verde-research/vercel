@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A0A0A">
     <title>CoilBase Features - Java Configuration, Diagnostics and Integrations</title>
-    <meta name="description" content="Explore CoilBase features and Java integration recipes, including typed configuration, runtime diagnostics, LangChain4j and OAuth2, without a heavyweight runtime.">
+    <meta name="description" content="Explore CoilBase features and Java integration recipes, including browser login with pac4j, Bearer authentication, application lifecycle callbacks, runtime diagnostics and LangChain4j.">
     <link rel="canonical" href="https://pvrlabs.xyz/coilbase/spotlight.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PVR Labs">
     <meta property="og:url" content="https://pvrlabs.xyz/coilbase/spotlight.html">
     <meta property="og:title" content="CoilBase Features - Java Configuration, Diagnostics and Integrations">
-    <meta property="og:description" content="Explore CoilBase features and Java integration recipes, including typed configuration, runtime diagnostics, LangChain4j and OAuth2, without a heavyweight runtime.">
+    <meta property="og:description" content="Explore CoilBase features and Java integration recipes, including browser login with pac4j, Bearer authentication, application lifecycle callbacks, runtime diagnostics and LangChain4j.">
     <meta property="og:image" content="https://pvrlabs.xyz/img/coilbase-hero.webp">
     <meta property="og:image:type" content="image/webp">
     <meta property="og:image:width" content="800">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="CoilBase logo beside a layered Java application and database illustration">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CoilBase Features - Java Configuration, Diagnostics and Integrations">
-    <meta name="twitter:description" content="Explore CoilBase features and Java integration recipes, including typed configuration, runtime diagnostics, LangChain4j and OAuth2, without a heavyweight runtime.">
+    <meta name="twitter:description" content="Explore CoilBase features and Java integration recipes, including browser login with pac4j, Bearer authentication, application lifecycle callbacks, runtime diagnostics and LangChain4j.">
     <meta name="twitter:image" content="https://pvrlabs.xyz/img/coilbase-hero.webp">
     <meta name="twitter:image:alt" content="CoilBase logo beside a layered Java application and database illustration">
     <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "@type": "CollectionPage",
           "name": "CoilBase Feature Spotlight",
           "url": "https://pvrlabs.xyz/coilbase/spotlight.html",
-          "description": "Explore CoilBase features and Java integration recipes, including typed configuration, runtime diagnostics, LangChain4j and OAuth2, without a heavyweight runtime.",
+          "description": "Explore CoilBase features and Java integration recipes, including browser login with pac4j, Bearer authentication, application lifecycle callbacks, runtime diagnostics and LangChain4j.",
           "breadcrumb": {"@id": "https://pvrlabs.xyz/coilbase/spotlight.html#breadcrumb"},
           "about": {"@type": "SoftwareApplication", "name": "CoilBase", "url": "https://pvrlabs.xyz/coilbase/"},
           "publisher": {"@id": "https://pvrlabs.xyz/#organization", "@type": "Organization", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}
@@ -136,6 +136,64 @@
     <p class="spotlight-subtitle">New capabilities, practical examples, and integration recipes.</p>
 
     <div class="article-body">
+        <article class="spotlight-entry" aria-labelledby="browser-and-api-authentication">
+            <div class="spotlight-heading">
+                <h2 id="browser-and-api-authentication">Give browsers and API clients separate ways to sign in</h2>
+                <a class="spotlight-permalink" href="#browser-and-api-authentication" aria-label="Copy link to Give browsers and API clients separate ways to sign in" title="Copy link to this entry">
+                    <svg width="14" height="14" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.5.0" target="_blank" rel="noopener noreferrer">CoilBase 0.5.0</a></p>
+            <p>Let people sign in with a password and let scripts send a Bearer token. The optional <code>coilbase-jex-pac4j</code> module handles browser sessions, logout and CSRF protection. Your application verifies credentials and decides which records each user can access.</p>
+            <pre data-lang="java"><code>jex.get("/me", browser.require(accountPage))
+   .get("/api/me", bearer.require(apiAccount));</code></pre>
+            <p>Try the Task Tracker as Alice and Bob. Each sees only their own tasks. The example API token always identifies Alice, even when Bob is signed in through the browser.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/pac4j">Run Task Tracker</a>
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/pac4j.md">pac4j guide</a>
+            </p>
+        </article>
+
+        <article class="spotlight-entry" aria-labelledby="application-lifecycle">
+            <div class="spotlight-heading">
+                <h2 id="application-lifecycle">Control application startup and shutdown</h2>
+                <a class="spotlight-permalink" href="#application-lifecycle" aria-label="Copy link to Control application startup and shutdown" title="Copy link to this entry">
+                    <svg width="14" height="14" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.5.0" target="_blank" rel="noopener noreferrer">CoilBase 0.5.0</a></p>
+            <p>Use <code>app.lifecycle()</code> to register callbacks before Jex starts, after it starts or on shutdown. Pass a lambda or method reference for each phase, or group related callbacks in an <code>ApplicationLifecycle.Listener</code>.</p>
+            <p>Startup callbacks run in registration order. Shutdown callbacks run in reverse order before CoilBase closes the primary datasource. They also run if startup fails.</p>
+            <p>For example, Job Service starts its worker once Jex is listening and waits for any in-flight transaction to finish before the connection pool closes.</p>
+            <pre data-lang="java"><code>lifecycle()
+    .afterStart(() -&gt; jobs.worker().start())
+    .onShutdown(() -&gt; {
+        if (jobs != null) jobs.close();
+    });</code></pre>
+            <p>The null check handles startup failures that occur before the application creates the worker.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/application-lifecycle.md">Lifecycle guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/job-service#wiring-and-lifecycle">Job Service wiring</a>
+            </p>
+        </article>
+
+        <article class="spotlight-entry" aria-labelledby="diagnostics-authentication">
+            <div class="spotlight-heading">
+                <h2 id="diagnostics-authentication">Protect diagnostics separately from application routes</h2>
+                <a class="spotlight-permalink" href="#diagnostics-authentication" aria-label="Copy link to Protect diagnostics separately from application routes" title="Copy link to this entry">
+                    <svg width="14" height="14" aria-hidden="true"><use href="#spotlight-link-icon"></use></svg>
+                </a>
+            </div>
+            <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.5.0" target="_blank" rel="noopener noreferrer">CoilBase 0.5.0</a></p>
+            <p>Give operators HTTP Basic access to diagnostic snapshots while scripts use a fixed Bearer token to control a worker. Both guards come with CoilBase Jex. Job Service leaves its health check public.</p>
+            <pre data-lang="java"><code>app.enableDiagnostics().basicAuth(username, password);</code></pre>
+            <p>Upgrading from 0.4.0? If you enable diagnostics, startup now requires an explicit choice. Use dedicated credentials over HTTPS or call <code>basicAuthDisabled()</code> when your application or proxy already protects every diagnostics route.</p>
+            <p class="spotlight-links">
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/runtime-diagnostics.md#configure-diagnostics-authentication">Configure diagnostics</a>
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/application-security.md#fixed-credentials-with-jex-filters">Basic and Bearer filters</a>
+            </p>
+        </article>
+
         <article class="spotlight-entry" aria-labelledby="application-diagnostics">
             <div class="spotlight-heading">
                 <h2 id="application-diagnostics">Tailor diagnostics to each application</h2>
@@ -145,13 +203,13 @@
             </div>
             <p class="article-meta">Introduced in <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.4.0" target="_blank" rel="noopener noreferrer">CoilBase 0.4.0</a></p>
             <p>Choose which built-in snapshots to expose and add your own with an application-owned registry. Each application keeps its contributors separate, even when several run in the same JVM.</p>
-            <pre data-lang="java"><code>enableDiagnostics().memoryEnabled(false);
+            <pre data-lang="java"><code>enableDiagnostics().basicAuth(username, password).memoryEnabled(false);
 diagnosticRegistry().register("jobs", worker::snapshot);</code></pre>
             <p>The Job Service example registers a worker snapshot so you can check whether a batch is progressing. Contributors can be registered after startup and are collected only when requested.</p>
-            <p>Diagnostics are experimental and opt-in. Protect the index and every diagnostics endpoint with application access controls.</p>
+            <p>The example uses the <a href="#diagnostics-authentication">authentication choice required since 0.5.0</a>.</p>
             <p class="spotlight-links">
-                <a href="https://github.com/PVRLabs/coilbase/blob/0.4.0/docs/runtime-diagnostics.md">Runtime diagnostics guide</a>
-                <a href="https://github.com/PVRLabs/coilbase/tree/0.4.0/examples/job-service#troubleshoot-a-batch">Job Service walkthrough</a>
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/runtime-diagnostics.md">Runtime diagnostics guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/job-service#troubleshoot-a-batch">Job Service walkthrough</a>
                 <a href="https://github.com/PVRLabs/coilbase/releases/tag/0.4.0">Migration notes</a>
             </p>
         </article>
@@ -167,8 +225,8 @@ diagnosticRegistry().register("jobs", worker::snapshot);</code></pre>
             <p>Inspect the primary HikariCP pool alongside cached database health. Active, idle and waiting connection counts can help explain why jobs stall even when the database is healthy.</p>
             <p>The opt-in diagnostics endpoint reads the existing pool on demand. The application supplies HikariCP and controls access to the endpoint.</p>
             <p class="spotlight-links">
-                <a href="https://github.com/PVRLabs/coilbase/blob/0.4.0/docs/runtime-diagnostics.md#primary-database-pool">Pool diagnostics guide</a>
-                <a href="https://github.com/PVRLabs/coilbase/tree/0.4.0/examples/job-service#check-connection-pressure">Job Service example</a>
+                <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/runtime-diagnostics.md#primary-database-pool">Pool diagnostics guide</a>
+                <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/job-service#check-connection-pressure">Job Service example</a>
             </p>
         </article>
 
@@ -186,7 +244,7 @@ diagnosticRegistry().register("jobs", worker::snapshot);</code></pre>
             <pre data-lang="java"><code>diagnosticRegistry().register("jobs", worker::snapshot);</code></pre>
             <p>The runnable Job Service example shows how two snapshots can distinguish a paused queue from one processing jobs. A falling pending count confirms that the worker is making progress.</p>
             <p>Runtime diagnostics are available through the CoilBase Jex integration, collect data only on demand, and work independently of external monitoring.</p>
-            <p>Diagnostics are experimental and opt-in. Protect the diagnostic endpoints with application access controls before enabling them.</p>
+            <p>Diagnostics are experimental and opt-in. See <a href="#diagnostics-authentication">how to protect the endpoints</a>.</p>
             <p class="spotlight-links">
                 <a href="https://github.com/PVRLabs/coilbase/blob/main/docs/runtime-diagnostics.md">Runtime diagnostics guide</a>
                 <a href="https://github.com/PVRLabs/coilbase/tree/main/examples/job-service#troubleshoot-a-batch">Job Service walkthrough</a>
