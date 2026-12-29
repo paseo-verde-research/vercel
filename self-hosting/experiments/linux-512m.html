@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine vs Debian vs Ubuntu on a 512 MiB VM | PVR Labs</title>
+    <meta name="description" content="All three served 100 requests per second with Java and PostgreSQL. Most of the 132 MiB memory gap between Alpine and Ubuntu was visible before startup.">
+    <meta name="author" content="Ted Kupolov">
+    <link rel="canonical" href="https://pvrlabs.xyz/self-hosting/experiments/linux-512m.html">
+    <link rel="alternate" type="application/rss+xml" title="PVR Labs" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pvrlabs.xyz/self-hosting/experiments/linux-512m.html">
+    <meta property="og:title" content="Alpine vs Debian vs Ubuntu on a 512 MiB VM">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="All three served 100 requests per second with Java and PostgreSQL. Most of the 132 MiB memory gap between Alpine and Ubuntu was visible before startup.">
+    <meta property="article:author" content="Ted Kupolov">
+    <meta property="og:image" content="https://pvrlabs.xyz/self-hosting/experiments/img/linux-512m/cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Available memory at 100 requests per second on three Linux guests">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alpine vs Debian vs Ubuntu on a 512 MiB VM">
+    <meta name="twitter:description" content="All three served 100 requests per second with Java and PostgreSQL. Most of the 132 MiB memory gap between Alpine and Ubuntu was visible before startup.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/self-hosting/experiments/img/linux-512m/cover.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/article.css?v=20261124b">
+    <meta property="article:published_time" content="2026-12-28T00:00:00-08:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Alpine vs Debian vs Ubuntu on a 512 MiB VM", "description": "All three served 100 requests per second with Java and PostgreSQL. Most of the 132 MiB memory gap between Alpine and Ubuntu was visible before startup.", "image": "https://pvrlabs.xyz/self-hosting/experiments/img/linux-512m/cover.png", "mainEntityOfPage": "https://pvrlabs.xyz/self-hosting/experiments/linux-512m.html", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Ted Kupolov", "url": "https://github.com/ejboy"}}</script>
+    <style>
+        .article-body .comparison { max-width: 580px; margin: 1.5rem auto; }
+        .memory { margin-bottom: 1.5rem; width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:clamp(.8rem, 3.6vw, 1rem); }
+        .memory :is(th,td) { padding:.65em .15em; text-align:right; border-bottom:1px solid #80808055; }
+        .memory tr > :first-child { text-align:left; }
+        .memory caption { text-align:left; margin-bottom:.6em; }
+        .screenshot-lightbox__content { display: flex; flex-direction: column; align-items: center; }
+        .screenshot-lightbox__image { min-height: 0; object-fit: contain; }
+        .screenshot-lightbox__image[src$=".svg"] { width: min(920px, 90vw); }
+    </style>
+</head>
+<body>
+<header id="header"><nav class="navbar"><div class="container">
+    <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+    <ul class="nav-menu" id="primary-navigation"><li><a href="/" class="nav-link">Home</a></li><li><a href="/self-hosting/" class="nav-link active">Self-Hosting</a></li><li><a href="/statlite/" class="nav-link">StatLite</a></li><li><a href="/aibadger/" class="nav-link">AI Badger</a></li><li><a href="/coilbase/" class="nav-link">CoilBase</a></li></ul>
+    <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+</div></nav></header>
+<main><article class="article-page">
+
+    <a class="article-product-nav__link" href="/self-hosting/experiments/">&larr; Self-Hosting Experiments</a>
+    <h1>Alpine vs Debian vs Ubuntu on a 512 MiB VM</h1>
+    <div class="article-meta">by <a href="https://github.com/ejboy">Ted Kupolov</a> &middot; <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="article-body" data-gallery data-lightbox-scope>
+        <p>If I had picked a Linux image by adding up the memory used by Java, PostgreSQL and monitoring, I would have picked Ubuntu. The three services together used slightly less memory there than on Alpine.</p>
+        <p>Then I looked at what was left for the rest of the server. At 100 requests per second, <strong>Alpine had 254 MiB available and Ubuntu had 122 MiB</strong>. Debian came in between at 207 MiB, even though its application stack used the most memory.</p>
+        <p>All three VMs had one CPU, 512 MiB of RAM and no swap. Where did a quarter of the machine go?</p>
+
+        <h2>Most of the memory gap was already present at boot</h2>
+        <p>Before starting any of the three services, I sampled <code>MemAvailable</code> from <code>/proc/meminfo</code>. This is the kernel's estimate of how much memory applications can use without swapping. It includes some cache that Linux can reclaim.</p>
+        <figure class="comparison">
+            <a class="screenshot-link" href="img/linux-512m/available-memory.svg" aria-label="Enlarge the available memory chart">
+                <img src="img/linux-512m/available-memory.svg" width="460" height="448" alt="After boot in MiB, Alpine 390.3, Debian 359.0, Ubuntu 267.6. Stack idle in MiB, Alpine 271.1, Debian 226.8, Ubuntu 147.6. 100 requests/s in MiB, Alpine 254.0, Debian 206.6, Ubuntu 122.3.">
+            </a>
+            <figcaption>Each bar shows the median of three runs. Within each run I took the median reading for that phase. The boot readings include the background services running on each image.</figcaption>
+        </figure>
+        <p>Watch what happens between the first two groups of bars. Starting the stack took 119 MiB out of Alpine's available memory and 120 MiB out of Ubuntu's. The gap was already 123 MiB at boot. By the time the app was serving traffic it had grown to 132 MiB.</p>
+        <p>Even the amount of RAM visible to Linux varied. <code>MemTotal</code> was 461.6 MiB on Alpine, 459.2 on Debian and 446.0 on Ubuntu. That explains about 16 MiB of the boot gap.</p>
+        <p>Two other counters give clues about the rest. At boot, Ubuntu had 76 MiB of anonymous pages, including memory used by running programs, against Alpine's 14 MiB. Ubuntu also had 42 MiB of kernel slab memory that Linux couldn't reclaim, against 17 MiB on Alpine. The difference reached into both userspace and the kernel. I can't assign a saving to any one service from those readings.</p>
+
+        <h2>What a process list misses</h2>
+        <p>PostgreSQL runs multiple processes that share memory. Simply adding their resident sizes can count the same pages several times. I used proportional set size (PSS), which divides the cost of each shared page among the processes using it. I summed the readings for the whole stack at each sample.</p>
+        <p>Under load, the median combined PSS was <strong>179.0 MiB on Ubuntu, 181.8 MiB on Alpine and 197.5 MiB on Debian</strong>. That 2.8 MiB difference between Ubuntu and Alpine was small enough to disappear in a single run. In the second round Ubuntu reached a median of 193.7 MiB while Alpine measured 181.8 MiB.</p>
+        <p>In that same Ubuntu run, available memory dipped to 99.6 MiB. Java peaked at 153 MiB PSS, up from 131 and 133 MiB in the other runs. The measurements don't tell me why. They do tell me how much confidence to put in a single reading when deciding whether another service will fit.</p>
+
+        <h2>How much did response times change?</h2>
+        <p>Across nine runs, the driver sent 54,000 measured requests. All completed without errors or timeouts. The slowest run's 95th percentile was just 0.60 ms above the fastest run's.</p>
+        <table class="memory">
+            <caption>One vCPU at 100 requests per second</caption>
+            <thead><tr><th scope="col">Image</th><th scope="col">Median CPU busy</th><th scope="col">p95 range (ms)</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Alpine</th><td>25.8%</td><td>5.75-5.89</td></tr>
+                <tr><th scope="row">Debian</th><td>31.8%</td><td>6.28-6.35</td></tr>
+                <tr><th scope="row">Ubuntu</th><td>26.5%</td><td>5.95-6.05</td></tr>
+            </tbody>
+        </table>
+        <p>Debian used more CPU in all three rounds. Alpine and Ubuntu overlapped. Each measured run lasted only a minute, so there's still an open question about how these machines would behave over a busy afternoon.</p>
+
+        <h2>What I ran</h2>
+        <p>I ran Alpine 3.25.1, Debian 13.8 and Ubuntu 26.10 one at a time on the same x86-64 host, rotating which guest went first. Each VM ran Market Replay Portfolio, a Java application built with <a href="/coilbase/">CoilBase</a>, alongside PostgreSQL 19 and <a href="/statlite/">StatLite</a> for monitoring.</p>
+        <p>The app refreshed market quotes once a minute. Over eight persistent connections, the driver requested portfolios (40%), edited them (25%), calculated valuations (25%) and fetched recent or historical quotes (10%). I allowed 30 seconds at idle, then ran 30 seconds of warm-up and 60 seconds of measurement at the same 100 requests per second.</p>
+        <p>I used Temurin 27 with G1 and an 80 MiB heap limit, a four-connection application pool and 16 MiB of PostgreSQL shared buffers. Alpine used the musl JDK build and its own PostgreSQL packages. Debian and Ubuntu used glibc and PostgreSQL community packages. The kernels and services differed too. These results describe the three installations I tested.</p>
+
+        <h2>Reading the first Alpine run</h2>
+        <p>The request chart below tops out around 3,000. StatLite polled the app every 30 seconds, so a full interval at 100 requests per second contains about 3,000 requests. The plateau covers both warm-up and measured traffic.</p>
+        <figure>
+            <a class="screenshot-link" href="img/linux-512m/statlite-alpine.webp" aria-label="Open the Alpine StatLite dashboard in the image viewer">
+                <img src="img/linux-512m/statlite-alpine.webp" width="2948" height="1800" loading="lazy" alt="StatLite dashboard for Market Replay. Requests rise to about 3,000 per interval, HTTP errors stay at zero, and average latency falls as traffic continues.">
+            </a>
+            <figcaption>StatLite on Alpine, December 27, 2026. The recorded window ran from 11:20:16 to 11:24:48 a.m. Pacific, including 30 seconds of recovery and two more minutes without driver traffic. The status cards show the later inspection, with the last poll at 11:25:49. Select the image to enlarge it.</figcaption>
+        </figure>
+        <p>The average latency chart briefly approaches 10 ms, then settles near 2 ms. How does that square with a p95 of 5.89 ms for this run? The chart includes the first requests to a fresh JVM. The driver starts counting toward the percentile only after warm-up. It also times requests from the client, while the dashboard reports application averages. I used the driver for the latency comparison and sampled Linux memory separately about once a second during traffic.</p>
+
+        <aside class="statlite-pitch" aria-label="Try StatLite">
+            <p><strong>Monitor your applications in under 15 MiB</strong></p>
+            <p>StatLite ran on the same VM as Java and PostgreSQL, monitoring the application and itself every 30 seconds. Across all nine runs, its peak memory usage during measured traffic was just 13.97 MiB (PSS).</p>
+            <div class="article-actions">
+                <a href="/statlite/demo.html" class="btn btn-primary">Explore the dashboard</a>
+                <a href="/statlite/install.html" class="btn btn-secondary">Install StatLite</a>
+            </div>
+        </aside>
+
+        <h2>The whole Alpine deployment fit in less space than bare Debian</h2>
+        <p>With the JDK, app, seeded database and monitoring installed, Alpine used about 578 MiB of disk. Debian started at roughly 773 MiB before I installed the stack. Ubuntu's base system alone occupied about 2.4 GiB.</p>
+        <figure class="comparison">
+            <a class="screenshot-link" href="img/linux-512m/disk-usage.svg" aria-label="Enlarge the disk usage chart">
+                <img src="img/linux-512m/disk-usage.svg" width="460" height="324" alt="Base system in MiB, Alpine 164.9, Debian 773.3, Ubuntu 2,469.6. With application and data in MiB, Alpine 578.1, Debian 1,401.1, Ubuntu 3,146.5.">
+            </a>
+            <figcaption>Used space inside each VM. I reconstructed base usage from filesystem readings and adjusted the first run's seeded totals to exclude staging and earlier test files. Ubuntu retained two kernels. See the <a href="https://github.com/PVRLabs/experiments/blob/main/linux/os-comparison-512m/disk-baselines.md">disk accounting</a> for the adjustments.</figcaption>
+        </figure>
+        <p>Once traffic started, disk growth was remarkably similar. From the seeded checkpoint through the end of the recorded window, each installation added about 11 MiB. A minute of traffic tells us little about months of database and log growth.</p>
+
+        <h2>Which image would I use?</h2>
+        <p>For this application on 512 MiB, I'd choose Alpine. I had verified the musl build of the JDK and the PostgreSQL packages, and even the lowest reading left 247 MiB available. If I needed glibc, I'd be comfortable starting with Debian. Its lowest sample was 200 MiB.</p>
+        <p>If I already ran Ubuntu, I'd try a backup during normal traffic before deciding to move. All three installations served the workload. What I want to know next is whether the occasional jobs I run alongside the app can finish without putting it under memory pressure.</p>
+        <p>For a quick check on your own server, run <code>grep -E 'MemTotal|MemAvailable' /proc/meminfo</code> before starting the stack, again once it's ready, and once more during traffic. The values are in KiB, so divide by 1,024 for MiB. On these machines the first reading already showed 123 MiB of the eventual 132 MiB gap.</p>
+        <p><a href="https://github.com/PVRLabs/experiments/tree/main/linux/os-comparison-512m">See the nine runs, configuration, disk measurements and analysis script</a>.</p>
+    </div>
+</article></main>
+<dialog class="screenshot-lightbox" aria-label="Expanded image" data-screenshot-lightbox>
+    <button type="button" class="screenshot-lightbox__close" aria-label="Close expanded image" data-lightbox-close>&times;</button>
+    <figure class="screenshot-lightbox__content">
+        <img class="screenshot-lightbox__image" data-lightbox-image alt="">
+        <figcaption class="screenshot-lightbox__caption" data-lightbox-caption></figcaption>
+    </figure>
+</dialog>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span> &middot; <a href="/#about">About</a> &middot; <a href="/#contact">Contact</a></p><p>Articles on efficient software, lightweight infrastructure, and AI-assisted development.</p></div></footer>
+<script src="/screenshot-gallery.js?v=20261005b"></script>
+<script src="/script.js?v=20261129"></script>
+<script>var sc_project = 13137699; var sc_invisible = 1; var sc_security = "28f9c550";</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+</body>
+</html>

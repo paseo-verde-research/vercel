@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>Self-Hosting Experiments | PVR Labs</title>
+    <meta name="description" content="Measurements, methods and data for choosing operating systems, databases and infrastructure on small servers.">
+    <link rel="canonical" href="https://pvrlabs.xyz/self-hosting/experiments/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pvrlabs.xyz/self-hosting/experiments/">
+    <meta property="og:title" content="Self-Hosting Experiments | PVR Labs">
+    <meta property="og:site_name" content="PVR Labs">
+    <meta property="og:description" content="Measurements, methods and data for choosing operating systems, databases and infrastructure on small servers.">
+    <meta property="og:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Self-Hosting Experiments | PVR Labs">
+    <meta name="twitter:description" content="Measurements, methods and data for choosing operating systems, databases and infrastructure on small servers.">
+    <meta name="twitter:image" content="https://pvrlabs.xyz/img/pvrlabs-og.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/articles/index.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+<header id="header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="/" class="logo"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/articles/" class="nav-link">Articles</a></li>
+                <li><a href="/self-hosting/" class="nav-link active" aria-current="page">Self-Hosting</a></li>
+                <li><a href="/java-performance/experiments/" class="nav-link">Java Experiments</a></li>
+                <li><a href="/statlite/" class="nav-link">StatLite</a></li>
+                <li><a href="/coilbase/" class="nav-link">CoilBase</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+        </div>
+    </nav>
+</header>
+<main>
+    <section class="articles-hero">
+        <div class="container">
+            <h1>Self-Hosting Experiments</h1>
+            <p>Measurements, methods and data for choosing operating systems, databases and infrastructure on small servers.</p>
+            <p class="secondary-line"><a href="/articles/">Browse all articles</a> | <a href="/self-hosting/">All self-hosting guides</a> | <a href="/java-performance/experiments/">Java experiments</a></p>
+        </div>
+    </section>
+    <section class="articles-list" aria-label="Self-hosting experiments">
+        <div class="container">
+            <article class="article-entry" data-tags="experiments vps java self-hosting infrastructure databases benchmarks">
+                <div class="article-tags" aria-label="Article topics"><span>Experiment</span><span>VPS</span><span>Java</span><span>Linux</span></div>
+                <h2><a href="/self-hosting/experiments/linux-512m.html">Alpine vs Debian vs Ubuntu on a 512 MiB VM</a></h2>
+                <div class="article-meta"><time datetime="2026-12-28">December 28, 2026</time> &middot; <a href="https://github.com/ejboy">Ted Kupolov</a></div>
+                <p>All three served 100 requests per second with Java and PostgreSQL. Most of the 132 MiB memory gap between Alpine and Ubuntu was visible before startup.</p>
+                <p class="article-evidence"><a href="https://github.com/PVRLabs/experiments/tree/main/linux/os-comparison-512m">Data and analysis</a></p>
+            </article>
+        </div>
+    </section>
+</main>
+<footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> &middot; <span id="currentYear"></span></p></div></footer>
+<script src="/script.js?v=20261129"></script>
+</body>
+</html>

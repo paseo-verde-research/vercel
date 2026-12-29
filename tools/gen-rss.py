@@ -18,6 +18,7 @@ MEDIA_NS = "http://search.yahoo.com/mrss/"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 PUBLICATION_SECTIONS = (
     ("articles", "Article"),
+    ("self-hosting/experiments", "Experiment"),
     ("java-performance/experiments", "Experiment"),
 )
 
@@ -133,7 +134,7 @@ def generate_feed(site):
     ET.SubElement(channel, "title").text = "PVR Labs"
     ET.SubElement(channel, "link").text = SITE_URL
     ET.SubElement(channel, "description").text = (
-        "Java performance experiments, engineering articles, and developer tools from PVR Labs."
+        "Self-hosting and Java performance experiments, engineering articles, and developer tools from PVR Labs."
     )
 
     latest = sorted(publications.items(), key=lambda item: item[1][0], reverse=True)

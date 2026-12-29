@@ -13,7 +13,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "articles/index.html"
 EXPERIMENT_SOURCE = ROOT / "java-performance/experiments/index.html"
 TARGET = ROOT / "self-hosting/index.html"
-FILTERS = ("all", "java", "databases", "monitoring", "infrastructure", "benchmarks")
+PUBLICATION_TYPE_FILTERS = {"experiments": "Experiments"}
+TOPIC_FILTERS = {
+    "java": "Java",
+    "databases": "Databases",
+    "monitoring": "Monitoring",
+    "infrastructure": "Infrastructure",
+    "benchmarks": "Benchmarks",
+}
+FILTERS = {"all": "All", **PUBLICATION_TYPE_FILTERS, **TOPIC_FILTERS}
 
 
 class EntryParser(HTMLParser):
@@ -70,7 +78,7 @@ def indexed_research_entries(selected_urls):
         if not topics and (not heading or heading.group(1) not in selected_urls):
             continue
         assigned_topics = topics.group(1).split() if topics else []
-        unknown = set(assigned_topics) - set(FILTERS[1:])
+        unknown = set(assigned_topics) - TOPIC_FILTERS.keys()
         if topics and (unknown or not assigned_topics):
             url = heading.group(1) if heading else "unknown publication"
             raise ValueError(f"Invalid self-hosting topics for {url}: {', '.join(sorted(unknown)) or '(empty)'}")
@@ -98,6 +106,8 @@ def indexed_research_entries(selected_urls):
         if not source_tags:
             raise ValueError(f"Missing source topics for {url}")
         tags = list(dict.fromkeys(source_tags.group(1).split() + ["self-hosting"] + assigned_topics))
+        if url.startswith("/java-performance/experiments/"):
+            tags.append("experiments")
         if topics and not assigned_topics:
             raise ValueError(f"No hub topic assigned to {url}")
         evidence = re.search(r'<p class="lab-entry-links">(.*?)</p>', block, re.DOTALL)
@@ -152,7 +162,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check whether the generated hub is current")
     args = parser.parse_args()
-    source = SOURCE.read_text(encoding="utf-8")
+    source = SOURCE.read_text(encoding="utf-8") + (ROOT / "self-hosting/experiments/index.html").read_text(encoding="utf-8")
     blocks = re.findall(r'<article class="article-entry"\s.*?</article>', source, re.DOTALL)
     entries = []
     for block in blocks:
@@ -160,9 +170,9 @@ def main():
         entry.feed(block)
         if "self-hosting" not in entry.tags:
             continue
-        if not (entry.url.startswith("/articles/") and entry.title.strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry.date)):
+        if not (entry.url.startswith(("/articles/", "/self-hosting/experiments/")) and entry.title.strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry.date)):
             raise ValueError("A self-hosting entry is missing its article URL, title, or publication date")
-        if not set(entry.tags).intersection(FILTERS[1:]):
+        if not set(entry.tags).intersection(TOPIC_FILTERS):
             raise ValueError(f"No hub topic assigned to {entry.url}")
         entries.append((entry, block))
     if len({entry.url for entry, _ in entries}) != len(entries):
@@ -188,11 +198,10 @@ def main():
         canonicals.add(canonical.group(1))
     entries.sort(key=lambda item: item[0].date, reverse=True)
     counts = {topic: len(entries) if topic == "all" else sum(topic in e.tags for e, _ in entries) for topic in FILTERS}
-    labels = {"all": "All", "java": "Java", "databases": "Databases", "monitoring": "Monitoring", "infrastructure": "Infrastructure", "benchmarks": "Benchmarks"}
     buttons = []
-    for topic in FILTERS:
+    for topic, label in FILTERS.items():
         active = topic == "all"
-        buttons.append(f'        <button type="button" class="article-filter{" active" if active else ""}" data-filter="{topic}" aria-pressed="{str(active).lower()}">{labels[topic]} <span data-article-count>({counts[topic]})</span></button>')
+        buttons.append(f'        <button type="button" class="article-filter{" active" if active else ""}" data-filter="{topic}" aria-pressed="{str(active).lower()}">{label} <span data-article-count>({counts[topic]})</span></button>')
     items = [{"@type": "ListItem", "position": index, "url": "https://pvrlabs.xyz" + entry.url, "name": html.unescape(entry.title.strip())} for index, (entry, _) in enumerate(entries, 1)]
     structured = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Efficient Self-Hosting", "url": "https://pvrlabs.xyz/self-hosting/", "isPartOf": {"@type": "WebSite", "name": "PVR Labs", "url": "https://pvrlabs.xyz/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}
     page = TARGET.read_text(encoding="utf-8")

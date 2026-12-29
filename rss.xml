@@ -3,7 +3,16 @@
   <channel>
     <title>PVR Labs</title>
     <link>https://pvrlabs.xyz/</link>
-    <description>Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
+    <description>Self-hosting and Java performance experiments, engineering articles, and developer tools from PVR Labs.</description>
+    <item>
+      <title>Alpine vs Debian vs Ubuntu on a 512 MiB VM</title>
+      <link>https://pvrlabs.xyz/self-hosting/experiments/linux-512m.html</link>
+      <guid isPermaLink="true">https://pvrlabs.xyz/self-hosting/experiments/linux-512m.html</guid>
+      <description>All three served 100 requests per second with Java and PostgreSQL. Most of the 132 MiB memory gap between Alpine and Ubuntu was visible before startup.</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 -0800</pubDate>
+      <category>Experiment</category>
+      <media:thumbnail url="https://pvrlabs.xyz/self-hosting/experiments/img/linux-512m/cover.png" />
+    </item>
     <item>
       <title>Monitoring Django and Gunicorn on a 512 MiB VPS Without Prometheus or Grafana</title>
       <link>https://pvrlabs.xyz/articles/django-gunicorn-monitoring.html</link>

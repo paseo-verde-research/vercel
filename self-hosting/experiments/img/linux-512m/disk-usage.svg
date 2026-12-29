@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 324" role="img" aria-labelledby="title desc">
+  <title id="title">Disk space used (MiB)</title>
+  <desc id="desc">Base system in MiB, Alpine 164.9, Debian 773.3, Ubuntu 2,469.6. With application and data in MiB, Alpine 578.1, Debian 1,401.1, Ubuntu 3,146.5.</desc>
+  <rect width="100%" height="100%" fill="#0d1513"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#edf4ef">
+    <text x="16" y="30" font-size="21" font-weight="bold">Disk space used (MiB)</text>
+    <path d="M94 64V308" stroke="#2a3934"/>
+    <text x="94" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">0</text>
+    <path d="M162 64V308" stroke="#2a3934"/>
+    <text x="162" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">800</text>
+    <path d="M230 64V308" stroke="#2a3934"/>
+    <text x="230" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">1,600</text>
+    <path d="M298 64V308" stroke="#2a3934"/>
+    <text x="298" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">2,400</text>
+    <path d="M366 64V308" stroke="#2a3934"/>
+    <text x="366" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">3,200</text>
+    <text x="16" y="84" font-weight="bold" stroke="#0d1513" stroke-width="5" paint-order="stroke">Base system</text>
+    <text x="16" y="112">Alpine</text>
+    <rect x="94" y="98" width="14.02" height="16" rx="3" fill="#52e397"/>
+    <text x="116.02" y="112" font-weight="bold">164.9</text>
+    <text x="16" y="140">Debian</text>
+    <rect x="94" y="126" width="65.73" height="16" rx="3" fill="#87bcff"/>
+    <text x="167.73" y="140" font-weight="bold">773.3</text>
+    <text x="16" y="168">Ubuntu</text>
+    <rect x="94" y="154" width="209.92" height="16" rx="3" fill="#ffb079"/>
+    <text x="311.92" y="168" font-weight="bold">2,469.6</text>
+    <text x="16" y="208" font-weight="bold" stroke="#0d1513" stroke-width="5" paint-order="stroke">With application and data</text>
+    <text x="16" y="236">Alpine</text>
+    <rect x="94" y="222" width="49.14" height="16" rx="3" fill="#52e397"/>
+    <text x="151.14" y="236" font-weight="bold">578.1</text>
+    <text x="16" y="264">Debian</text>
+    <rect x="94" y="250" width="119.09" height="16" rx="3" fill="#87bcff"/>
+    <text x="221.09" y="264" font-weight="bold">1,401.1</text>
+    <text x="16" y="292">Ubuntu</text>
+    <rect x="94" y="278" width="267.45" height="16" rx="3" fill="#ffb079"/>
+    <text x="369.45" y="292" font-weight="bold">3,146.5</text>
+  </g>
+</svg>

@@ -7,7 +7,15 @@
 
   <url>
     <loc>https://pvrlabs.xyz/self-hosting/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pvrlabs.xyz/self-hosting/experiments/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pvrlabs.xyz/self-hosting/experiments/linux-512m.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://pvrlabs.xyz/articles/minimal-application-metrics.html</loc>

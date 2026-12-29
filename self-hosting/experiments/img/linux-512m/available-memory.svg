@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 448" role="img" aria-labelledby="title desc">
+  <title id="title">Available memory (MiB)</title>
+  <desc id="desc">After boot in MiB, Alpine 390.3, Debian 359.0, Ubuntu 267.6. Stack idle in MiB, Alpine 271.1, Debian 226.8, Ubuntu 147.6. 100 requests/s in MiB, Alpine 254.0, Debian 206.6, Ubuntu 122.3.</desc>
+  <rect width="100%" height="100%" fill="#0d1513"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#edf4ef">
+    <text x="16" y="30" font-size="21" font-weight="bold">Available memory (MiB)</text>
+    <path d="M94 64V432" stroke="#2a3934"/>
+    <text x="94" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">0</text>
+    <path d="M162 64V432" stroke="#2a3934"/>
+    <text x="162" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">100</text>
+    <path d="M230 64V432" stroke="#2a3934"/>
+    <text x="230" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">200</text>
+    <path d="M298 64V432" stroke="#2a3934"/>
+    <text x="298" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">300</text>
+    <path d="M366 64V432" stroke="#2a3934"/>
+    <text x="366" y="56" text-anchor="middle" fill="#b6c9c1" font-size="15">400</text>
+    <text x="16" y="84" font-weight="bold" stroke="#0d1513" stroke-width="5" paint-order="stroke">After boot</text>
+    <text x="16" y="112">Alpine</text>
+    <rect x="94" y="98" width="265.40" height="16" rx="3" fill="#52e397"/>
+    <text x="367.40" y="112" font-weight="bold">390.3</text>
+    <text x="16" y="140">Debian</text>
+    <rect x="94" y="126" width="244.12" height="16" rx="3" fill="#87bcff"/>
+    <text x="346.12" y="140" font-weight="bold">359.0</text>
+    <text x="16" y="168">Ubuntu</text>
+    <rect x="94" y="154" width="181.97" height="16" rx="3" fill="#ffb079"/>
+    <text x="283.97" y="168" font-weight="bold">267.6</text>
+    <text x="16" y="208" font-weight="bold" stroke="#0d1513" stroke-width="5" paint-order="stroke">Stack idle</text>
+    <text x="16" y="236">Alpine</text>
+    <rect x="94" y="222" width="184.35" height="16" rx="3" fill="#52e397"/>
+    <text x="286.35" y="236" font-weight="bold">271.1</text>
+    <text x="16" y="264">Debian</text>
+    <rect x="94" y="250" width="154.22" height="16" rx="3" fill="#87bcff"/>
+    <text x="256.22" y="264" font-weight="bold">226.8</text>
+    <text x="16" y="292">Ubuntu</text>
+    <rect x="94" y="278" width="100.37" height="16" rx="3" fill="#ffb079"/>
+    <text x="202.37" y="292" font-weight="bold">147.6</text>
+    <text x="16" y="332" font-weight="bold" stroke="#0d1513" stroke-width="5" paint-order="stroke">100 requests/s</text>
+    <text x="16" y="360">Alpine</text>
+    <rect x="94" y="346" width="172.72" height="16" rx="3" fill="#52e397"/>
+    <text x="274.72" y="360" font-weight="bold">254.0</text>
+    <text x="16" y="388">Debian</text>
+    <rect x="94" y="374" width="140.49" height="16" rx="3" fill="#87bcff"/>
+    <text x="242.49" y="388" font-weight="bold">206.6</text>
+    <text x="16" y="416">Ubuntu</text>
+    <rect x="94" y="402" width="83.16" height="16" rx="3" fill="#ffb079"/>
+    <text x="185.16" y="416" font-weight="bold">122.3</text>
+  </g>
+</svg>

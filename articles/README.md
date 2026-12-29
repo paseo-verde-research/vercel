@@ -27,6 +27,15 @@ index. Unknown or empty `data-self-hosting` topics fail synchronization. Run
 synchronization and its check after changing either inventory or a
 selected publication's author or canonical metadata.
 
+## Self-hosting experiments
+
+Keep infrastructure experiments and their images under
+`self-hosting/experiments/`. Add an entry to that directory's index using
+the existing article-entry markup, the `experiments` and `self-hosting` tags
+and relevant topic tags. Include the evidence link and update the sitemap.
+Run both generators and checks described here. The hub combines these entries
+with selected Java experiments under the Experiments filter.
+
 ## RSS feed
 
 After publishing or updating an article or experiment, run
