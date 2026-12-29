@@ -477,21 +477,17 @@ a.service-card:focus-visible {
     margin-bottom: 1.5rem;
     font-size: 1.05rem;
 }
-.about-values {
-    list-style: none;
-    padding-left: 0;
-}
-.about-values li {
-    margin-bottom: 0.8rem;
+.about-products {
+    margin-bottom: 1.5rem;
+    padding-left: 1.25rem;
     font-size: 1.05rem;
-    display: flex;
-    align-items: center;
 }
-.about-values li .highlight {
-    margin-right: 10px;
-    font-size: 1.2rem;
+.about-products li + li {
+    margin-top: 0.8rem;
 }
-
+.about-products li::marker {
+    color: var(--primary-green);
+}
 
 /* --- Products Section --- */
 .products-section {
@@ -829,12 +825,6 @@ a.service-card:focus-visible {
     .about-image {
         margin-bottom: 2rem;
         max-width: 350px; /* Adjust image size for tablet */
-    }
-    .about-text {
-        text-align: center;
-    }
-    .about-values li {
-        justify-content: center;
     }
     .section-title-left {
         text-align: center;
