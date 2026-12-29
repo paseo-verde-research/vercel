@@ -100,7 +100,8 @@ def main():
     product = replace_block(product_original, "product-results", f"""            <div>
                 <h2 id="benchmark-title">Built for resource-efficient Java</h2>
                 <p>The Spring PetClinic rewrite with CoilBase, Jex, and Jdbi used <strong>{1 - rss_coil / rss_spring:.0%} less median application RSS</strong> and had an <strong>{1 - size_coil / size_spring:.0%} smaller deployment</strong>, including runtime libraries.</p>
-                <p><a href="/coilbase/petclinic/performance/">View PetClinic benchmark results</a></p>
+                <p><a href="/coilbase/petclinic/performance/">View the Spring PetClinic rewrite benchmark</a></p>
+                <p><a href="/java-performance/experiments/framework-benchmarks-v3-1.html">Java framework benchmarks on a 512 MiB VPS</a></p>
             </div>
             <figure>
                 <h3>PetClinic median application RSS</h3>

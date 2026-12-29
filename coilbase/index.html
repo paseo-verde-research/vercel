@@ -92,6 +92,10 @@
             gap: 1.5rem 2.5rem;
         }
         .coilbase-benchmark figure { margin: 0; }
+        .coilbase-benchmark p:has(> a:only-child) + p:has(> a:only-child) { margin-top: 0; }
+        @media (any-pointer: coarse) {
+            .coilbase-benchmark p a { display: inline-flex; align-items: center; min-height: 44px; }
+        }
         .rss-chart dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
         .rss-chart dd { background: var(--bg-dark); border-radius: 3px; margin: .3rem 0 .75rem; }
         .rss-chart dd span { display: block; height: .8rem; border-radius: inherit; background: #91a9cc; }
@@ -168,7 +172,8 @@
             <div>
                 <h2 id="benchmark-title">Built for resource-efficient Java</h2>
                 <p>The Spring PetClinic rewrite with CoilBase, Jex, and Jdbi used <strong>58% less median application RSS</strong> and had an <strong>85% smaller deployment</strong>, including runtime libraries.</p>
-                <p><a href="/coilbase/petclinic/performance/">View PetClinic benchmark results</a></p>
+                <p><a href="/coilbase/petclinic/performance/">View the Spring PetClinic rewrite benchmark</a></p>
+                <p><a href="/java-performance/experiments/framework-benchmarks-v3-1.html">Java framework benchmarks on a 512 MiB VPS</a></p>
             </div>
             <figure>
                 <h3>PetClinic median application RSS</h3>
