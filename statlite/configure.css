@@ -88,6 +88,8 @@ h1, h2, h3, p { margin-top: 0; }
 .recipe-select { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .recipe-select:hover { color: var(--green-bright); }
 .recipe-select:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+#recipes-go { display: flex; align-items: center; gap: 6px; margin-inline: 0; }
+#integrations-go .metrics-recipes { grid-column: 1 / span 2; margin-top: 0; }
 .metrics-recipes h3 img { flex: 0 0 20px; }
 .recipe-subtitle { margin-bottom: 4px; }
 .metrics-recipe-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
@@ -105,6 +107,7 @@ h1, h2, h3, p { margin-top: 0; }
     gap: 12px;
   }
   .integration-grid:has(.metrics-recipes):has(.integration-card:nth-child(3)) { --card-columns: 3; }
+  .integration-grid:has(.metrics-recipes):has(.integration-card:nth-child(4)) { --card-columns: 4; }
   .integration-grid:has(.metrics-recipes) .integration-cards { grid-column: span var(--card-columns); grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr)); }
   .integration-grid .metrics-recipes { grid-column: calc(var(--card-columns) + 1); min-height: 132px; margin-top: 0; padding: 12px 16px; }
   .metrics-recipes h3 { margin-inline: -12px; white-space: nowrap; }

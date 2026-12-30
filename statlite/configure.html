@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Generate a StatLite configuration for Spring Boot, JavaScript and TypeScript, Python, Rust, PHP, or reverse proxies. Run lightweight monitoring on a small server.">
+  <meta name="description" content="Generate a StatLite configuration for Spring Boot, JavaScript and TypeScript, Python, Go, Rust, PHP, or reverse proxies. Run lightweight monitoring on a small server.">
   <meta name="theme-color" content="#0A0A0A">
   <title>Configure StatLite - Lightweight Application Monitoring</title>
   <link rel="canonical" href="https://pvrlabs.xyz/statlite/configure.html">
@@ -11,17 +11,17 @@
   <meta property="og:url" content="https://pvrlabs.xyz/statlite/configure.html">
   <meta property="og:title" content="Configure StatLite - Lightweight Application Monitoring">
   <meta property="og:site_name" content="StatLite">
-  <meta property="og:description" content="Generate a StatLite configuration for Spring Boot, JavaScript and TypeScript, Python, Rust, PHP, or reverse proxies. Run lightweight monitoring on a small server.">
+  <meta property="og:description" content="Generate a StatLite configuration for Spring Boot, JavaScript and TypeScript, Python, Go, Rust, PHP, or reverse proxies. Run lightweight monitoring on a small server.">
   <meta property="og:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Configure StatLite - Lightweight Application Monitoring">
-  <meta name="twitter:description" content="Generate a StatLite configuration for Spring Boot, JavaScript and TypeScript, Python, Rust, PHP, or reverse proxies. Run lightweight monitoring on a small server.">
+  <meta name="twitter:description" content="Generate a StatLite configuration for Spring Boot, JavaScript and TypeScript, Python, Go, Rust, PHP, or reverse proxies. Run lightweight monitoring on a small server.">
   <meta name="twitter:image" content="https://pvrlabs.xyz/img/statlite-dashboard.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Sora:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="/statlite/style.css?v=20261130">
-  <link rel="stylesheet" href="/statlite/configure.css?v=20261210q">
+  <link rel="stylesheet" href="/statlite/configure.css?v=20261229b">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 <body>
@@ -47,7 +47,7 @@
     <header class="intro wizard-heading">
       <h1>Connect your application</h1>
       <p class="lede">Choose an integration and get a minimal configuration you can run right away.</p>
-      <p class="search-context">Connect Spring Boot, JavaScript and TypeScript, Python, Rust, PHP, or a reverse proxy to lightweight self-hosted monitoring.</p>
+      <p class="search-context">Connect Spring Boot, JavaScript and TypeScript, Python, Go, Rust, PHP, or a reverse proxy to lightweight self-hosted monitoring.</p>
       <p class="demo-context">See the dashboard before setting up: <a href="/statlite/demo.html">Explore the demo</a> (uses simulated data).</p>
     </header>
 
@@ -63,6 +63,7 @@
         <button type="button" data-ecosystem="java" aria-pressed="true" aria-controls="integrations-java"><img src="/statlite/configure/assets/spring.svg" alt="">Spring Boot &amp; Java</button>
         <button type="button" data-ecosystem="javascript" aria-pressed="false" aria-controls="integrations-javascript"><img src="/statlite/configure/assets/javascript.svg" alt="">JavaScript / TypeScript</button>
         <button type="button" data-ecosystem="python" aria-pressed="false" aria-controls="integrations-python"><img src="/statlite/configure/assets/python.svg" alt="">Python</button>
+        <button type="button" data-ecosystem="go" aria-pressed="false" aria-controls="integrations-go"><img src="/statlite/configure/assets/go-http.svg" alt="">Go</button>
         <button type="button" data-ecosystem="rust" aria-pressed="false" aria-controls="integrations-rust"><img src="/statlite/configure/assets/rust.svg" alt="">Rust</button>
         <button type="button" data-ecosystem="php" aria-pressed="false" aria-controls="integrations-php"><img src="/statlite/configure/assets/php.svg" alt="">PHP</button>
         <button type="button" data-ecosystem="proxies" aria-pressed="false" aria-controls="integrations-proxies"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5"/></svg>Proxies</button>
@@ -137,6 +138,15 @@
               <span class="selected-check" aria-hidden="true">✓</span>
             </span>
           </label>
+
+          <label class="integration-card">
+            <input type="radio" name="integration" value="nestjs">
+            <span class="card-content">
+              <span class="integration-mark native-mark" aria-hidden="true"><img src="/statlite/configure/assets/nestjs.svg" alt=""></span>
+              <span><strong>NestJS</strong><small>Prometheus metrics</small></span>
+              <span class="selected-check" aria-hidden="true">✓</span>
+            </span>
+          </label>
         </div>
         <section class="metrics-recipes" aria-labelledby="recipes-javascript">
           <h3 id="recipes-javascript"><button type="button" class="recipe-select" aria-label="Configure StatLite Metrics"><img src="/statlite/configure/assets/statlite-icon.png" width="20" height="20" alt="">StatLite Metrics</button></h3>
@@ -146,6 +156,7 @@
             <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/node/adonisjs.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/adonisjs.svg" width="14" height="14" alt="">AdonisJS</a></li>
             <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/node/tanstack-start.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/tanstack.svg" width="14" height="14" alt="">TanStack Start</a></li>
             <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nextjs.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/nextjs.svg" width="14" height="14" alt="">Next.js</a></li>
+            <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/sveltekit.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/svelte.svg" width="14" height="14" alt="">SvelteKit</a></li>
             <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/node/vue-nuxt.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/nuxt.svg" width="14" height="14" alt="">Vue / Nuxt</a></li>
           </ul>
         </section>
@@ -186,6 +197,18 @@
           <ul class="metrics-recipe-links">
             <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/python/fastapi.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/fastapi.svg" width="14" height="14" alt="">FastAPI</a></li>
             <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/python/django.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/django.svg" width="14" height="14" alt="">Django</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div id="integrations-go" class="integration-grid" hidden>
+        <input type="radio" name="integration" value="statlite-metrics" hidden>
+        <section class="metrics-recipes" aria-labelledby="recipes-go">
+          <h3 id="recipes-go"><img src="/statlite/configure/assets/statlite-icon.png" width="20" height="20" alt="">StatLite Metrics</h3>
+          <small class="recipe-subtitle">Lightweight instrumentation</small>
+          <ul class="metrics-recipe-links">
+            <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/go/net-http.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/go-http.svg" width="14" height="14" alt="">Go net/http</a></li>
+            <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/go/gin.md" target="_blank" rel="noopener"><img src="/statlite/configure/assets/gin.svg" width="14" height="14" alt="">Gin</a></li>
           </ul>
         </section>
       </div>
@@ -333,6 +356,13 @@
               <input id="caddy-host" value="app.example.com" autocomplete="off" spellcheck="false" aria-describedby="caddy-host-help endpoint-validation">
               <small id="caddy-host-help">Copy the host label exactly, including case and any port. Omit the scheme and path.</small>
             </label>
+            <label class="field full" data-nest-adapter hidden>
+              <span>HTTP adapter</span>
+              <select id="nest-adapter">
+                <option value="express">Express (NestJS default)</option>
+                <option value="fastify">Fastify</option>
+              </select>
+            </label>
             <label class="field full" data-django-mode hidden>
               <span>Django metrics mode</span>
               <select id="django-mode" aria-describedby="endpoint-validation">
@@ -436,7 +466,6 @@
               <h3>Set up Express metrics</h3>
               <p>Requires StatLite 0.9.0 or later. Use express-prom-bundle before the routes you want to measure. The guide covers HTTP-only setup and the collectDefaultMetrics option for process metrics.</p>
               <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/express.md" target="_blank" rel="noreferrer">Read the Express setup guide <span aria-hidden="true">↗</span></a>
-              <p>Using NestJS? Follow the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md" target="_blank" rel="noreferrer">NestJS Express adapter setup</a>.</p>
             </div>
           </div>
 
@@ -445,7 +474,6 @@
               <h3>Set up Fastify metrics</h3>
               <p>Requires StatLite 0.9.0 or later. Use fastify-metrics. The guide covers default registered-route metrics and the configuration for unmatched routes and exporter-side scrape exclusion.</p>
               <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/main/docs/targets/fastify.md" target="_blank" rel="noreferrer">Read the Fastify setup guide <span aria-hidden="true">↗</span></a>
-              <p>Using NestJS? Follow the <a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md" target="_blank" rel="noreferrer">NestJS Fastify adapter setup</a>.</p>
             </div>
           </div>
 
@@ -454,6 +482,22 @@
               <h3>Set up Hono metrics</h3>
               <p>Requires StatLite 0.9.1 or later. Use <code>@hono/prometheus</code> in one Node.js process. Register the metrics route before the metrics middleware, then send traffic to an application route and an unmatched URL before inspection.</p>
               <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/targets/hono.md" target="_blank" rel="noreferrer">Read the Hono setup guide <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="framework-guides" data-integration-guide="nestjs-fastify" hidden>
+            <div class="guide-intro">
+              <h3>Set up NestJS metrics with Fastify</h3>
+              <p>Register <code>fastify-metrics</code> before <code>app.listen()</code>. Set <code>routeMetrics.registeredRoutesOnly</code> to <code>false</code> to include unmatched requests.</p>
+              <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md#fastify-adapter" target="_blank" rel="noreferrer">Read the NestJS Fastify setup guide</a>
+            </div>
+          </div>
+
+          <div class="framework-guides" data-integration-guide="nestjs-express" hidden>
+            <div class="guide-intro">
+              <h3>Set up NestJS metrics with Express</h3>
+              <p>Register <code>express-prom-bundle</code> with <code>app.use()</code> before Nest initializes the app. Enable default metrics in <code>prom-client</code>.</p>
+              <a class="guide-link" href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nestjs.md#express-adapter" target="_blank" rel="noreferrer">Read the NestJS Express setup guide</a>
             </div>
           </div>
 
@@ -494,6 +538,17 @@
             <pre class="setup-code"><code id="native-inspect-command"></code></pre>
           </div>
 
+          <div class="framework-guides" data-integration-guide="go" hidden>
+            <div class="guide-intro">
+              <p class="mini-label">Application setup required</p>
+              <h3>Add StatLite Metrics to your Go app</h3>
+              <p>Follow the recipe for your router to add the metrics helper and request middleware and register <code>GET /statlite/metrics</code>. The generated YAML tells StatLite where to poll it.</p>
+            </div>
+            <ul class="metrics-recipe-links" aria-label="Go setup guides">
+              <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/go/net-http.md" target="_blank" rel="noopener">Go net/http setup</a></li>
+              <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/go/gin.md" target="_blank" rel="noopener">Gin setup</a></li>
+            </ul>
+          </div>
           <div id="framework-guides" class="framework-guides" data-integration-guide="statlite-metrics" hidden>
             <div class="guide-intro">
               <p class="mini-label">Application setup required</p>
@@ -506,6 +561,7 @@
               <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/node/adonisjs.md" target="_blank" rel="noopener">AdonisJS</a></li>
               <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/node/tanstack-start.md" target="_blank" rel="noopener">TanStack Start</a></li>
               <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/nextjs.md" target="_blank" rel="noopener">Next.js</a></li>
+              <li><a href="https://github.com/PVRLabs/statlite/blob/main/docs/integrate/node/sveltekit.md" target="_blank" rel="noopener">SvelteKit</a></li>
               <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/node/vue-nuxt.md" target="_blank" rel="noopener">Vue / Nuxt</a></li>
               <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/python/fastapi.md" target="_blank" rel="noopener">FastAPI</a></li>
               <li><a href="https://github.com/PVRLabs/statlite/blob/v0.10.0/docs/integrate/python/django.md" target="_blank" rel="noopener">Django</a></li>
@@ -571,7 +627,7 @@
   <div id="copy-status" class="copy-status" role="status" aria-live="polite"></div>
   <footer id="footer"><div class="container"><p>Built at <a href="/" class="footer-brand"><span class="logo-accent">PVR</span><span class="logo-labs">Labs</span></a> · <span id="currentYear"></span> · <a href="/#about">About</a> · <a href="/#contact">Contact</a></p></div></footer>
   <script src="/script.js?v=20261129"></script>
-  <script src="/statlite/configure.js?v=20261210p" defer></script>
+  <script src="/statlite/configure.js?v=20261229b" defer></script>
   <script>
     var sc_project = 13137699;
     var sc_invisible = 1;

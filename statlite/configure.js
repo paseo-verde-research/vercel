@@ -36,6 +36,7 @@
     metricsPath: document.querySelector("#metrics-path"),
     service: document.querySelector("#traefik-service"),
     namespace: document.querySelector("#prometheus-namespace"),
+    nestAdapter: document.querySelector("#nest-adapter"),
     djangoMode: document.querySelector("#django-mode"),
     nativeInspect: document.querySelector("#native-inspect"),
     nativeCommand: document.querySelector("#native-inspect-command"),
@@ -43,7 +44,10 @@
   };
 
   const selectedRadio = () => document.querySelector('input[name="integration"]:checked');
-  const selectedIntegration = () => selectedRadio().value;
+  const selectedIntegration = () => {
+    const choice = selectedRadio().value;
+    return choice === "nestjs" ? elements.nestAdapter.value : choice;
+  };
   const namespaceByIntegration = new Map();
 
   const portDefault = (integration) => {
@@ -164,8 +168,13 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
     document.querySelector("[data-django-mode]").hidden = integration !== "django";
     document.querySelector("[data-prometheus-namespace]").hidden = !integrations[integration]?.requiresNamespace;
     elements.namespace.value = namespaceByIntegration.get(integration) || "";
+    const isNest = selectedRadio().value === "nestjs";
+    elements.nestAdapter.closest("label").hidden = !isNest;
+    let guideId = integration;
+    if (isNest) guideId = `nestjs-${integration}`;
+    if (selectedRadio().closest("#integrations-go")) guideId = "go";
     elements.integrationGuides.forEach((guide) => {
-      guide.hidden = guide.dataset.integrationGuide !== integration;
+      guide.hidden = guide.dataset.integrationGuide !== guideId;
     });
     if (!isInspect && integration !== "caddy") updatePort(integration);
     updateYaml();
@@ -266,6 +275,7 @@ ${targetOptions.map((option) => `    ${option}\n`).join("")}`;
     namespaceByIntegration.set(selectedIntegration(), elements.namespace.value);
     updateYaml();
   });
+  elements.nestAdapter.addEventListener("change", updateIntegration);
   elements.djangoMode.addEventListener("change", () => {
     updatePort("django");
     updateYaml();
